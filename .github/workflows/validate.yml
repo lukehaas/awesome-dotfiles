@@ -1,0 +1,103 @@
+# Validates entries in pull requests and comments with the result.
+#
+# Security: this runs on pull_request_target so it can comment on PRs from
+# forks. Only trusted code from main is ever executed. The PR is checked out
+# into ./candidate as data only (sparse: data/), and its files are read and
+# parsed as YAML, never run. Don't add steps that execute anything from
+# ./candidate.
+name: Validate entries
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      AUTHOR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+    steps:
+      - name: Check out trusted code (main)
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out PR data (merged with main, data only)
+        uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          path: candidate
+          sparse-checkout: data
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - run: npm ci --ignore-scripts
+
+      - name: List files changed by the PR
+        run: |
+          gh api --paginate "repos/$GH_REPO/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' > "$RUNNER_TEMP/changed-files.txt"
+          cat "$RUNNER_TEMP/changed-files.txt"
+
+      - name: Validate
+        id: validate
+        continue-on-error: true
+        run: |
+          args=()
+          case "$AUTHOR_ASSOCIATION" in
+            OWNER|MEMBER|COLLABORATOR) args+=(--allow-any-path) ;;
+          esac
+          node scripts/validate.ts \
+            --data candidate/data \
+            --base data \
+            --changed-files "$RUNNER_TEMP/changed-files.txt" \
+            --report "$RUNNER_TEMP/report.md" \
+            --contributing-url "$GITHUB_SERVER_URL/$GH_REPO/blob/HEAD/CONTRIBUTING.md" \
+            "${args[@]}"
+
+      - name: Comment on the PR
+        if: always()
+        env:
+          OUTCOME: ${{ steps.validate.outcome }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          if [ ! -f "$report" ]; then
+            printf '### ❌ Validation could not run\n\nSee the workflow logs for details.\n' > "$report"
+          fi
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+
+          marker='<!-- awesome-dotfiles:validate -->'
+          existing=$(gh api --paginate "repos/$GH_REPO/issues/$PR/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+
+          # Stay quiet on PRs that don't touch data and pass, unless we've commented before.
+          if [ -z "$existing" ] && [ "$OUTCOME" = success ] && ! grep -q '^data/' "$RUNNER_TEMP/changed-files.txt"; then
+            echo "No data changes; not commenting."
+            exit 0
+          fi
+
+          body="$RUNNER_TEMP/comment.md"
+          { echo "$marker"; cat "$report"; } > "$body"
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GH_REPO/issues/comments/$existing" -F "body=@$body" > /dev/null
+          else
+            gh api -X POST "repos/$GH_REPO/issues/$PR/comments" -F "body=@$body" > /dev/null
+          fi
+
+      - name: Fail if validation failed
+        if: steps.validate.outcome != 'success'
+        run: exit 1

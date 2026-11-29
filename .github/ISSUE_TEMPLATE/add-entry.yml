@@ -1,0 +1,50 @@
+name: Add dotfiles
+description: Suggest dotfiles for the list, if you'd rather not open a pull request yourself.
+title: 'Add: '
+labels: [add-entry]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way to get listed is a pull request adding one file to `data/dotfiles/`. See [CONTRIBUTING.md](../blob/HEAD/CONTRIBUTING.md).
+        If you'd rather not, fill this in and a maintainer will add it.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/janedoe/dotfiles
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to show
+      placeholder: Jane Doe
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: One-line description (max 120 characters)
+      placeholder: Arch Linux with Hyprland, fish and Neovim
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup (optional)
+      description: OS, shell, editor, terminal, window manager, dotfiles manager, country, tags, social links.
+      placeholder: |
+        os: linux
+        shell: fish
+        editor: neovim
+        terminal: kitty
+        wm: hyprland
+        manager: chezmoi
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: This is a public repo with a real person's own configuration, not a template, framework or starter kit.
+          required: true

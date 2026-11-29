@@ -1,0 +1,46 @@
+# Regenerates README.md from data/ after changes land on main.
+# Contributors never edit README.md; this commit does it for them.
+name: README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - templates/README.md
+      - scripts/readme.ts
+      - src/lib/readme.ts
+      - src/lib/data.ts
+      - src/schema.ts
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run readme
+      - name: Commit README.md if it changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README.md is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'docs: regenerate README'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

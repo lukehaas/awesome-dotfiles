@@ -1,0 +1,22 @@
+name: Update an entry
+description: Ask for a correction to an entry.
+title: 'Update: '
+labels: [update-entry]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can also edit the file in `data/dotfiles/` directly and open a pull request.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL of the entry
+      placeholder: https://github.com/janedoe/dotfiles
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What should change?
+    validations:
+      required: true

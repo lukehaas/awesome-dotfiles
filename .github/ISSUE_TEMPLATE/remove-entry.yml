@@ -1,0 +1,16 @@
+name: Remove an entry
+description: Ask for your dotfiles to be removed from the list. Always honoured, no questions asked.
+title: 'Remove: '
+labels: [remove-entry]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL of the entry
+      placeholder: https://github.com/janedoe/dotfiles
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)

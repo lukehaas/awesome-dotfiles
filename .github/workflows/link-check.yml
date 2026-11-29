@@ -1,0 +1,59 @@
+# Weekly check that every listed repo and website still exists.
+# Keeps one open "dead-links" issue up to date, and closes it when all links work.
+name: Link check
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Check links and update the issue
+        run: |
+          report="$RUNNER_TEMP/links.md"
+          set +e
+          npm run --silent link-check -- --report "$report"
+          code=$?
+          set -e
+
+          label=dead-links
+          title='Dead links in the list'
+          gh label create "$label" --color B60205 --description 'Entries whose links are broken' --force > /dev/null
+          existing=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+
+          case "$code" in
+            0)
+              if [ -n "$existing" ]; then
+                gh issue close "$existing" --comment 'All links are reachable again.'
+              fi
+              ;;
+            1)
+              if [ -n "$existing" ]; then
+                gh issue edit "$existing" --body-file "$report"
+              else
+                gh issue create --title "$title" --label "$label" --body-file "$report"
+              fi
+              ;;
+            *)
+              echo "Link check could not run (exit $code)."
+              exit "$code"
+              ;;
+          esac
