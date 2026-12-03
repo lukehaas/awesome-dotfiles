@@ -9,7 +9,7 @@ A curated list of awesome dotfiles repositories, for inspiration.
 
 Browse, search and filter them at **[dotfiles.computer](https://dotfiles.computer)** (coming soon).
 
-## Please read [CONTRIBUTING.md] before submitting a PR.
+## Please read [CONTRIBUTING.md](https://github.com/lukehaas/awesome-dotfiles/blob/main/CONTRIBUTING.md) before submitting a PR.
 
 ## Dotfiles
 
@@ -37,5 +37,4 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Typecraft](https://github.com/typecraft-dev/dotfiles) - Linux with Hyprland \(Omarchy\) and i3, Neovim, tmux and Zsh, with Polybar, Waybar and Rofi
 - 🇨🇦 [Wes Bos](https://github.com/wesbos/dotfiles) - Wes Bos's settings for VS Code, Zsh, Hyper, Karabiner and BetterTouchTool
 
-[awesome-badge]: https://awesome.re/badge.svg
-[CONTRIBUTING.md]: CONTRIBUTING.md
+[awesome-badge]: https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg
