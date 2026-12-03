@@ -1,0 +1,13 @@
+name: Nick Janetakis
+repo: https://github.com/nickjj/dotfriedrice
+description: "DotFriedRice: an opinionated one-command setup for Arch, Debian, WSL 2 and macOS, with a niri desktop on Arch"
+country: US
+website: https://nickjanetakis.com
+x: nickjanetakis
+os: [linux, macos, windows]
+shell: [zsh]
+editor: [neovim]
+terminal: [ghostty, windows-terminal]
+wm: [niri]
+manager: [custom-script]
+tags: [tmux, arch, wsl]

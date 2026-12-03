@@ -1,0 +1,12 @@
+name: Dillon Mulroy
+repo: https://github.com/dmmulroy/.dotfiles
+description: macOS and Linux setup with Fish, Neovim, Ghostty and AI agent configs, driven by a small dot CLI over Stow
+country: US
+website: https://dillonis.online
+x: dillon_mulroy
+os: [macos, linux]
+shell: [fish]
+editor: [neovim]
+terminal: [ghostty]
+manager: [stow, custom-script]
+tags: [ai-agents]

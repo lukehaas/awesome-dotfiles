@@ -1,0 +1,11 @@
+name: linkarzu
+repo: https://github.com/linkarzu/dotfiles-latest
+description: macOS setup with Neobean (his Neovim config), tmux, Kitty and Ghostty, AeroSpace and SketchyBar
+website: https://linkarzu.com
+x: link_arzu
+os: [macos]
+shell: [zsh]
+editor: [neovim, vim]
+terminal: [ghostty, kitty, wezterm, alacritty, rio]
+wm: [aerospace, yabai]
+tags: [sketchybar, tmux, karabiner]

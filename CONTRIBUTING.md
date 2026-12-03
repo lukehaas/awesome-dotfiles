@@ -1,13 +1,13 @@
 # Contributing
 
-Thanks for adding your dotfiles! An entry is one small YAML file, so this should take a couple of minutes.
+Thanks for adding to the list! An entry is one small YAML file, so this should take a couple of minutes.
 
 ## Add an entry
 
 1. Fork this repo.
-2. Create `data/dotfiles/<your-handle>.yml`. The filename is your entry's ID: lowercase letters, digits and single hyphens (`jane-doe.yml`). Listing a second repo? Name it `<your-handle>-<repo>.yml`, e.g. `jane-doe-work.yml`.
+2. Create `data/dotfiles/<handle>.yml`, named after the repo owner. The filename is the entry's ID: lowercase letters, digits and single hyphens (`jane-doe.yml`). Another repo from the same owner? Name it `<handle>-<repo>.yml`, e.g. `jane-doe-work.yml`.
 3. Fill it in (see the fields below). Only `name`, `repo` and `description` are required.
-4. Open a pull request titled `Add <your name>`.
+4. Open a pull request titled `Add <name>`.
 
 A bot validates your entry and comments on the pull request with any problems. Once it's merged, the README and [dotfiles.computer](https://dotfiles.computer) update automatically. **Don't edit `README.md`**, because it's generated.
 
@@ -31,20 +31,13 @@ manager: [chezmoi]
 tags: [rice, tiling]
 ```
 
-## What can be listed
-
-- A **public** repository on any git host (GitHub, GitLab, Codeberg, sourcehut, self-hosted, ...).
-- A person's **own configuration**. Templates, frameworks, starter kits and dotfiles tools belong in [webpro/awesome-dotfiles](https://github.com/webpro/awesome-dotfiles) instead.
-- Actual config files, not an empty or placeholder repo.
-- Each repository can only be listed once.
-
 ## Fields
 
 ### Required
 
 | Field | Description |
 |---|---|
-| `name` | The name to show. Up to 80 characters. |
+| `name` | The name to show: the person, team or project behind the repo. Up to 80 characters. |
 | `repo` | Full `https://` URL of the repository. It must be reachable. |
 | `description` | One line about your setup, up to 120 characters. |
 
@@ -70,7 +63,7 @@ Each is a list, so you can name more than one: `os: [macos, linux]`.
 | `editor` | Editors |
 | `terminal` | Terminal emulators |
 | `wm` | Window managers, tiling tools and desktop environments |
-| `manager` | How you install and manage your dotfiles (`stow`, `chezmoi`, `home-manager`, `bare-repo`, ...) |
+| `manager` | How the dotfiles are installed and managed (`stow`, `chezmoi`, `home-manager`, `bare-repo`, ...) |
 
 Values must come from [`data/vocab.yml`](data/vocab.yml), which keeps names consistent (`neovim`, not `nvim` or `NeoVim`). **Using something that isn't listed?** Add it to the right section of `data/vocab.yml` in the same pull request, as `slug: Display Name`, keeping the section alphabetical.
 

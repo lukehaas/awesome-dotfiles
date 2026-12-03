@@ -1,0 +1,12 @@
+name: Omer H.
+repo: https://github.com/omerxx/dotfiles
+description: macOS with AeroSpace, SketchyBar, Ghostty, LazyVim, tmux, Zsh and Nushell
+website: https://dotb.sh
+x: devopstoolbox
+os: [macos]
+shell: [zsh, nushell]
+editor: [neovim]
+terminal: [ghostty, wezterm]
+wm: [aerospace]
+manager: [stow, nix-darwin]
+tags: [lazyvim, sketchybar, nix]

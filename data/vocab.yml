@@ -45,6 +45,7 @@ terminal:
   foot: foot
   ghostty: Ghostty
   gnome-terminal: GNOME Terminal
+  hyper: Hyper
   iterm2: iTerm2
   kitty: kitty
   konsole: Konsole

@@ -1,0 +1,10 @@
+name: Jess Archer
+repo: https://github.com/jessarcher/dotfiles
+description: Neovim, tmux, Kitty and Zsh, tuned for PHP and Laravel development
+country: AU
+x: jessarchercodes
+shell: [zsh]
+editor: [neovim]
+terminal: [kitty]
+manager: [custom-script]
+tags: [tmux, php, laravel]

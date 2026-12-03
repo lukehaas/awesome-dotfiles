@@ -1,0 +1,10 @@
+name: Brodie Robertson
+repo: https://github.com/BrodieRobertson/dotfiles
+description: Linux dotfiles centred on AwesomeWM, with Neovim and Zsh, plus bspwm, i3 and Hyprland configs
+country: AU
+x: BrodieOnLinux
+os: [linux]
+shell: [zsh]
+editor: [neovim]
+terminal: [kitty, alacritty]
+wm: [awesome, bspwm, i3, hyprland]

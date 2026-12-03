@@ -1,5 +1,5 @@
 name: Add dotfiles
-description: Suggest dotfiles for the list, if you'd rather not open a pull request yourself.
+description: Suggest a dotfiles repo for the list, if you'd rather not open a pull request yourself.
 title: 'Add: '
 labels: [add-entry]
 body:
@@ -19,6 +19,7 @@ body:
     id: name
     attributes:
       label: Name to show
+      description: The person, team or project behind the repo.
       placeholder: Jane Doe
     validations:
       required: true
@@ -46,5 +47,5 @@ body:
     attributes:
       label: Checks
       options:
-        - label: This is a public repo with a real person's own configuration, not a template, framework or starter kit.
+        - label: This is a public dotfiles repository covering a whole setup, not a single-tool config or fork.
           required: true

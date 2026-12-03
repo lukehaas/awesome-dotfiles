@@ -1,4 +1,3 @@
-import { SETUP_FIELDS, type Vocab } from '../schema.ts';
 import type { LoadedEntry } from './data.ts';
 
 export const ENTRIES_PLACEHOLDER = '{{entries}}';
@@ -30,19 +29,17 @@ function escapeLinkTarget(url: string): string {
   return url.replace(/[()<>\s]/g, (char) => encodeURIComponent(char));
 }
 
-export function renderEntryLine({ entry }: LoadedEntry, vocab: Vocab): string {
+/** One list line: flag, linked name, description. Setup details are left to the website's filters. */
+export function renderEntryLine({ entry }: LoadedEntry): string {
   const flag = entry.country ? `${countryFlag(entry.country)} ` : '';
-  const setup = SETUP_FIELDS.flatMap((field) => (entry[field] ?? []).map((value) => vocab[field][value] ?? value));
-  const summary = setup.length > 0 ? ` · ${setup.map(escapeMarkdown).join(' · ')}` : '';
-  return `- ${flag}[${escapeMarkdown(entry.name)}](${escapeLinkTarget(entry.repo)}) - ${escapeMarkdown(entry.description)}${summary}`;
+  return `- ${flag}[${escapeMarkdown(entry.name)}](${escapeLinkTarget(entry.repo)}) - ${escapeMarkdown(entry.description)}`;
 }
 
-export function renderReadme(template: string, entries: LoadedEntry[], vocab: Vocab): string {
-  for (const placeholder of [ENTRIES_PLACEHOLDER, COUNT_PLACEHOLDER]) {
-    if (!template.includes(placeholder)) throw new Error(`README template is missing ${placeholder}`);
-  }
+export function renderReadme(template: string, entries: LoadedEntry[]): string {
+  // {{entries}} is required; {{count}} is optional.
+  if (!template.includes(ENTRIES_PLACEHOLDER)) throw new Error(`README template is missing ${ENTRIES_PLACEHOLDER}`);
   const list = sortEntries(entries)
-    .map((loaded) => renderEntryLine(loaded, vocab))
+    .map((loaded) => renderEntryLine(loaded))
     .join('\n');
   return template.replaceAll(COUNT_PLACEHOLDER, String(entries.length)).replace(ENTRIES_PLACEHOLDER, () => list);
 }

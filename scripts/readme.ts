@@ -18,6 +18,7 @@ const readmePath = join(root, 'README.md');
 const { values } = parseArgs({ options: { check: { type: 'boolean', default: false } } });
 
 const { vocab, entries, problems } = await loadDataset(join(root, 'data'));
+// vocab is null only when it failed validation, which is also reported in problems.
 if (problems.length > 0 || vocab === null) {
   for (const { file, message } of problems) console.error(`${file}: ${message}`);
   console.error('\nREADME not generated: fix the data problems above (npm run validate).');
@@ -25,7 +26,7 @@ if (problems.length > 0 || vocab === null) {
 }
 
 const template = await readFile(join(root, 'templates', 'README.md'), 'utf8');
-const readme = renderReadme(template, entries, vocab);
+const readme = renderReadme(template, entries);
 const current = await readFile(readmePath, 'utf8').catch(() => '');
 
 if (values.check) {

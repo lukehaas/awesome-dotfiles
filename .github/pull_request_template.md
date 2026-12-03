@@ -5,5 +5,5 @@
 -->
 
 - [ ] I only changed files in `data/dotfiles/` (and `data/vocab.yml` for new tools)
-- [ ] The repo is a person's own dotfiles, not a template, framework or starter kit
+- [ ] The repo is a dotfiles repository: a whole setup, not a single-tool config, fork or dotfiles tool
 - [ ] I read [CONTRIBUTING.md](../blob/HEAD/CONTRIBUTING.md)

@@ -1,0 +1,12 @@
+name: Elijah Manor
+repo: https://github.com/elijahmanor/dotfiles
+description: macOS dotfiles with Neovim, tmux and Zellij, WezTerm and Zsh, managed with GNU Stow
+website: https://elijahmanor.com
+mastodon: https://hachyderm.io/@elijahmanor
+x: elijahmanor
+os: [macos]
+shell: [zsh]
+editor: [neovim]
+terminal: [wezterm, kitty, alacritty]
+manager: [stow]
+tags: [tmux, zellij]

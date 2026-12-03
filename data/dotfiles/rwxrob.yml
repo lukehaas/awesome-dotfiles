@@ -1,0 +1,10 @@
+name: Rob Muhlestein
+repo: https://github.com/rwxrob/dot
+description: Bash, Vim and tmux dotfiles plus scripts for Linux, macOS and WSL, with no hidden files in the repo
+website: https://linktr.ee/rwxrob
+os: [linux, macos]
+shell: [bash]
+editor: [vim]
+terminal: [wezterm, iterm2]
+manager: [custom-script]
+tags: [tmux, wsl]

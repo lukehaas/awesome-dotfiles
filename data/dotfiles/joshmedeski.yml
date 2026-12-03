@@ -1,0 +1,13 @@
+name: Josh Medeski
+repo: https://github.com/joshmedeski/dotfiles
+description: "Terminal-first macOS setup: Fish, Neovim (LazyVim), tmux and sesh, with AeroSpace"
+country: US
+website: https://www.joshmedeski.com
+x: joshmedeski
+os: [macos]
+shell: [fish, zsh]
+editor: [neovim]
+terminal: [ghostty, wezterm, kitty, alacritty]
+wm: [aerospace]
+manager: [stow]
+tags: [tmux, sesh, lazyvim]

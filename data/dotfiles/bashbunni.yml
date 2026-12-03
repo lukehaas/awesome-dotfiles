@@ -1,0 +1,11 @@
+name: bashbunni
+repo: https://github.com/bashbunni/dotfiles
+description: NixOS with i3 and Sway, Neovim and Doom Emacs, managed with GNU Stow
+x: sudobunni
+os: [linux]
+shell: [zsh, fish]
+editor: [neovim, emacs]
+terminal: [kitty]
+wm: [i3, sway]
+manager: [stow]
+tags: [nixos, tmux]

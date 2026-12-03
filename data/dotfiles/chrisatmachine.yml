@@ -1,0 +1,9 @@
+name: Chris@Machine
+repo: https://github.com/chrisatmachine/machfiles
+description: The dotfiles seen in Chris@Machine's videos, for macOS and Linux (Hyprland and Sway)
+os: [macos, linux]
+shell: [zsh]
+editor: [neovim]
+terminal: [ghostty, kitty, alacritty, wezterm]
+wm: [hyprland, sway]
+manager: [stow]
