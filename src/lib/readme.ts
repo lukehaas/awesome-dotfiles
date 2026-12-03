@@ -31,8 +31,7 @@ function escapeLinkTarget(url: string): string {
 
 /** One list line: flag, linked name, description. Setup details are left to the website's filters. */
 export function renderEntryLine({ entry }: LoadedEntry): string {
-  const flag = entry.country ? `${countryFlag(entry.country)} ` : '';
-  return `- ${flag}[${escapeMarkdown(entry.name)}](${escapeLinkTarget(entry.repo)}) - ${escapeMarkdown(entry.description)}`;
+  return `- [${escapeMarkdown(entry.name)}](${escapeLinkTarget(entry.repo)}) - ${escapeMarkdown(entry.description)}`;
 }
 
 export function renderReadme(template: string, entries: LoadedEntry[]): string {
