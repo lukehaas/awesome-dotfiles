@@ -1,7 +1,6 @@
 name: Beni Ben Zikry
 repo: https://github.com/bbenzikry/dotfiles
 description: macOS with yabai, Zsh (zinit), Neovim, tmux and iTerm2, built for polyglot development
-country: IL
 os: [macos]
 shell: [zsh]
 editor: [neovim, vscode]

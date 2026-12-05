@@ -5,7 +5,7 @@
 
 # Awesome Dotfiles ![Awesome][awesome-badge]
 
-A curated list of awesome dotfiles repositories, for inspiration.
+A curated list of awesome dotfiles repositories.
 
 Browse, search and filter them at **[dotfiles.computer](https://dotfiles.computer)** (coming soon).
 

@@ -1,7 +1,6 @@
 name: Luke Haas
 repo: https://github.com/lukehaas/dotfiles
 description: macOS setup with zsh, tmux and WezTerm
-country: GB
 os: [macos]
 shell: [zsh]
 editor: [neovim]

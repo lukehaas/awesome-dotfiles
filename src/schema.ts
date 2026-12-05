@@ -43,16 +43,6 @@ const singleLine = (max: number) =>
     .refine((s) => s === s.trim(), 'must not start or end with whitespace')
     .refine((s) => !/[\p{Cc}]/u.test(s), 'must be a single line without control characters');
 
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-
-/** ISO 3166-1 alpha-2, e.g. "GB". Intl returns the code itself for codes it does not know. */
-export const countrySchema = z
-  .string()
-  .regex(/^[A-Z]{2}$/, { error: 'must be a two-letter uppercase ISO 3166-1 code, e.g. "GB"', abort: true })
-  .refine((code) => regionNames.of(code) !== code, 'is not a known ISO 3166-1 country code');
-
-export const emojiSchema = z.string().regex(/^\p{RGI_Emoji}$/v, 'must be a single emoji');
-
 /** Any instance: https://<instance>/@<user> */
 const mastodonSchema = httpsUrl.refine(
   (url) => /^\/@[^/@\s]+\/?$/.test(new URL(url).pathname),
@@ -109,8 +99,6 @@ export function createEntrySchema(vocab: Vocab) {
     repo: httpsUrl,
     description: singleLine(MAX_DESCRIPTION_LENGTH),
 
-    country: countrySchema.optional(),
-    emoji: emojiSchema.optional(),
     website: httpsUrl.optional(),
     mastodon: mastodonSchema.optional(),
     bluesky: blueskySchema.optional(),

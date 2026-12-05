@@ -55,9 +55,9 @@ test('rejects YAML aliases', async () => {
 });
 
 test('treats YAML 1.1 booleans like "no" as strings', async () => {
-  const dataset = await load({ 'dotfiles/nora.yml': `${VALID_ENTRY}country: NO\n` });
+  const dataset = await load({ 'dotfiles/nora.yml': `${VALID_ENTRY}tags: [no, yes, on]\n` });
   assert.deepEqual(dataset.problems, []);
-  assert.equal(dataset.entries[0]?.entry.country, 'NO');
+  assert.deepEqual(dataset.entries[0]?.entry.tags, ['no', 'yes', 'on']);
 });
 
 test('flags every entry that shares a repo', async () => {

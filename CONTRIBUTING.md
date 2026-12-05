@@ -17,8 +17,6 @@ A bot validates your entry and comments on the pull request with any problems. O
 name: Jane Doe
 repo: https://github.com/janedoe/dotfiles
 description: Arch Linux with Hyprland, fish and Neovim
-country: NL
-emoji: 🐧
 website: https://janedoe.dev
 mastodon: https://hachyderm.io/@janedoe
 bluesky: janedoe.bsky.social
@@ -41,12 +39,10 @@ tags: [rice, tiling]
 | `repo` | Full `https://` URL of the repository. It must be reachable. |
 | `description` | One line about your setup, up to 120 characters. |
 
-### Optional: about you
+### Optional: links
 
 | Field | Description |
 |---|---|
-| `country` | Two-letter [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) code in capitals, e.g. `GB`, `US`, `NL`. Shown as a flag. |
-| `emoji` | A single emoji. |
 | `website` | Full `https://` URL. |
 | `mastodon` | Full profile URL on any instance, e.g. `https://hachyderm.io/@janedoe`. |
 | `bluesky` | Handle without `@`, e.g. `janedoe.bsky.social` or `janedoe.dev`. |

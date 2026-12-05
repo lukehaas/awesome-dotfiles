@@ -19,8 +19,6 @@ test('accepts a full entry', () => {
   assert.deepEqual(
     messages({
       ...base,
-      country: 'NL',
-      emoji: '🐧',
       website: 'https://jane.dev',
       mastodon: 'https://social.example.co.uk/@jane',
       bluesky: 'jane.bsky.social',
@@ -42,8 +40,10 @@ test('requires name, repo and description', () => {
   assert.equal(result.length, 3);
 });
 
-test('rejects unknown keys', () => {
+test('rejects unknown keys, including removed fields', () => {
   assert.match(messages({ ...base, twitter: 'jane' }).join(), /twitter/);
+  assert.match(messages({ ...base, country: 'GB' }).join(), /country/);
+  assert.match(messages({ ...base, emoji: '🐧' }).join(), /emoji/);
 });
 
 test('requires https URLs', () => {
@@ -74,13 +74,6 @@ test('limits tags', () => {
   assert.notDeepEqual(messages({ ...base, tags: ['Not A Slug'] }), []);
 });
 
-test('validates country codes', () => {
-  assert.deepEqual(messages({ ...base, country: 'GB' }), []);
-  assert.notDeepEqual(messages({ ...base, country: 'gb' }), []);
-  assert.notDeepEqual(messages({ ...base, country: 'XX' }), []);
-  assert.notDeepEqual(messages({ ...base, country: '🇬🇧' }), []);
-});
-
 test('validates social fields loosely', () => {
   assert.deepEqual(messages({ ...base, bluesky: 'jane.dev' }), []);
   assert.notDeepEqual(messages({ ...base, bluesky: '@jane.bsky.social' }), []);
@@ -88,8 +81,6 @@ test('validates social fields loosely', () => {
   assert.notDeepEqual(messages({ ...base, mastodon: 'https://hachyderm.io/jane' }), []);
   assert.notDeepEqual(messages({ ...base, mastodon: 'not a url' }), []);
   assert.notDeepEqual(messages({ ...base, website: 42 }), []);
-  assert.notDeepEqual(messages({ ...base, emoji: 'not emoji' }), []);
-  assert.notDeepEqual(messages({ ...base, emoji: '🐧🐧' }), []);
 });
 
 test('vocab requires every category, slug keys and at least one value', () => {

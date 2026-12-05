@@ -34,7 +34,7 @@ body:
     id: setup
     attributes:
       label: Setup (optional)
-      description: OS, shell, editor, terminal, window manager, dotfiles manager, country, tags, social links.
+      description: OS, shell, editor, terminal, window manager, dotfiles manager, tags, website and social links.
       placeholder: |
         os: linux
         shell: fish
