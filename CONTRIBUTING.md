@@ -6,10 +6,10 @@ Thanks for adding to the list! An entry is one small YAML file, so this should t
 
 1. Fork this repo.
 2. Create `data/dotfiles/<handle>.yml`, named after the repo owner. The filename is the entry's ID: lowercase letters, digits and single hyphens (`jane-doe.yml`). Another repo from the same owner? Name it `<handle>-<repo>.yml`, e.g. `jane-doe-work.yml`.
-3. Fill it in (see the fields below). Only `name`, `repo` and `description` are required.
+3. Fill it in (see the fields below). Only `name`, `repo` and `description` are required. You don't list your tools: they're detected from the repo.
 4. Open a pull request titled `Add <name>`.
 
-A bot validates your entry and comments on the pull request with any problems. Once it's merged, the README and [dotfiles.computer](https://dotfiles.computer) update automatically. **Don't edit `README.md`**, because it's generated.
+A bot validates your entry and comments on the pull request with any problems, plus the setup it detected from the repo. Once it's merged, the README and [dotfiles.computer](https://dotfiles.computer) update automatically. **Don't edit `README.md`**, because it's generated.
 
 ### Example
 
@@ -20,13 +20,7 @@ description: Arch Linux with Hyprland, fish and Neovim
 website: https://janedoe.dev
 mastodon: https://hachyderm.io/@janedoe
 bluesky: janedoe.bsky.social
-os: [linux]
-shell: [fish]
-editor: [neovim]
-terminal: [kitty]
-wm: [hyprland]
-manager: [chezmoi]
-tags: [rice, tiling]
+tags: [rice, minimal]
 ```
 
 ## Fields
@@ -48,24 +42,23 @@ tags: [rice, tiling]
 | `bluesky` | Handle without `@`, e.g. `janedoe.bsky.social` or `janedoe.dev`. |
 | `x` | X username without `@`. |
 
-### Optional: your setup
+### Your setup is detected
 
-Each is a list, so you can name more than one: `os: [macos, linux]`.
+You don't list your OS, shell, editor and so on. A bot reads the repo's file list (nothing is downloaded or run) and finds every tool it has a config for: `nvim/` means Neovim, `.config/hypr/` means Hyprland, `.stowrc` means GNU Stow, and so on. The rules live in [`data/tools.yml`](data/tools.yml). Your PR comment shows what was detected.
 
-| Field | What it is |
+Detection can't see everything, for example tools configured through Nix or kept in another repo. Fix it with these optional fields, using tool names from [`data/tools.yml`](data/tools.yml):
+
+| Field | What it does |
 |---|---|
-| `os` | Operating systems |
-| `shell` | Shells |
-| `editor` | Editors |
-| `terminal` | Terminal emulators |
-| `wm` | Window managers, tiling tools and desktop environments |
-| `manager` | How the dotfiles are installed and managed (`stow`, `chezmoi`, `home-manager`, `bare-repo`, ...) |
+| `tools` | Tools to **add**, e.g. `tools: [dwm, st]` |
+| `ignore` | Detected tools to **remove**, e.g. `ignore: [home-manager]` |
+| `os` | Operating systems; replaces the detected list, e.g. `os: [linux, macos]` |
 
-Values must come from [`data/vocab.yml`](data/vocab.yml), which keeps names consistent (`neovim`, not `nvim` or `NeoVim`). **Using something that isn't listed?** Add it to the right section of `data/vocab.yml` in the same pull request, as `slug: Display Name`, keeping the section alphabetical.
+**A tool that isn't in the catalog?** Add it to `data/tools.yml` in the same pull request, with a name, categories and the file or folder names that identify its config. Keep the list alphabetical.
 
 ### Optional: tags
 
-`tags` is a list of up to 5 free-form lowercase tags for anything else worth searching for, e.g. `[minimal, rice, nix, lua]`.
+`tags` is a list of up to 5 lowercase tags for things that aren't tools, e.g. `[minimal, rice, cross-platform]`. Tools don't go in tags: they're detected.
 
 ## Update or remove an entry
 
@@ -89,8 +82,9 @@ The repository is an [Astro](https://astro.build) site plus a few scripts, all i
 |---|---|
 | `npm test` | Unit tests |
 | `npm run typecheck` | Type checking |
-| `npm run validate` | Validate `data/` (add `-- --offline` to skip link checks) |
+| `npm run validate` | Validate `data/`, check links and show detected setups (add `-- --offline` to skip the network) |
 | `npm run readme` | Regenerate `README.md` from `templates/README.md` and `data/` |
+| `npm run detect` | Detect tools for new or changed repos and update `data/detected.json` (`-- --only <slug>` to preview one) |
 | `npm run link-check` | Check every link in the list |
 | `npm run dev` / `npm run build` | Run or build the website |
 
@@ -98,10 +92,11 @@ Layout:
 
 ```
 data/dotfiles/*.yml  one file per entry
-data/vocab.yml       allowed values for the setup fields
-src/schema.ts        the entry and vocab schemas (shared by the site and scripts)
-src/lib/             loading, validation, link checks, README rendering
+data/tools.yml       tool catalog: names, categories and detection rules
+data/detected.json   detected tools per entry (updated by a bot, don't edit)
+src/schema.ts        the entry and catalog schemas (shared by the site and scripts)
+src/lib/             loading, validation, detection, link checks, README rendering
 scripts/             command-line entry points for the npm scripts
 templates/README.md  README template
-.github/workflows/   CI, PR validation, README regeneration, weekly link check
+.github/workflows/   CI, PR validation, README regeneration, tool detection, monthly link check
 ```

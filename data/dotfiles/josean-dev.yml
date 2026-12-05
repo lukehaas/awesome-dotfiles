@@ -1,10 +1,3 @@
 name: Josean Martinez
 repo: https://github.com/josean-dev/dev-environment-files
 description: "Josean's dev environment: Neovim, tmux and Ghostty with AeroSpace and SketchyBar on macOS, plus Hyprland"
-os: [macos, linux]
-shell: [zsh]
-editor: [neovim]
-terminal: [ghostty, wezterm, alacritty, iterm2]
-wm: [aerospace, yabai, hyprland]
-manager: [stow]
-tags: [sketchybar, tmux]

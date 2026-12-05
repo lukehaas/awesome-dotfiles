@@ -3,9 +3,5 @@ repo: https://github.com/kunchenguid/dotfiles
 description: macOS managed with nix-darwin and Home Manager, with Zsh, Neovim, WezTerm and shared AI agent configs
 website: https://linktr.ee/kunchenguid
 x: kunchenguid
-os: [macos]
-shell: [zsh]
-editor: [neovim]
-terminal: [wezterm]
-manager: [nix-darwin, home-manager]
-tags: [nix, ai-agents]
+tools: [zsh]
+tags: [ai-agents]

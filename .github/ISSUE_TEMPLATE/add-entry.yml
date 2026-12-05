@@ -33,15 +33,12 @@ body:
   - type: textarea
     id: setup
     attributes:
-      label: Setup (optional)
-      description: OS, shell, editor, terminal, window manager, dotfiles manager, tags, website and social links.
+      label: Links and tags (optional)
+      description: Website and social links, and tags such as minimal or rice. Tools are detected from the repo automatically.
       placeholder: |
-        os: linux
-        shell: fish
-        editor: neovim
-        terminal: kitty
-        wm: hyprland
-        manager: chezmoi
+        website: https://janedoe.dev
+        mastodon: https://hachyderm.io/@janedoe
+        tags: minimal, rice
   - type: checkboxes
     id: rules
     attributes:

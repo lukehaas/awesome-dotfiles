@@ -11,7 +11,7 @@ const loaded = (slug: string, entry: Partial<LoadedEntry['entry']>): LoadedEntry
 });
 
 test('renders only the linked name and description', () => {
-  const line = renderEntryLine(loaded('jane', { name: 'Jane', shell: ['fish'], os: ['linux'], manager: ['stow'] }));
+  const line = renderEntryLine(loaded('jane', { name: 'Jane', os: ['linux'], tools: ['fish'] }));
   assert.equal(line, '- [Jane](https://github.com/jane/dotfiles) - Setup');
 });
 

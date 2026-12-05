@@ -1,0 +1,540 @@
+{
+  "catalog": "86c8dc555691aeaa",
+  "entries": {
+    "bashbunni": {
+      "repo": "https://github.com/bashbunni/dotfiles",
+      "commit": "ed3b05d0395b644e5bd2925a341f225205bb8f92",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "emacs",
+        "fish",
+        "git",
+        "i3",
+        "neovim",
+        "nix",
+        "polybar",
+        "rofi",
+        "stow",
+        "sway",
+        "tmux",
+        "waybar",
+        "zsh"
+      ]
+    },
+    "bbenzikry": {
+      "repo": "https://github.com/bbenzikry/dotfiles",
+      "commit": "642399386cdd31b2173705c20c93211a97fe0bbd",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "asdf",
+        "bare-repo",
+        "bash",
+        "bat",
+        "direnv",
+        "emacs",
+        "fish",
+        "hammerspoon",
+        "homebrew",
+        "iterm2",
+        "karabiner",
+        "neofetch",
+        "neovim",
+        "nnn",
+        "nushell",
+        "skhd",
+        "starship",
+        "tmux",
+        "vscode",
+        "yabai",
+        "zsh"
+      ]
+    },
+    "brodierobertson": {
+      "repo": "https://github.com/BrodieRobertson/dotfiles",
+      "commit": "bf3cfcb04cb23e1cd42e861506b2cf57350feaeb",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "alacritty",
+        "awesome",
+        "bash",
+        "bspwm",
+        "btop",
+        "dunst",
+        "hyprland",
+        "i3",
+        "kitty",
+        "lf",
+        "mpv",
+        "neofetch",
+        "neovim",
+        "nnn",
+        "polybar",
+        "ranger",
+        "rofi",
+        "starship",
+        "vscodium",
+        "waybar",
+        "zsh"
+      ]
+    },
+    "chrisatmachine": {
+      "repo": "https://github.com/chrisatmachine/machfiles",
+      "commit": "05c10e06840c38371d68d9e73be8c99300aa984b",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "alacritty",
+        "dunst",
+        "ghostty",
+        "homebrew",
+        "hyprland",
+        "kitty",
+        "neovim",
+        "picom",
+        "ranger",
+        "rofi",
+        "skhd",
+        "stow",
+        "sway",
+        "vscodium",
+        "waybar",
+        "wezterm",
+        "zsh"
+      ]
+    },
+    "christianlempa": {
+      "repo": "https://github.com/ChristianLempa/dotfiles",
+      "commit": "5fda8e43455ae33f017d18d4cd82222ab74b40e2",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "ghostty",
+        "helix",
+        "iterm2",
+        "neofetch",
+        "starship",
+        "warp",
+        "yadm",
+        "zsh"
+      ]
+    },
+    "craftzdog": {
+      "repo": "https://github.com/craftzdog/dotfiles",
+      "commit": "e7262598454b7e6d66c9d07276b5aaf8cab01588",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "tools": [
+        "chezmoi",
+        "fish",
+        "ghostty",
+        "git",
+        "homebrew",
+        "karabiner",
+        "lazygit",
+        "mise",
+        "neovim",
+        "powershell",
+        "tmux"
+      ]
+    },
+    "dmmulroy": {
+      "repo": "https://github.com/dmmulroy/.dotfiles",
+      "commit": "84547d8a5d76978e40787cc6ffdf57697f1146bc",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "fish",
+        "ghostty",
+        "jetbrains",
+        "neovim",
+        "starship",
+        "stow"
+      ]
+    },
+    "dreamsofcode-io": {
+      "repo": "https://github.com/dreamsofcode-io/dotfiles",
+      "commit": "a3da2687f7a9ef575c3a54042c4cc3a7b066f04f",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "alacritty",
+        "awesome",
+        "dwm",
+        "emacs",
+        "fish",
+        "foot",
+        "git",
+        "home-manager",
+        "hyprland",
+        "i3",
+        "neovim",
+        "nix",
+        "nix-darwin",
+        "picom",
+        "polybar",
+        "rofi",
+        "starship",
+        "stow",
+        "sway",
+        "tmux",
+        "waybar",
+        "zsh"
+      ]
+    },
+    "elijahmanor": {
+      "repo": "https://github.com/elijahmanor/dotfiles",
+      "commit": "becb603445247727b37c2f66a88ca5d60eeff7fb",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "alacritty",
+        "bat",
+        "btop",
+        "hammerspoon",
+        "homebrew",
+        "kitty",
+        "lazygit",
+        "lf",
+        "neovim",
+        "stow",
+        "tmux",
+        "wezterm",
+        "zellij",
+        "zsh"
+      ]
+    },
+    "jessarcher": {
+      "repo": "https://github.com/jessarcher/dotfiles",
+      "commit": "937de502c829412ac89bebc8825161457177a7d1",
+      "os": [],
+      "tools": [
+        "custom-script",
+        "kitty",
+        "neovim",
+        "tmux",
+        "zsh"
+      ]
+    },
+    "josean-dev": {
+      "repo": "https://github.com/josean-dev/dev-environment-files",
+      "commit": "472e083f97ba82d229b8d1019553eaf825e01889",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "aerospace",
+        "alacritty",
+        "ghostty",
+        "hyprland",
+        "iterm2",
+        "neovim",
+        "sketchybar",
+        "skhd",
+        "stow",
+        "tmux",
+        "waybar",
+        "wezterm",
+        "yabai",
+        "zsh"
+      ]
+    },
+    "joshmedeski": {
+      "repo": "https://github.com/joshmedeski/dotfiles",
+      "commit": "d5e67c484c7dc0b5168bbc663720785c81376346",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "aerospace",
+        "alacritty",
+        "bat",
+        "btop",
+        "claude-code",
+        "espanso",
+        "fish",
+        "gh-dash",
+        "ghostty",
+        "hammerspoon",
+        "homebrew",
+        "htop",
+        "kanata",
+        "karabiner",
+        "kitty",
+        "lazygit",
+        "lazyvim",
+        "lf",
+        "neofetch",
+        "neovim",
+        "opencode",
+        "sesh",
+        "starship",
+        "stow",
+        "tmux",
+        "yazi",
+        "zsh"
+      ]
+    },
+    "kunchenguid": {
+      "repo": "https://github.com/kunchenguid/dotfiles",
+      "commit": "9a4a6387d0dd6f4bf9b8a5a732b406916bbbf95d",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "claude-code",
+        "home-manager",
+        "neovim",
+        "nix",
+        "nix-darwin",
+        "wezterm"
+      ]
+    },
+    "linkarzu": {
+      "repo": "https://github.com/linkarzu/dotfiles-latest",
+      "commit": "ccbf8454e5e8b2d6c42b977b3bab126c3328a1a5",
+      "os": [
+        "macos",
+        "windows"
+      ],
+      "tools": [
+        "aerospace",
+        "alacritty",
+        "bash",
+        "bettertouchtool",
+        "btop",
+        "claude-code",
+        "emacs",
+        "fastfetch",
+        "ghostty",
+        "hammerspoon",
+        "homebrew",
+        "kanata",
+        "karabiner",
+        "kitty",
+        "lazygit",
+        "neovim",
+        "opencode",
+        "rio",
+        "sesh",
+        "sketchybar",
+        "skhd",
+        "tmux",
+        "vim",
+        "vscode",
+        "wezterm",
+        "yabai",
+        "yazi",
+        "zsh"
+      ]
+    },
+    "lukehaas": {
+      "repo": "https://github.com/lukehaas/dotfiles",
+      "commit": "2a8b6fed552d1d5b0f48cd5a65a9bcb0e8a3a1a3",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "ghostty",
+        "hammerspoon",
+        "homebrew",
+        "neovim",
+        "starship",
+        "stow",
+        "tmux",
+        "wezterm",
+        "zsh"
+      ]
+    },
+    "lukesmithxyz": {
+      "repo": "https://github.com/LukeSmithxyz/voidrice",
+      "commit": "b45fc5680674bba65e87123a3d95985766c86915",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "dunst",
+        "lf",
+        "mpv",
+        "neovim",
+        "zathura",
+        "zsh"
+      ]
+    },
+    "nickjj": {
+      "repo": "https://github.com/nickjj/dotfriedrice",
+      "commit": "06a6321f3fbdea84301dfdff1989296e95a43f11",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "tools": [
+        "bat",
+        "btop",
+        "custom-script",
+        "fastfetch",
+        "ghostty",
+        "lazyvim",
+        "mako",
+        "mpv",
+        "neovim",
+        "niri",
+        "tmux",
+        "waybar",
+        "windows-terminal",
+        "zathura",
+        "zsh"
+      ]
+    },
+    "omerxx": {
+      "repo": "https://github.com/omerxx/dotfiles",
+      "commit": "c6fb1b40b15140f597f374f3ad92ae632f590e35",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "aerospace",
+        "atuin",
+        "gh-dash",
+        "ghostty",
+        "hammerspoon",
+        "home-manager",
+        "karabiner",
+        "lazyvim",
+        "neovim",
+        "nix",
+        "nix-darwin",
+        "nushell",
+        "opencode",
+        "sketchybar",
+        "skhd",
+        "starship",
+        "stow",
+        "tmux",
+        "wezterm",
+        "zellij",
+        "zsh"
+      ]
+    },
+    "piotr1215": {
+      "repo": "https://github.com/Piotr1215/dotfiles",
+      "commit": "462b4fb8863e5e80b58a0021a0c7d9463cf46aee",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "alacritty",
+        "ansible",
+        "claude-code",
+        "codex",
+        "direnv",
+        "git",
+        "hyprland",
+        "lazygit",
+        "mpv",
+        "neovim",
+        "starship",
+        "stow",
+        "tmux",
+        "waybar",
+        "wofi",
+        "yazi",
+        "zsh"
+      ]
+    },
+    "rwxrob": {
+      "repo": "https://github.com/rwxrob/dot",
+      "commit": "f78b9e3a21f780e2123af220e573644b0133844e",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "bash",
+        "custom-script",
+        "iterm2",
+        "opencode",
+        "tmux",
+        "vim",
+        "wezterm"
+      ]
+    },
+    "sylvanfranklin": {
+      "repo": "https://github.com/SylvanFranklin/.config",
+      "commit": "b0a041d4c50c183549abd8c2cb24e22cf86a5c26",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "aerospace",
+        "btop",
+        "gh-dash",
+        "ghostty",
+        "hammerspoon",
+        "homebrew",
+        "karabiner",
+        "lazygit",
+        "neovim",
+        "opencode",
+        "tmux",
+        "yazi",
+        "zsh"
+      ]
+    },
+    "typecraft-dev": {
+      "repo": "https://github.com/typecraft-dev/dotfiles",
+      "commit": "7b170f626184485c0fb933ae799113de177f6904",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "alacritty",
+        "ghostty",
+        "hyprland",
+        "i3",
+        "kitty",
+        "neovim",
+        "picom",
+        "polybar",
+        "rofi",
+        "starship",
+        "stow",
+        "tmux",
+        "waybar",
+        "wofi",
+        "zsh"
+      ]
+    },
+    "wesbos": {
+      "repo": "https://github.com/wesbos/dotfiles",
+      "commit": "4c4b0036eb47465d2be885b799468609024b2028",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "bettertouchtool",
+        "git",
+        "hyper",
+        "karabiner",
+        "zsh"
+      ]
+    }
+  }
+}

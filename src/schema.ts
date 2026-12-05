@@ -1,21 +1,5 @@
 import { z } from 'zod';
 
-/**
- * Setup categories. Each one is an optional list on an entry, and each one has
- * a matching section in data/vocab.yml listing the allowed values.
- */
-export const SETUP_FIELDS = ['os', 'shell', 'editor', 'terminal', 'wm', 'manager'] as const;
-export type SetupField = (typeof SETUP_FIELDS)[number];
-
-export const SETUP_FIELD_LABELS: Record<SetupField, string> = {
-  os: 'OS',
-  shell: 'Shell',
-  editor: 'Editor',
-  terminal: 'Terminal',
-  wm: 'Window manager',
-  manager: 'Dotfiles manager',
-};
-
 export const MAX_TAGS = 5;
 export const MAX_DESCRIPTION_LENGTH = 120;
 export const MAX_NAME_LENGTH = 80;
@@ -63,56 +47,115 @@ const uniqueList = <T extends z.ZodType<string>>(item: T) =>
     .min(1, 'must not be empty (remove the field instead)')
     .refine((list) => new Set(list).size === list.length, 'must not contain duplicates');
 
-/* ------------------------------------------------------------------ vocab */
+/* ---------------------------------------------------------------- catalog */
 
-const vocabCategory = z
+/** Tools that are found by code (layouts, file contents) rather than patterns, so they must be in the catalog. */
+export const CODE_DETECTED_TOOLS = ['bare-repo', 'chezmoi', 'custom-script', 'home-manager', 'nix-darwin', 'stow'] as const;
+
+const regexString = z.string().refine((source) => {
+  try {
+    new RegExp(source);
+    return true;
+  } catch {
+    return false;
+  }
+}, 'must be a valid regular expression');
+
+const labelMap = z
   .record(slugSchema, singleLine(40))
-  .refine((category) => Object.keys(category).length > 0, 'must list at least one value');
+  .refine((map) => Object.keys(map).length > 0, 'must list at least one value');
 
-export const vocabSchema = z.strictObject(
-  Object.fromEntries(SETUP_FIELDS.map((field) => [field, vocabCategory])) as Record<
-    SetupField,
-    typeof vocabCategory
-  >,
-);
+const toolSchema = z.strictObject({
+  name: singleLine(40),
+  categories: uniqueList(slugSchema),
+  os: uniqueList(slugSchema).optional(),
+  detect: uniqueList(z.string().min(1).regex(/^[^/A-Z]+$/, 'must be a lowercase name without "/"')).optional(),
+  paths: uniqueList(regexString).optional(),
+  anywhere: z.boolean().optional(),
+});
 
-export type Vocab = z.infer<typeof vocabSchema>;
+/** data/tools.yml: OSes, categories and the tool catalog. */
+export const catalogSchema = z
+  .strictObject({
+    os: labelMap,
+    categories: labelMap,
+    tools: z.record(slugSchema, toolSchema),
+  })
+  .superRefine((catalog, ctx) => {
+    for (const [slug, tool] of Object.entries(catalog.tools)) {
+      for (const category of tool.categories) {
+        if (!(category in catalog.categories)) {
+          ctx.addIssue({ code: 'custom', path: ['tools', slug, 'categories'], message: `unknown category "${category}"` });
+        }
+      }
+      for (const os of tool.os ?? []) {
+        if (!(os in catalog.os)) ctx.addIssue({ code: 'custom', path: ['tools', slug, 'os'], message: `unknown os "${os}"` });
+      }
+      if (tool.anywhere && !tool.detect) {
+        ctx.addIssue({ code: 'custom', path: ['tools', slug, 'anywhere'], message: 'only makes sense with "detect"' });
+      }
+    }
+    for (const slug of CODE_DETECTED_TOOLS) {
+      if (!(slug in catalog.tools)) {
+        ctx.addIssue({ code: 'custom', path: ['tools'], message: `"${slug}" is detected by code and must stay in the catalog` });
+      }
+    }
+    const names = new Map<string, string>();
+    for (const [slug, tool] of Object.entries(catalog.tools)) {
+      const other = names.get(tool.name.toLowerCase());
+      if (other) ctx.addIssue({ code: 'custom', path: ['tools', slug, 'name'], message: `same name as "${other}"` });
+      names.set(tool.name.toLowerCase(), slug);
+    }
+  });
+
+export type Catalog = z.infer<typeof catalogSchema>;
 
 /* ------------------------------------------------------------------ entry */
 
 /**
- * Builds the entry schema for a given vocabulary, so setup values are checked
- * against data/vocab.yml rather than a list hardcoded here.
+ * Builds the entry schema for a given catalog, so tool and OS values are
+ * checked against data/tools.yml rather than a list hardcoded here.
  */
-export function createEntrySchema(vocab: Vocab) {
-  const setupList = (field: SetupField) => {
-    const allowed = Object.keys(vocab[field]);
-    const value = z.string().refine((v) => allowed.includes(v), {
+export function createEntrySchema(catalog: Catalog) {
+  const fromCatalog = (kind: 'os' | 'tools', label: string) =>
+    z.string().refine((value) => value in catalog[kind], {
       error: (issue) =>
-        `unknown ${field} "${String(issue.input)}". If it's a real tool, add it to data/vocab.yml under "${field}"`,
+        `unknown ${label} "${String(issue.input)}". If it's real, add it to data/tools.yml under "${kind}"`,
     });
-    return uniqueList(value).optional();
-  };
 
-  return z.strictObject({
-    name: singleLine(MAX_NAME_LENGTH),
-    repo: httpsUrl,
-    description: singleLine(MAX_DESCRIPTION_LENGTH),
+  return z
+    .strictObject({
+      name: singleLine(MAX_NAME_LENGTH),
+      repo: httpsUrl,
+      description: singleLine(MAX_DESCRIPTION_LENGTH),
 
-    website: httpsUrl.optional(),
-    mastodon: mastodonSchema.optional(),
-    bluesky: blueskySchema.optional(),
-    x: xSchema.optional(),
+      website: httpsUrl.optional(),
+      mastodon: mastodonSchema.optional(),
+      bluesky: blueskySchema.optional(),
+      x: xSchema.optional(),
 
-    os: setupList('os'),
-    shell: setupList('shell'),
-    editor: setupList('editor'),
-    terminal: setupList('terminal'),
-    wm: setupList('wm'),
-    manager: setupList('manager'),
+      /** Replaces the detected OS list. */
+      os: uniqueList(fromCatalog('os', 'os')).optional(),
+      /** Added to the detected tools. */
+      tools: uniqueList(fromCatalog('tools', 'tool')).optional(),
+      /** Removed from the detected tools. */
+      ignore: uniqueList(fromCatalog('tools', 'tool')).optional(),
 
-    tags: uniqueList(slugSchema).max(MAX_TAGS, `must have at most ${MAX_TAGS} tags`).optional(),
-  });
+      tags: uniqueList(
+        slugSchema.refine((tag) => !(tag in catalog.tools), {
+          error: (issue) => `"${String(issue.input)}" is a tool, not a tag: it's detected automatically (or add it to "tools")`,
+        }),
+      )
+        .max(MAX_TAGS, `must have at most ${MAX_TAGS} tags`)
+        .optional(),
+    })
+    .superRefine((entry, ctx) => {
+      for (const tool of entry.ignore ?? []) {
+        if (entry.tools?.includes(tool)) {
+          ctx.addIssue({ code: 'custom', path: ['ignore'], message: `"${tool}" is in both "tools" and "ignore"` });
+        }
+      }
+    });
 }
 
 export type Entry = z.infer<ReturnType<typeof createEntrySchema>>;

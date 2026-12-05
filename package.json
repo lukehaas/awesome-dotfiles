@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "validate": "node scripts/validate.ts",
     "readme": "node scripts/readme.ts",
+    "detect": "node scripts/detect.ts",
     "link-check": "node scripts/link-check.ts",
     "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "typecheck": "astro check && tsc --noEmit"

@@ -3,10 +3,4 @@ repo: https://github.com/typecraft-dev/dotfiles
 description: Linux with Hyprland (Omarchy) and i3, Neovim, tmux and Zsh, with Polybar, Waybar and Rofi
 website: https://typecraft.dev
 x: typecraft_dev
-os: [linux]
-shell: [zsh]
-editor: [neovim]
-terminal: [alacritty, ghostty, kitty]
-wm: [hyprland, i3]
-manager: [stow]
-tags: [omarchy, rice, starship]
+tags: [omarchy, rice]

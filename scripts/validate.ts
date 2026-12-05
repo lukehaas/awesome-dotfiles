@@ -1,5 +1,5 @@
 /**
- * Validates data/ (entries and vocab).
+ * Validates data/ (entries and the tool catalog).
  *
  *   npm run validate                  validate everything, check links
  *   npm run validate -- --offline     skip link checks

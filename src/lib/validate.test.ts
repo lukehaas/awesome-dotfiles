@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { makeDataDir, VALID_ENTRY } from '../test/fixtures.ts';
+import type { Detection } from './detect.ts';
 import type { LinkResult } from './links.ts';
 import { formatReport, validate } from './validate.ts';
 
@@ -16,6 +17,8 @@ async function withDirs<T>(base: Record<string, string>, candidate: Record<strin
     await c.cleanup();
   }
 }
+
+const fakeScan = async (): Promise<Detection> => ({ os: ['linux'], tools: ['fish', 'neovim', 'stow'] });
 
 const recordLinks = (results: Record<string, LinkResult['state']> = {}) => {
   const checked: string[] = [];
@@ -33,7 +36,7 @@ test('only checks links of new or changed entries', async () => {
     { 'dotfiles/jane.yml': VALID_ENTRY, 'dotfiles/bob.yml': OTHER_ENTRY },
     async ({ base, candidate }) => {
       const { checked, checkLink } = recordLinks();
-      const report = await validate({ dataDir: candidate, baseDataDir: base, checkLink });
+      const report = await validate({ dataDir: candidate, baseDataDir: base, checkLink, scan: fakeScan });
       assert.deepEqual(report.errors, []);
       assert.deepEqual(report.changedEntries, ['data/dotfiles/bob.yml']);
       assert.deepEqual(checked, ['https://github.com/bob/dotfiles']);
@@ -48,17 +51,17 @@ test('dead links are errors, unconfirmed links are warnings', async () => {
       'https://github.com/janedoe/dotfiles': 'dead',
       'https://github.com/bob/dotfiles': 'unknown',
     });
-    const report = await validate({ dataDir: candidate, baseDataDir: base, checkLink });
+    const report = await validate({ dataDir: candidate, baseDataDir: base, checkLink, scan: fakeScan });
     assert.deepEqual(report.errors.map((e) => e.file), ['data/dotfiles/jane.yml']);
     assert.deepEqual(report.warnings.map((w) => w.file), ['data/dotfiles/bob.yml']);
   });
 });
 
-test('contributors may only change entries and the vocab', async () => {
+test('contributors may only change entries and the tool catalog', async () => {
   await withDirs({}, { 'dotfiles/jane.yml': VALID_ENTRY }, async ({ candidate }) => {
-    const changedFiles = ['data/dotfiles/jane.yml', 'data/vocab.yml', 'data/dotfiles/removed.yml', 'scripts/validate.ts', 'data/LICENSE'];
+    const changedFiles = ['data/dotfiles/jane.yml', 'data/tools.yml', 'data/dotfiles/removed.yml', 'data/detected.json', 'scripts/validate.ts', 'data/LICENSE'];
     const report = await validate({ dataDir: candidate, changedFiles, network: false });
-    assert.deepEqual(report.errors.map((e) => e.file), ['scripts/validate.ts', 'data/LICENSE']);
+    assert.deepEqual(report.errors.map((e) => e.file), ['data/detected.json', 'scripts/validate.ts', 'data/LICENSE']);
 
     const maintainer = await validate({ dataDir: candidate, changedFiles, allowAnyPath: true, network: false });
     assert.deepEqual(maintainer.errors, []);
@@ -81,6 +84,7 @@ test('report puts contributor-controlled text inside a code block', () => {
     totalEntries: 1,
     changedEntries: ['data/dotfiles/x.yml'],
     linksChecked: 0,
+    setups: [],
   });
   assert.match(markdown, /❌ Validation failed/);
   const fence = markdown.match(/^(`{4,})text$/m)?.[1];
@@ -90,7 +94,36 @@ test('report puts contributor-controlled text inside a code block', () => {
 });
 
 test('passing report', () => {
-  const markdown = formatReport({ errors: [], warnings: [], totalEntries: 3, changedEntries: ['a'], linksChecked: 1 });
+  const markdown = formatReport({ errors: [], warnings: [], totalEntries: 3, changedEntries: ['a'], linksChecked: 1, setups: [] });
   assert.match(markdown, /✅ Validation passed/);
   assert.match(markdown, /Checked 1 changed entry \(3 in total\), 1 link\./);
+});
+
+test('shows each changed entry\'s setup: detected tools plus overrides, as display names', async () => {
+  const entry = `${VALID_ENTRY}os: [macos]\ntools: [dwm]\nignore: [stow]\n`;
+  await withDirs({}, { 'dotfiles/jane.yml': entry }, async ({ base, candidate }) => {
+    const { checkLink } = recordLinks();
+    const report = await validate({ dataDir: candidate, baseDataDir: base, checkLink, scan: fakeScan });
+    assert.deepEqual(report.setups, [{ file: 'data/dotfiles/jane.yml', os: ['macOS'], tools: ['dwm', 'fish', 'Neovim'] }]);
+    assert.match(formatReport(report), /Detected setup[\s\S]*tools: dwm, fish, Neovim/);
+  });
+});
+
+test('a repo that cannot be scanned is a warning, not an error', async () => {
+  await withDirs({}, { 'dotfiles/jane.yml': VALID_ENTRY }, async ({ base, candidate }) => {
+    const { checkLink } = recordLinks();
+    const scan = async (): Promise<Detection> => {
+      throw new Error('clone failed');
+    };
+    const report = await validate({ dataDir: candidate, baseDataDir: base, checkLink, scan });
+    assert.deepEqual(report.errors, []);
+    assert.match(report.warnings.map((w) => w.message).join(), /could not detect tools: clone failed/);
+  });
+});
+
+test('a corrupt detected.json is an error', async () => {
+  await withDirs({}, { 'dotfiles/jane.yml': VALID_ENTRY, 'detected.json': '{"catalog": 1}' }, async ({ candidate }) => {
+    const report = await validate({ dataDir: candidate, network: false });
+    assert.deepEqual(report.errors.map((e) => e.file), ['data/detected.json']);
+  });
 });

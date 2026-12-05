@@ -1,10 +1,4 @@
 name: Dreams of Code
 repo: https://github.com/dreamsofcode-io/dotfiles
 description: Arch Linux dotfiles with Neovim, tmux and several window managers, managed with GNU Stow
-os: [linux, macos]
-shell: [zsh, fish]
-editor: [neovim, emacs]
-terminal: [alacritty, foot]
-wm: [awesome, dwm, i3, sway]
-manager: [stow, nix-darwin, home-manager]
-tags: [arch, tmux]
+tags: [arch]

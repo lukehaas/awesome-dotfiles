@@ -17,9 +17,9 @@ const readmePath = join(root, 'README.md');
 
 const { values } = parseArgs({ options: { check: { type: 'boolean', default: false } } });
 
-const { vocab, entries, problems } = await loadDataset(join(root, 'data'));
-// vocab is null only when it failed validation, which is also reported in problems.
-if (problems.length > 0 || vocab === null) {
+const { catalog, entries, problems } = await loadDataset(join(root, 'data'));
+// catalog is null only when it failed validation, which is also reported in problems.
+if (problems.length > 0 || catalog === null) {
   for (const { file, message } of problems) console.error(`${file}: ${message}`);
   console.error('\nREADME not generated: fix the data problems above (npm run validate).');
   process.exit(1);

@@ -1,10 +1,10 @@
-# Weekly check that every listed repo and website still exists.
+# Monthly check that every listed repo and website still exists.
 # Keeps one open "dead-links" issue up to date, and closes it when all links work.
 name: Link check
 
 on:
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 6 1 * *'
   workflow_dispatch:
 
 permissions:

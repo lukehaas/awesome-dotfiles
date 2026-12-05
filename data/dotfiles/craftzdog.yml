@@ -2,9 +2,4 @@ name: Takuya Matsuyama
 repo: https://github.com/craftzdog/dotfiles
 description: "The devaslife setup: fish and Neovim, managed with chezmoi across macOS, Linux and Windows"
 website: https://www.craftz.dog/
-os: [macos, linux, windows]
-shell: [fish, powershell]
-editor: [neovim]
-terminal: [ghostty]
-manager: [chezmoi]
 tags: [cross-platform]

@@ -1,0 +1,60 @@
+# Detects which tools each listed repo configures and commits data/detected.json.
+#
+# Runs after entries or the tool catalog change on main, and monthly to pick up
+# changes in the listed repos (only repos with new commits are rescanned). Repos are cloned without a working tree (file
+# list only, plus README and Nix flakes read as text); nothing from them is run.
+name: Detect tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/dotfiles/**
+      - data/tools.yml
+      - src/lib/detect.ts
+      - src/lib/scan.ts
+      - src/lib/git.ts
+      - scripts/detect.ts
+  schedule:
+    - cron: '0 5 1 * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Rescan every repo
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: detect
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Detect
+        env:
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ]; then npm run detect -- --all; else npm run detect; fi
+      - name: Commit data/detected.json if it changed
+        run: |
+          if git diff --quiet -- data/detected.json; then
+            echo "data/detected.json is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/detected.json
+          git commit -m 'chore: update detected tools'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

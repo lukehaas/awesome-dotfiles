@@ -2,9 +2,3 @@ name: Sylvan Franklin
 repo: https://github.com/SylvanFranklin/.config
 description: MacBook config for Ghostty, Neovim, tmux, Karabiner-Elements and AeroSpace, cloned straight into ~/.config
 website: https://sylvanfranklin.com
-os: [macos]
-shell: [zsh]
-editor: [neovim]
-terminal: [ghostty]
-wm: [aerospace]
-tags: [karabiner, tmux]

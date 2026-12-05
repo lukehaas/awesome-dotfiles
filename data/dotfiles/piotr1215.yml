@@ -2,10 +2,4 @@ name: Piotr
 repo: https://github.com/Piotr1215/dotfiles
 description: Pop!_OS dotfiles with Hyprland, Neovim and tmux, installed by an Ansible playbook and GNU Stow
 website: https://cloudrumble.net
-os: [linux]
-shell: [zsh]
-editor: [neovim]
-terminal: [alacritty]
-wm: [hyprland]
-manager: [ansible, stow]
-tags: [pop-os, tmux, devops]
+tags: [pop-os, devops]

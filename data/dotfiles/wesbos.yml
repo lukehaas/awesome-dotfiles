@@ -3,8 +3,4 @@ repo: https://github.com/wesbos/dotfiles
 description: Wes Bos's settings for VS Code, Zsh, Hyper, Karabiner and BetterTouchTool
 website: https://www.wesbos.com
 x: wesbos
-os: [macos]
-shell: [zsh]
-editor: [vscode]
-terminal: [hyper]
-tags: [karabiner, bettertouchtool]
+tools: [vscode]

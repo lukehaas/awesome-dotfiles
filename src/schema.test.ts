@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createEntrySchema, vocabSchema } from './schema.ts';
-import { VOCAB } from './test/fixtures.ts';
+import { catalogSchema, createEntrySchema } from './schema.ts';
+import { CATALOG, REAL_CATALOG } from './test/fixtures.ts';
 
-const schema = createEntrySchema(VOCAB);
+const schema = createEntrySchema(CATALOG);
 const base = { name: 'Jane Doe', repo: 'https://github.com/janedoe/dotfiles', description: 'My setup' };
 
 const messages = (input: unknown) => {
@@ -24,11 +24,8 @@ test('accepts a full entry', () => {
       bluesky: 'jane.bsky.social',
       x: 'jane_doe',
       os: ['linux', 'macos'],
-      shell: ['fish'],
-      editor: ['neovim'],
-      terminal: ['ghostty'],
-      wm: ['hyprland'],
-      manager: ['stow'],
+      tools: ['dwm'],
+      ignore: ['stow'],
       tags: ['minimal', 'tiling'],
     }),
     [],
@@ -36,14 +33,13 @@ test('accepts a full entry', () => {
 });
 
 test('requires name, repo and description', () => {
-  const result = messages({});
-  assert.equal(result.length, 3);
+  assert.equal(messages({}).length, 3);
 });
 
 test('rejects unknown keys, including removed fields', () => {
-  assert.match(messages({ ...base, twitter: 'jane' }).join(), /twitter/);
-  assert.match(messages({ ...base, country: 'GB' }).join(), /country/);
-  assert.match(messages({ ...base, emoji: '🐧' }).join(), /emoji/);
+  for (const key of ['twitter', 'country', 'emoji', 'editor', 'shell', 'wm', 'manager']) {
+    assert.match(messages({ ...base, [key]: 'x' }).join(), new RegExp(key), key);
+  }
 });
 
 test('requires https URLs', () => {
@@ -58,20 +54,26 @@ test('rejects multi-line or overlong text', () => {
   assert.notDeepEqual(messages({ ...base, name: ' Jane' }), []);
 });
 
-test('validates setup values against the vocab, with a helpful message', () => {
-  const [message] = messages({ ...base, editor: ['nvim'] });
-  assert.match(message ?? '', /unknown editor "nvim".*data\/vocab\.yml/);
+test('tools, ignore and os must exist in the catalog, with a helpful message', () => {
+  assert.match(messages({ ...base, tools: ['nvim'] }).join(), /unknown tool "nvim".*data\/tools\.yml/);
+  assert.match(messages({ ...base, ignore: ['nvim'] }).join(), /unknown tool "nvim"/);
+  assert.match(messages({ ...base, os: ['beos'] }).join(), /unknown os "beos"/);
+});
+
+test('a tool cannot be both added and ignored', () => {
+  assert.match(messages({ ...base, tools: ['dwm'], ignore: ['dwm'] }).join(), /both "tools" and "ignore"/);
 });
 
 test('rejects empty and duplicate lists', () => {
-  assert.notDeepEqual(messages({ ...base, os: [] }), []);
+  assert.notDeepEqual(messages({ ...base, tools: [] }), []);
   assert.notDeepEqual(messages({ ...base, os: ['linux', 'linux'] }), []);
 });
 
-test('limits tags', () => {
+test('tags: limited, slugs, and never a tool', () => {
   assert.deepEqual(messages({ ...base, tags: ['a', 'b', 'c', 'd', 'e'] }), []);
   assert.notDeepEqual(messages({ ...base, tags: ['a', 'b', 'c', 'd', 'e', 'f'] }), []);
   assert.notDeepEqual(messages({ ...base, tags: ['Not A Slug'] }), []);
+  assert.match(messages({ ...base, tags: ['neovim'] }).join(), /"neovim" is a tool, not a tag/);
 });
 
 test('validates social fields loosely', () => {
@@ -83,11 +85,22 @@ test('validates social fields loosely', () => {
   assert.notDeepEqual(messages({ ...base, website: 42 }), []);
 });
 
-test('vocab requires every category, slug keys and at least one value', () => {
-  assert.equal(vocabSchema.safeParse(VOCAB).success, true);
-  assert.equal(vocabSchema.safeParse({ ...VOCAB, os: {} }).success, false);
-  assert.equal(vocabSchema.safeParse({ ...VOCAB, os: { 'Mac OS': 'macOS' } }).success, false);
-  const { wm: _wm, ...missing } = VOCAB;
-  assert.equal(vocabSchema.safeParse(missing).success, false);
-  assert.equal(vocabSchema.safeParse({ ...VOCAB, extra: { a: 'A' } }).success, false);
+test('the real catalog (data/tools.yml) is valid', () => {
+  assert.ok(Object.keys(REAL_CATALOG.tools).length > 50);
+});
+
+test('catalog: categories and os must exist, regexes must compile, code-detected tools must stay', () => {
+  const tool = (extra: object) => ({ ...CATALOG, tools: { ...CATALOG.tools, x: { name: 'X', categories: ['editor'], ...extra } } });
+  const issues = (catalog: unknown) => {
+    const result = catalogSchema.safeParse(catalog);
+    return result.success ? '' : result.error.issues.map((i) => i.message).join(' | ');
+  };
+  assert.equal(issues(tool({})), '');
+  assert.match(issues(tool({ categories: ['nope'] })), /unknown category "nope"/);
+  assert.match(issues(tool({ os: ['beos'] })), /unknown os "beos"/);
+  assert.match(issues(tool({ paths: ['(unclosed'] })), /valid regular expression/);
+  assert.match(issues(tool({ detect: ['Has/Slash'] })), /lowercase name/);
+  assert.match(issues(tool({ name: 'Neovim' })), /same name as "neovim"/);
+  const { stow: _stow, ...withoutStow } = CATALOG.tools;
+  assert.match(issues({ ...CATALOG, tools: withoutStow }), /"stow" is detected by code/);
 });

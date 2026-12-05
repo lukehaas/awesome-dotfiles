@@ -82,8 +82,8 @@ test('refuses symlinked entries', async () => {
   }
 });
 
-test('stops at an invalid vocab', async () => {
-  const dataset = await load({ 'vocab.yml': 'os: {}\n', 'dotfiles/jane.yml': VALID_ENTRY });
-  assert.equal(dataset.vocab, null);
-  assert.ok(dataset.problems.some((p) => p.file === 'data/vocab.yml'));
+test('stops at an invalid catalog', async () => {
+  const dataset = await load({ 'tools.yml': 'os: {}\n', 'dotfiles/jane.yml': VALID_ENTRY });
+  assert.equal(dataset.catalog, null);
+  assert.ok(dataset.problems.some((p) => p.file === 'data/tools.yml'));
 });

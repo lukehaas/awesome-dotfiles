@@ -2,7 +2,7 @@ import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseDocument } from 'yaml';
 import type { z } from 'zod';
-import { createEntrySchema, slugSchema, vocabSchema, type Entry, type Vocab } from '../schema.ts';
+import { catalogSchema, createEntrySchema, slugSchema, type Catalog, type Entry } from '../schema.ts';
 import { normalizeRepoUrl } from './repo.ts';
 
 /** A problem in one data file. `file` is always shown relative to the repo root, e.g. "data/dotfiles/luke.yml". */
@@ -20,17 +20,18 @@ export interface LoadedEntry {
 }
 
 export interface Dataset {
-  vocab: Vocab | null;
+  catalog: Catalog | null;
   entries: LoadedEntry[];
   problems: Problem[];
 }
 
 export const DOTFILES_DIR = 'dotfiles';
-export const VOCAB_FILE = 'vocab.yml';
+export const CATALOG_FILE = 'tools.yml';
 export const ENTRY_EXTENSION = '.yml';
 
 /** Entry files are a few hundred bytes; anything far bigger is a mistake or abuse. */
 const MAX_FILE_BYTES = 16 * 1024;
+const MAX_CATALOG_BYTES = 512 * 1024;
 
 const label = (...parts: string[]) => ['data', ...parts].join('/');
 
@@ -49,17 +50,17 @@ export async function loadDataset(dataDir: string): Promise<Dataset> {
   await assertRealDirectory(dataDir);
   const problems: Problem[] = [];
 
-  const vocabFile = label(VOCAB_FILE);
-  const vocabRaw = await readDataFile(join(dataDir, VOCAB_FILE), vocabFile, problems);
-  if (vocabRaw === null) return { vocab: null, entries: [], problems };
+  const catalogFile = label(CATALOG_FILE);
+  const catalogRaw = await readDataFile(join(dataDir, CATALOG_FILE), catalogFile, problems, MAX_CATALOG_BYTES);
+  if (catalogRaw === null) return { catalog: null, entries: [], problems };
 
-  const vocabParsed = vocabSchema.safeParse(vocabRaw.data);
-  if (!vocabParsed.success) {
-    problems.push(...issuesToProblems(vocabFile, vocabParsed.error));
-    return { vocab: null, entries: [], problems };
+  const catalogParsed = catalogSchema.safeParse(catalogRaw.data);
+  if (!catalogParsed.success) {
+    problems.push(...issuesToProblems(catalogFile, catalogParsed.error));
+    return { catalog: null, entries: [], problems };
   }
-  const vocab = vocabParsed.data;
-  const entrySchema = createEntrySchema(vocab);
+  const catalog = catalogParsed.data;
+  const entrySchema = createEntrySchema(catalog);
 
   const dotfilesDir = join(dataDir, DOTFILES_DIR);
   await assertRealDirectory(dotfilesDir);
@@ -101,7 +102,7 @@ export async function loadDataset(dataDir: string): Promise<Dataset> {
   }
 
   problems.push(...findDuplicateRepos(entries));
-  return { vocab, entries, problems };
+  return { catalog, entries, problems };
 }
 
 /** Each repository may appear only once in the whole list. */
@@ -138,6 +139,7 @@ async function readDataFile(
   path: string,
   file: string,
   problems: Problem[],
+  maxBytes = MAX_FILE_BYTES,
 ): Promise<{ source: string; data: unknown } | null> {
   let stats;
   try {
@@ -150,8 +152,8 @@ async function readDataFile(
     problems.push({ file, message: 'must be a regular file (no folders or symlinks)' });
     return null;
   }
-  if (stats.size > MAX_FILE_BYTES) {
-    problems.push({ file, message: `file is too large (max ${MAX_FILE_BYTES / 1024} KB)` });
+  if (stats.size > maxBytes) {
+    problems.push({ file, message: `file is too large (max ${maxBytes / 1024} KB)` });
     return null;
   }
 

@@ -4,9 +4,4 @@ description: "DotFriedRice: an opinionated one-command setup for Arch, Debian, W
 website: https://nickjanetakis.com
 x: nickjanetakis
 os: [linux, macos, windows]
-shell: [zsh]
-editor: [neovim]
-terminal: [ghostty, windows-terminal]
-wm: [niri]
-manager: [custom-script]
-tags: [tmux, arch, wsl]
+tags: [arch, wsl]

@@ -1,0 +1,516 @@
+# The tool catalog: every tool a dotfiles repo can be detected as configuring.
+#
+# Entries don't list their tools: they're detected from each repo's files.
+# This file says what to look for and how to show it.
+#
+#   name:        display name
+#   categories:  one or more keys from `categories`, for grouping on the website
+#   os:          OSes a config for this tool implies (optional)
+#   detect:      file or folder names that mean "has a config for this tool" (optional).
+#                Lowercase, without the leading dot; "tmux" matches tmux/, .tmux.conf
+#                and tmux.conf. Matched at the start of a path, or straight after a
+#                config folder (.config/, home/, config/) or a Stow package folder.
+#   paths:       regular expressions for distinctive deeper paths (optional)
+#   anywhere:    match `detect` names at any depth, for marker files (optional)
+#
+# A tool with no detect/paths is either found by code (Stow and chezmoi layouts,
+# Nix flakes, bare repos, install scripts) or can only be added by hand with
+# `tools:` in an entry.
+#
+# Adding a tool? Keep `tools` alphabetical.
+
+os:
+  freebsd: FreeBSD
+  linux: Linux
+  macos: macOS
+  netbsd: NetBSD
+  openbsd: OpenBSD
+  windows: Windows
+
+categories:
+  ai: AI tools
+  automation: Automation
+  cli: CLI tools
+  compositor: Compositor
+  desktop-environment: Desktop environment
+  dotfiles-manager: Dotfiles manager
+  editor: Editor
+  file-manager: File manager
+  git: Git
+  keyboard: Keyboard
+  launcher: Launcher
+  media: Media
+  multiplexer: Terminal multiplexer
+  notifications: Notifications
+  package-manager: Package manager
+  prompt: Prompt
+  shell: Shell
+  status-bar: Status bar
+  system-info: System info
+  system-monitor: System monitor
+  terminal: Terminal
+  window-management: Window management
+
+tools:
+  aerospace:
+    name: AeroSpace
+    categories: [window-management]
+    os: [macos]
+    detect: [aerospace]
+  alacritty:
+    name: Alacritty
+    categories: [terminal]
+    detect: [alacritty]
+  amethyst:
+    name: Amethyst
+    categories: [window-management]
+    os: [macos]
+    detect: [amethyst]
+  ansible:
+    name: Ansible
+    categories: [dotfiles-manager]
+    detect: [ansible.cfg, ansible]
+    paths: ['(^|/)[^/]*(ansible|playbook)[^/]*\.ya?ml$']
+  asdf:
+    name: asdf
+    categories: [package-manager]
+    detect: [tool-versions, asdf]
+  atuin:
+    name: Atuin
+    categories: [cli]
+    detect: [atuin]
+  awesome:
+    name: awesome
+    categories: [window-management]
+    os: [linux]
+    detect: [awesome]
+  bare-repo:
+    name: Bare git repo
+    categories: [dotfiles-manager]
+  bash:
+    name: Bash
+    categories: [shell]
+    detect: [bash, bashrc, bash_profile, bash_aliases]
+  bat:
+    name: bat
+    categories: [cli]
+    detect: [bat]
+  bettertouchtool:
+    name: BetterTouchTool
+    categories: [automation, keyboard]
+    os: [macos]
+    paths: ['\.bttpreset$']
+  bspwm:
+    name: bspwm
+    categories: [window-management]
+    os: [linux]
+    detect: [bspwm]
+  btop:
+    name: btop
+    categories: [system-monitor]
+    detect: [btop]
+  chezmoi:
+    name: chezmoi
+    categories: [dotfiles-manager]
+    detect: [chezmoiroot, chezmoiignore, chezmoiexternal, chezmoiversion]
+    anywhere: true
+  claude-code:
+    name: Claude Code
+    categories: [ai]
+    detect: [claude]
+  codex:
+    name: Codex
+    categories: [ai]
+    detect: [codex]
+  cursor:
+    name: Cursor
+    categories: [editor]
+    paths: ['(^|/)cursor/user/']
+  custom-script:
+    name: Custom script
+    categories: [dotfiles-manager]
+  direnv:
+    name: direnv
+    categories: [cli]
+    detect: [direnv, direnvrc]
+  dotbot:
+    name: Dotbot
+    categories: [dotfiles-manager]
+    detect: [install.conf.yaml, install.conf.yml, dotbot]
+  dotter:
+    name: Dotter
+    categories: [dotfiles-manager]
+    detect: [dotter]
+  dunst:
+    name: Dunst
+    categories: [notifications]
+    os: [linux]
+    detect: [dunst]
+  dwm:
+    name: dwm
+    categories: [window-management]
+    os: [linux]
+    detect: [dwm]
+  elvish:
+    name: Elvish
+    categories: [shell]
+    detect: [elvish]
+  emacs:
+    name: Emacs
+    categories: [editor]
+    detect: [emacs, emacs.d, doom, spacemacs]
+  espanso:
+    name: espanso
+    categories: [keyboard, automation]
+    detect: [espanso]
+  fastfetch:
+    name: fastfetch
+    categories: [system-info]
+    detect: [fastfetch]
+  fish:
+    name: fish
+    categories: [shell]
+    detect: [fish]
+  foot:
+    name: foot
+    categories: [terminal]
+    os: [linux]
+    detect: [foot]
+  gh-dash:
+    name: gh-dash
+    categories: [git]
+    detect: [gh-dash]
+  ghostty:
+    name: Ghostty
+    categories: [terminal]
+    detect: [ghostty]
+  git:
+    name: Git
+    categories: [git]
+    detect: [gitconfig, git]
+  gnome:
+    name: GNOME
+    categories: [desktop-environment]
+    os: [linux]
+  gnome-terminal:
+    name: GNOME Terminal
+    categories: [terminal]
+    os: [linux]
+  hammerspoon:
+    name: Hammerspoon
+    categories: [automation, window-management]
+    os: [macos]
+    detect: [hammerspoon]
+  helix:
+    name: Helix
+    categories: [editor]
+    detect: [helix]
+  home-manager:
+    name: Home Manager
+    categories: [dotfiles-manager]
+    detect: [home-manager]
+    paths: ['(^|/)home\.nix$']
+  homebrew:
+    name: Homebrew
+    categories: [package-manager]
+    detect: [brewfile, brew]
+  htop:
+    name: htop
+    categories: [system-monitor]
+    detect: [htop, htoprc]
+  hyper:
+    name: Hyper
+    categories: [terminal]
+    detect: [hyper]
+  hyprland:
+    name: Hyprland
+    categories: [window-management, compositor]
+    os: [linux]
+    detect: [hypr, hyprland]
+  i3:
+    name: i3
+    categories: [window-management]
+    os: [linux]
+    detect: [i3]
+  iterm2:
+    name: iTerm2
+    categories: [terminal]
+    os: [macos]
+    detect: [iterm, iterm2]
+    paths: ['com\.googlecode\.iterm2', '\.itermcolors$', '(^|/)iterm2?/']
+  jetbrains:
+    name: JetBrains IDEs
+    categories: [editor]
+    detect: [ideavimrc, jetbrains]
+  kakoune:
+    name: Kakoune
+    categories: [editor]
+    detect: [kak, kakoune]
+  kanata:
+    name: kanata
+    categories: [keyboard]
+    detect: [kanata]
+  karabiner:
+    name: Karabiner-Elements
+    categories: [keyboard]
+    os: [macos]
+    detect: [karabiner]
+  kde-plasma:
+    name: KDE Plasma
+    categories: [desktop-environment]
+    os: [linux]
+  kitty:
+    name: kitty
+    categories: [terminal]
+    detect: [kitty]
+  konsole:
+    name: Konsole
+    categories: [terminal]
+    os: [linux]
+    detect: [konsolerc]
+  ksh:
+    name: KornShell
+    categories: [shell]
+    detect: [kshrc]
+  lazygit:
+    name: lazygit
+    categories: [git]
+    detect: [lazygit]
+  lazyvim:
+    name: LazyVim
+    categories: [editor]
+    paths: ['(^|/)lazyvim\.json$']
+  lf:
+    name: lf
+    categories: [file-manager]
+    detect: [lf]
+  mackup:
+    name: Mackup
+    categories: [dotfiles-manager]
+    detect: [mackup.cfg, mackup]
+  mako:
+    name: mako
+    categories: [notifications]
+    os: [linux]
+    detect: [mako]
+  micro:
+    name: micro
+    categories: [editor]
+    detect: [micro]
+  mise:
+    name: mise
+    categories: [package-manager]
+    detect: [mise]
+  mpv:
+    name: mpv
+    categories: [media]
+    detect: [mpv]
+  nano:
+    name: nano
+    categories: [editor]
+    detect: [nanorc]
+  neofetch:
+    name: Neofetch
+    categories: [system-info]
+    detect: [neofetch]
+  neovim:
+    name: Neovim
+    categories: [editor]
+    detect: [nvim, neovim]
+  niri:
+    name: niri
+    categories: [window-management, compositor]
+    os: [linux]
+    detect: [niri]
+  nix:
+    name: Nix
+    categories: [package-manager]
+    paths: ['\.nix$']
+  nix-darwin:
+    name: nix-darwin
+    categories: [dotfiles-manager, package-manager]
+    os: [macos]
+    detect: [nix-darwin, darwin-configuration.nix]
+  nnn:
+    name: nnn
+    categories: [file-manager]
+    detect: [nnn]
+  nushell:
+    name: Nushell
+    categories: [shell]
+    detect: [nushell, nu]
+  opencode:
+    name: opencode
+    categories: [ai]
+    detect: [opencode]
+  picom:
+    name: picom
+    categories: [compositor]
+    os: [linux]
+    detect: [picom]
+  polybar:
+    name: Polybar
+    categories: [status-bar]
+    os: [linux]
+    detect: [polybar]
+  powershell:
+    name: PowerShell
+    categories: [shell]
+    detect: [powershell]
+    paths: ['microsoft\.powershell_profile\.ps1$']
+  qtile:
+    name: Qtile
+    categories: [window-management]
+    os: [linux]
+    detect: [qtile]
+  ranger:
+    name: ranger
+    categories: [file-manager]
+    detect: [ranger]
+  rcm:
+    name: rcm
+    categories: [dotfiles-manager]
+    detect: [rcrc]
+  rectangle:
+    name: Rectangle
+    categories: [window-management]
+    os: [macos]
+    detect: [rectangle]
+  rio:
+    name: Rio
+    categories: [terminal]
+    detect: [rio]
+  river:
+    name: river
+    categories: [window-management, compositor]
+    os: [linux]
+    detect: [river]
+  rofi:
+    name: Rofi
+    categories: [launcher]
+    os: [linux]
+    detect: [rofi]
+  sesh:
+    name: sesh
+    categories: [multiplexer]
+    detect: [sesh]
+  sketchybar:
+    name: SketchyBar
+    categories: [status-bar]
+    os: [macos]
+    detect: [sketchybar]
+  skhd:
+    name: skhd
+    categories: [keyboard]
+    os: [macos]
+    detect: [skhd, skhdrc]
+  st:
+    name: st
+    categories: [terminal]
+    os: [linux]
+    detect: [st]
+  starship:
+    name: Starship
+    categories: [prompt]
+    detect: [starship]
+  stow:
+    name: GNU Stow
+    categories: [dotfiles-manager]
+    detect: [stowrc, stow-local-ignore, stow-global-ignore]
+    anywhere: true
+  sublime-text:
+    name: Sublime Text
+    categories: [editor]
+    detect: [sublime-text, sublime text, sublime-text-3]
+  sway:
+    name: Sway
+    categories: [window-management, compositor]
+    os: [linux]
+    detect: [sway, swayfx]
+  tcsh:
+    name: tcsh
+    categories: [shell]
+    detect: [tcshrc]
+  terminal-app:
+    name: Terminal.app
+    categories: [terminal]
+    os: [macos]
+  tmux:
+    name: tmux
+    categories: [multiplexer]
+    detect: [tmux]
+  vim:
+    name: Vim
+    categories: [editor]
+    detect: [vim, vimrc, gvimrc]
+  vscode:
+    name: VS Code
+    categories: [editor]
+    detect: [vscode, code-insiders]
+    paths: ['(^|/)code(-insiders)?/user/']
+  vscodium:
+    name: VSCodium
+    categories: [editor]
+    detect: [vscodium, codium]
+  warp:
+    name: Warp
+    categories: [terminal]
+    detect: [warp]
+  waybar:
+    name: Waybar
+    categories: [status-bar]
+    os: [linux]
+    detect: [waybar]
+  wezterm:
+    name: WezTerm
+    categories: [terminal, multiplexer]
+    detect: [wezterm]
+  windows-terminal:
+    name: Windows Terminal
+    categories: [terminal]
+    os: [windows]
+    detect: [windows-terminal, windowsterminal]
+    paths: ['microsoft\.windowsterminal']
+  wofi:
+    name: Wofi
+    categories: [launcher]
+    os: [linux]
+    detect: [wofi]
+  xmonad:
+    name: xmonad
+    categories: [window-management]
+    os: [linux]
+    detect: [xmonad]
+  xonsh:
+    name: xonsh
+    categories: [shell]
+    detect: [xonsh, xonshrc]
+  yabai:
+    name: yabai
+    categories: [window-management]
+    os: [macos]
+    detect: [yabai]
+  yadm:
+    name: yadm
+    categories: [dotfiles-manager]
+    detect: [yadm]
+  yazi:
+    name: Yazi
+    categories: [file-manager]
+    detect: [yazi]
+  zathura:
+    name: zathura
+    categories: [media]
+    detect: [zathura]
+  zed:
+    name: Zed
+    categories: [editor]
+    detect: [zed]
+  zellij:
+    name: Zellij
+    categories: [multiplexer]
+    detect: [zellij]
+  zsh:
+    name: Zsh
+    categories: [shell]
+    detect: [zsh, zshrc, zshenv, zprofile, zlogin, p10k, zimrc, zinit, oh-my-zsh]

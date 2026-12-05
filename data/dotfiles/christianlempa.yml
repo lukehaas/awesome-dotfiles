@@ -3,8 +3,3 @@ repo: https://github.com/ChristianLempa/dotfiles
 description: Christian Lempa's macOS setup with Zsh, Helix, Ghostty and Warp, managed with yadm
 website: https://christianlempa.de
 x: christianlempa
-os: [macos]
-shell: [zsh]
-editor: [helix]
-terminal: [ghostty, iterm2, warp]
-manager: [yadm]
