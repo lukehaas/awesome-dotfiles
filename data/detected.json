@@ -1,6 +1,36 @@
 {
-  "catalog": "86c8dc555691aeaa",
+  "catalog": "2227a05883d57f29",
   "entries": {
+    "anishathalye": {
+      "repo": "https://github.com/anishathalye/dotfiles",
+      "commit": "f7e7ecb638208c51941955adf5f2cc80a00e415b",
+      "os": [],
+      "tools": [
+        "bash",
+        "claude-code",
+        "dotbot",
+        "emacs",
+        "git",
+        "tmux",
+        "vim",
+        "zsh"
+      ]
+    },
+    "aylur": {
+      "repo": "https://github.com/Aylur/dotfiles",
+      "commit": "b3a43b1229d747ec089b62b06303eb09cb01d389",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "home-manager",
+        "neovim",
+        "niri",
+        "nix",
+        "nushell",
+        "tmux"
+      ]
+    },
     "bashbunni": {
       "repo": "https://github.com/bashbunni/dotfiles",
       "commit": "ed3b05d0395b644e5bd2925a341f225205bb8f92",
@@ -83,6 +113,40 @@
         "zsh"
       ]
     },
+    "burntsushi": {
+      "repo": "https://github.com/BurntSushi/dotfiles",
+      "commit": "0d6da6a9e3b3c4629282bf2d1d74b89da8450280",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "bash",
+        "codex",
+        "dunst",
+        "helix",
+        "mpv",
+        "neovim",
+        "nushell",
+        "tmux",
+        "vim",
+        "zsh"
+      ]
+    },
+    "caarlos0": {
+      "repo": "https://github.com/caarlos0/dotfiles",
+      "commit": "cc9e65ed0cf4a401699a402c990142aabf62d91f",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "direnv",
+        "fish",
+        "gh-dash",
+        "hammerspoon",
+        "homebrew",
+        "neovim"
+      ]
+    },
     "chrisatmachine": {
       "repo": "https://github.com/chrisatmachine/machfiles",
       "commit": "05c10e06840c38371d68d9e73be8c99300aa984b",
@@ -125,6 +189,23 @@
         "warp",
         "yadm",
         "zsh"
+      ]
+    },
+    "cowboy": {
+      "repo": "https://github.com/cowboy/dotfiles",
+      "commit": "09aa03cab27cdd2496df4a550b32a33af0f9f832",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "ansible",
+        "bash",
+        "git",
+        "htop",
+        "stow",
+        "tmux",
+        "vim"
       ]
     },
     "craftzdog": {
@@ -220,16 +301,141 @@
         "zsh"
       ]
     },
+    "felixkratz": {
+      "repo": "https://github.com/FelixKratz/dotfiles",
+      "commit": "67ad686ea6d4c29ccd54fdaa42cdf35f37a7219c",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "helix",
+        "jankyborders",
+        "kitty",
+        "sketchybar",
+        "skhd",
+        "starship",
+        "tmux",
+        "yabai",
+        "zsh"
+      ]
+    },
+    "folke": {
+      "repo": "https://github.com/folke/dot",
+      "commit": "e3e971362149aa013b1498e6fdcd775138c7eab5",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "tools": [
+        "alacritty",
+        "ansible",
+        "atuin",
+        "bat",
+        "claude-code",
+        "fastfetch",
+        "fish",
+        "ghostty",
+        "git",
+        "hyprland",
+        "kitty",
+        "lazygit",
+        "lazyvim",
+        "mise",
+        "neovim",
+        "niri",
+        "powershell",
+        "rofi",
+        "starship",
+        "tmux",
+        "vim",
+        "wezterm",
+        "zellij"
+      ]
+    },
+    "garybernhardt": {
+      "repo": "https://github.com/garybernhardt/dotfiles",
+      "commit": "eed3bbab874f15ddbaaf0341fac1923c12b30b5b",
+      "os": [],
+      "tools": [
+        "bash",
+        "git",
+        "tmux",
+        "vim",
+        "zsh"
+      ]
+    },
+    "hlissner": {
+      "repo": "https://github.com/hlissner/dotfiles",
+      "commit": "8ea69ac3e2486e7196d835fff283c611abe10749",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "bash",
+        "claude-code",
+        "emacs",
+        "foot",
+        "home-manager",
+        "neovim",
+        "niri",
+        "nix",
+        "rofi",
+        "tmux",
+        "yazi",
+        "zellij",
+        "zsh"
+      ]
+    },
     "jessarcher": {
       "repo": "https://github.com/jessarcher/dotfiles",
       "commit": "937de502c829412ac89bebc8825161457177a7d1",
       "os": [],
       "tools": [
-        "custom-script",
         "kitty",
         "neovim",
         "tmux",
         "zsh"
+      ]
+    },
+    "jessfraz": {
+      "repo": "https://github.com/jessfraz/dotfiles",
+      "commit": "410e4127d077056a46f257864428e351dcf55aab",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "bash",
+        "codex",
+        "git",
+        "home-manager",
+        "i3",
+        "nix",
+        "urxvt"
+      ]
+    },
+    "jonhoo": {
+      "repo": "https://github.com/jonhoo/configs",
+      "commit": "1ccd401b502312a311c96e01f2e0a30343ab1912",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "alacritty",
+        "bash",
+        "bspwm",
+        "claude-code",
+        "dunst",
+        "fish",
+        "git",
+        "home-manager",
+        "neovim",
+        "nix",
+        "polybar",
+        "rofi",
+        "stow",
+        "sway",
+        "tmux",
+        "waybar"
       ]
     },
     "josean-dev": {
@@ -292,6 +498,19 @@
         "zsh"
       ]
     },
+    "kentcdodds": {
+      "repo": "https://github.com/kentcdodds/dotfiles",
+      "commit": "fc2c721797f5563139b9cab0d77599c4db9a3e79",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "bat",
+        "git",
+        "vim",
+        "zsh"
+      ]
+    },
     "kunchenguid": {
       "repo": "https://github.com/kunchenguid/dotfiles",
       "commit": "9a4a6387d0dd6f4bf9b8a5a732b406916bbbf95d",
@@ -309,7 +528,7 @@
     },
     "linkarzu": {
       "repo": "https://github.com/linkarzu/dotfiles-latest",
-      "commit": "ccbf8454e5e8b2d6c42b977b3bab126c3328a1a5",
+      "commit": "24fe7adfe2659c0a8a799c45ad20f56c6e979f67",
       "os": [
         "macos",
         "windows"
@@ -378,9 +597,39 @@
         "zsh"
       ]
     },
+    "mhinz": {
+      "repo": "https://github.com/mhinz/dotfiles",
+      "commit": "4f868c1f9c004560d567998d790bf8b7f09e9f92",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "bash",
+        "emacs",
+        "iterm2",
+        "karabiner",
+        "tmux",
+        "vim",
+        "zsh"
+      ]
+    },
+    "mitchellh": {
+      "repo": "https://github.com/mitchellh/nixos-config",
+      "commit": "2f3cdc8823d5486dd175463dcae0145f939d88fe",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "home-manager",
+        "nix",
+        "nix-darwin"
+      ]
+    },
     "nickjj": {
       "repo": "https://github.com/nickjj/dotfriedrice",
-      "commit": "06a6321f3fbdea84301dfdff1989296e95a43f11",
+      "commit": "0fc2cc73f6b7f52b908377cee358249a4194dfee",
       "os": [
         "linux",
         "macos",
@@ -389,7 +638,6 @@
       "tools": [
         "bat",
         "btop",
-        "custom-script",
         "fastfetch",
         "ghostty",
         "lazyvim",
@@ -401,6 +649,30 @@
         "waybar",
         "windows-terminal",
         "zathura",
+        "zsh"
+      ]
+    },
+    "nicknisi": {
+      "repo": "https://github.com/nicknisi/dotfiles",
+      "commit": "9bb3d43daea965ff1af03636570230dfd94afad9",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "claude-code",
+        "ghostty",
+        "hyprland",
+        "karabiner",
+        "kitty",
+        "lazygit",
+        "mise",
+        "neovim",
+        "sesh",
+        "starship",
+        "tmux",
+        "wezterm",
+        "wofi",
         "zsh"
       ]
     },
@@ -434,6 +706,24 @@
         "zsh"
       ]
     },
+    "paulirish": {
+      "repo": "https://github.com/paulirish/dotfiles",
+      "commit": "9457fe94db82c5023c39e9fb4ececf023d321427",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "bash",
+        "fish",
+        "git",
+        "homebrew",
+        "iterm2",
+        "mpv",
+        "tmux",
+        "vim",
+        "vscode"
+      ]
+    },
     "piotr1215": {
       "repo": "https://github.com/Piotr1215/dotfiles",
       "commit": "462b4fb8863e5e80b58a0021a0c7d9463cf46aee",
@@ -464,11 +754,11 @@
       "repo": "https://github.com/rwxrob/dot",
       "commit": "f78b9e3a21f780e2123af220e573644b0133844e",
       "os": [
-        "macos"
+        "macos",
+        "windows"
       ],
       "tools": [
         "bash",
-        "custom-script",
         "iterm2",
         "opencode",
         "tmux",
@@ -476,9 +766,28 @@
         "wezterm"
       ]
     },
+    "ryanb": {
+      "repo": "https://github.com/ryanb/dotfiles",
+      "commit": "00178b0f45d1f2b6dadb659b76f4d7aacd91a6b0",
+      "os": [
+        "macos"
+      ],
+      "tools": [
+        "aerospace",
+        "claude-code",
+        "ghostty",
+        "git",
+        "kitty",
+        "neovim",
+        "tmux",
+        "vim",
+        "wezterm",
+        "zsh"
+      ]
+    },
     "sylvanfranklin": {
       "repo": "https://github.com/SylvanFranklin/.config",
-      "commit": "b0a041d4c50c183549abd8c2cb24e22cf86a5c26",
+      "commit": "2b5835b25ffb7f378b8379841338476bc7388c78",
       "os": [
         "macos"
       ],
@@ -495,6 +804,22 @@
         "opencode",
         "tmux",
         "yazi",
+        "zsh"
+      ]
+    },
+    "tpope": {
+      "repo": "https://github.com/tpope/dotfiles",
+      "commit": "30b0609c6bdc38eb607530d6a1b603dbfdc8a8ef",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "awesome",
+        "bash",
+        "git",
+        "tmux",
+        "vim",
+        "xmonad",
         "zsh"
       ]
     },
@@ -533,6 +858,31 @@
         "git",
         "hyper",
         "karabiner",
+        "zsh"
+      ]
+    },
+    "wincent": {
+      "repo": "https://github.com/wincent/wincent",
+      "commit": "3624aa6588c90265736680f256e5cc7105673f8a",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "alacritty",
+        "claude-code",
+        "dunst",
+        "ghostty",
+        "hammerspoon",
+        "i3",
+        "iterm2",
+        "karabiner",
+        "kitty",
+        "neovim",
+        "nix",
+        "picom",
+        "tmux",
+        "yazi",
         "zsh"
       ]
     }

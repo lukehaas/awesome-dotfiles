@@ -1,0 +1,5 @@
+name: Nick Nisi
+repo: https://github.com/nicknisi/dotfiles
+description: Nick Nisi's macOS setup with Ghostty, Zsh, Starship, tmux and Neovim, bootstrapped with mise tasks
+website: https://nicknisi.com
+x: nicknisi

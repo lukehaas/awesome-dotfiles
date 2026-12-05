@@ -1,0 +1,5 @@
+name: Ben Alman
+repo: https://github.com/cowboy/dotfiles
+description: Ben Alman's classic Ubuntu and macOS dotfiles, installed and kept up to date by a single dotfiles command
+website: https://benalman.com
+ignore: [stow]

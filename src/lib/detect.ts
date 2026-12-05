@@ -42,13 +42,13 @@ const SKIP_SEGMENT = /^(archive|archived|old|backup|backups|deprecated|unused|le
 const SKIP_FILE = /\.(png|jpe?g|gif|svg|webp|ico|mp4|mov|mp3|wav|pdf|srt|vtt)$/i;
 const CHEZMOI_PREFIX = /^(?:(?:dot|private|readonly|executable|empty|exact|create|modify|remove|symlink|encrypted|literal)_)+/;
 /** Dotfiles that belong to the repo or an editor, not to $HOME. */
-const HOUSEKEEPING = /^\.(git(ignore|keep|attributes|modules)?|ds_store|luarc\.json|stylua\.toml|neoconf\.json|editorconfig|prettierrc.*|markdownlint.*|luacheckrc|github)$/i;
+const HOUSEKEEPING = /^\.(git(ignore|-?keep|attributes|modules)?|keep|ds_store|luarc\.json|stylua\.toml|neoconf\.json|editorconfig|prettierrc.*|markdownlint.*|luacheckrc|github)$/i;
 
 /** Files that imply an OS on their own. */
 const OS_FILES: Record<string, RegExp> = {
   macos: /(^|\/)(macos|osx|mac|darwin)(\.sh)?(\/|$)/,
   linux: /(^|\/)(xinitrc|xresources|xprofile)$|(^|\/)apt[-_]?packages|(^|\/)(pacman|paru|yay)(\/|\.txt$|$)/,
-  windows: /(^|\/)(winget|scoop)(\.json)?$|autohotkey/,
+  windows: /^([^/]+\/)?windows\/|(^|\/)(winget|scoop)(\.[a-z0-9]+)?$|(^|\/)autohotkey(\/|$)|\.ahk$/i,
 };
 
 export function compileCatalog(catalog: Catalog): CompiledTool[] {
@@ -145,12 +145,7 @@ async function detectFromContents(
   const readme = files.find((f) => /^readme(\.(md|org|txt|rst))?$/i.test(f));
   const text = readme ? ((await readFile(readme)) ?? '') : '';
   if (/\bstow(ed|ing)?\b/i.test(text)) found.add('stow');
-  if (/\bchezmoi\b/i.test(text)) found.add('chezmoi');
   if (/\byadm\b/i.test(text)) found.add('yadm');
   if (/--bare\b/.test(text)) found.add('bare-repo');
   if (/\bdotbot\b/i.test(text)) found.add('dotbot');
-
-  const managers = ['stow', 'chezmoi', 'yadm', 'bare-repo', 'dotbot', 'rcm', 'ansible', 'mackup', 'dotter', 'home-manager', 'nix-darwin'];
-  const hasScript = files.some((f) => /^(install|setup|bootstrap)(\.(sh|zsh|bash))?$/i.test(f) || /^(install|setup|bootstrap)\//i.test(f));
-  if (hasScript && !managers.some((m) => found.has(m))) found.add('custom-script');
 }

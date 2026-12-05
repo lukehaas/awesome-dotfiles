@@ -90,7 +90,7 @@ tools:
   bash:
     name: Bash
     categories: [shell]
-    detect: [bash, bashrc, bash_profile, bash_aliases]
+    detect: [bash, bashrc, bash_profile, bash_aliases, bash_prompt, bash_logout]
   bat:
     name: bat
     categories: [cli]
@@ -126,9 +126,6 @@ tools:
     name: Cursor
     categories: [editor]
     paths: ['(^|/)cursor/user/']
-  custom-script:
-    name: Custom script
-    categories: [dotfiles-manager]
   direnv:
     name: direnv
     categories: [cli]
@@ -238,6 +235,11 @@ tools:
     os: [macos]
     detect: [iterm, iterm2]
     paths: ['com\.googlecode\.iterm2', '\.itermcolors$', '(^|/)iterm2?/']
+  jankyborders:
+    name: JankyBorders
+    categories: [window-management]
+    os: [macos]
+    detect: [borders, jankyborders]
   jetbrains:
     name: JetBrains IDEs
     categories: [editor]
@@ -439,6 +441,11 @@ tools:
     name: tmux
     categories: [multiplexer]
     detect: [tmux]
+  urxvt:
+    name: URxvt
+    categories: [terminal]
+    os: [linux]
+    detect: [urxvt]
   vim:
     name: Vim
     categories: [editor]

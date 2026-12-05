@@ -1,0 +1,4 @@
+name: Henrik Lissner
+repo: https://github.com/hlissner/dotfiles
+description: The Doom Emacs author's NixOS flake, a declarative and proudly over-engineered system config with niri and Zsh
+website: https://henrik.io

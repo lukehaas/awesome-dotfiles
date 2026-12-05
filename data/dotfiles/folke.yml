@@ -1,0 +1,6 @@
+name: Folke Lemaitre
+repo: https://github.com/folke/dot
+description: Neovim, fish, kitty and niri on Arch Linux, plus Windows setup scripts, from the author of lazy.nvim and LazyVim
+website: https://folke.io
+x: folke
+tags: [arch]

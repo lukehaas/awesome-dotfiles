@@ -1,0 +1,3 @@
+name: Aylur
+repo: https://github.com/Aylur/dotfiles
+description: NixOS and Home Manager config from the author of AGS and Astal, running the Marble Shell desktop on niri

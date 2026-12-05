@@ -1,0 +1,4 @@
+name: Jon Gjengset
+repo: https://github.com/jonhoo/configs
+description: Jon Gjengset's configs grouped for GNU Stow, with Neovim, fish, Alacritty and Sway, plus NixOS host configs
+website: https://thesquareplanet.com

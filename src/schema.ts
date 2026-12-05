@@ -50,7 +50,7 @@ const uniqueList = <T extends z.ZodType<string>>(item: T) =>
 /* ---------------------------------------------------------------- catalog */
 
 /** Tools that are found by code (layouts, file contents) rather than patterns, so they must be in the catalog. */
-export const CODE_DETECTED_TOOLS = ['bare-repo', 'chezmoi', 'custom-script', 'home-manager', 'nix-darwin', 'stow'] as const;
+export const CODE_DETECTED_TOOLS = ['bare-repo', 'chezmoi', 'home-manager', 'nix-darwin', 'stow'] as const;
 
 const regexString = z.string().refine((source) => {
   try {

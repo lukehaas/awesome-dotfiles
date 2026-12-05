@@ -1,0 +1,5 @@
+name: Andrew Gallant
+repo: https://github.com/BurntSushi/dotfiles
+description: The ripgrep author's Linux config and personal scripts, with Bash and Zsh, Neovim, Helix, tmux and Nushell
+website: https://burntsushi.net
+x: burntsushi5

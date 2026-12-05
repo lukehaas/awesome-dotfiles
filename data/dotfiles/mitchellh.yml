@@ -1,0 +1,7 @@
+name: Mitchell Hashimoto
+repo: https://github.com/mitchellh/nixos-config
+description: Mitchell Hashimoto's NixOS dev VMs on a Mac host managed by nix-darwin, with i3, Ghostty, fish and Neovim
+website: https://mitchellh.com
+x: mitchellh
+tools: [fish, ghostty, i3, neovim, rofi]
+tags: [vm]

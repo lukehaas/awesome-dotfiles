@@ -1,0 +1,6 @@
+name: Jess Frazelle
+repo: https://github.com/jessfraz/dotfiles
+description: Jess Frazelle's Linux setup with i3, Bash and URxvt, apps run in Docker via .dockerfunc, and a Home Manager flake
+website: https://blog.jessfraz.com
+x: jessfraz
+tags: [docker]

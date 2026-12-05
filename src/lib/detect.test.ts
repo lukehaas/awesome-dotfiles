@@ -20,7 +20,7 @@ test('tools are not limited to fixed slots: Hammerspoon is found like any other 
 });
 
 test('repo housekeeping files do not look like stow packages', async () => {
-  const d = await run(['nvim/.luarc.json', 'nvim/init.lua', 'hammerspoon/.gitignore', 'hex/.DS_Store', 'zsh/.zshrc']);
+  const d = await run(['nvim/.luarc.json', 'nvim/init.lua', 'hammerspoon/.gitignore', 'hex/.DS_Store', 'hosts/.git-keep', 'test/.keep', 'zsh/.zshrc']);
   assert.ok(!d.tools.includes('stow'));
 });
 
@@ -65,6 +65,10 @@ test('OS is inferred from tools and hint files', async () => {
   assert.deepEqual((await run(['.config/hypr/hyprland.conf'])).os, ['linux']);
   assert.deepEqual((await run(['apt-packages.txt'])).os, ['linux']);
   assert.deepEqual((await run(['install/mac/setup.sh'])).os, ['macos']);
+  assert.deepEqual((await run(['windows/install/winget.ps1'])).os, ['windows']);
+  assert.deepEqual((await run(['scoop.ps1'])).os, ['windows']);
+  // a vendored plugin that mentions AutoHotkey says nothing about the owner's OS
+  assert.deepEqual((await run(['.config/nvim/pack/opt/lspconfig/lsp/autohotkey_lsp.lua', '.config/kitty/themes/windows-95.conf'])).os, []);
 });
 
 test('nix flakes: nix-darwin and Home Manager from contents; configuration.nix alone is not NixOS', async () => {
@@ -75,17 +79,19 @@ test('nix flakes: nix-darwin and Home Manager from contents; configuration.nix a
   assert.deepEqual(d.os, ['macos']);
 });
 
-test('README mentions: stow, bare repo; custom script only as a fallback', async () => {
+test('README mentions: stow, bare repo', async () => {
   const managers = async (files: string[], readme = '') =>
     (await run(files, { 'README.md': readme })).tools.filter((t) => REAL_CATALOG.tools[t]?.categories.includes('dotfiles-manager'));
   assert.deepEqual(await managers(['README.md', 'home/.zshrc'], 'Everything is stowed into ~'), ['stow']);
   assert.deepEqual(await managers(['README.md'], 'git clone --bare https://x ~/dotfiles'), ['bare-repo']);
-  assert.deepEqual(await managers(['install.sh', 'zshrc']), ['custom-script']);
+  assert.deepEqual(await managers(['install.sh', 'zshrc']), []);
   assert.deepEqual(await managers(['install.sh', '.stowrc']), ['stow']);
+  // chezmoi always leaves files (dot_ names, .chezmoi*), so a README that only mentions it as an alternative doesn't count
+  assert.deepEqual(await managers(['README.md', 'symlink-setup.sh', '.vimrc'], 'See also https://www.chezmoi.io/'), []);
 });
 
 test('every code-detected tool exists in the real catalog', async () => {
-  for (const slug of ['stow', 'chezmoi', 'bare-repo', 'custom-script', 'home-manager', 'nix-darwin', 'dotbot', 'yadm']) {
+  for (const slug of ['stow', 'chezmoi', 'bare-repo', 'home-manager', 'nix-darwin', 'dotbot', 'yadm']) {
     assert.ok(slug in REAL_CATALOG.tools, slug);
   }
 });

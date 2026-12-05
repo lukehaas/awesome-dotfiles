@@ -17,7 +17,6 @@ categories:
 tools:
   bare-repo: { name: Bare git repo, categories: [dotfiles-manager] }
   chezmoi: { name: chezmoi, categories: [dotfiles-manager] }
-  custom-script: { name: Custom script, categories: [dotfiles-manager] }
   dwm: { name: dwm, categories: [window-management], os: [linux] }
   fish: { name: fish, categories: [shell], detect: [fish] }
   hammerspoon: { name: Hammerspoon, categories: [window-management], os: [macos], detect: [hammerspoon] }
