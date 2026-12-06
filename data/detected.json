@@ -510,7 +510,7 @@
     },
     "jonhoo": {
       "repo": "https://github.com/jonhoo/configs",
-      "commit": "1ccd401b502312a311c96e01f2e0a30343ab1912",
+      "commit": "fc6c6f216677a4449cfcd5343126e99424205de9",
       "os": [
         "linux"
       ],
@@ -855,7 +855,7 @@
     },
     "piotr1215": {
       "repo": "https://github.com/Piotr1215/dotfiles",
-      "commit": "462b4fb8863e5e80b58a0021a0c7d9463cf46aee",
+      "commit": "93e1ebeb022276bcd7adccd9bb3b333f5dc42ae3",
       "os": [
         "linux"
       ],
@@ -935,7 +935,7 @@
     },
     "sylvanfranklin": {
       "repo": "https://github.com/SylvanFranklin/.config",
-      "commit": "2b5835b25ffb7f378b8379841338476bc7388c78",
+      "commit": "2e5256ce9829bfe799451c42811c00cecbf86166",
       "os": [
         "macos"
       ],
