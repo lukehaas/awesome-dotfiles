@@ -1,0 +1,6 @@
+name: Gianni Chiappetta
+repo: https://github.com/gf3/dotfiles
+description: fish and Emacs setup for macOS and Arch Linux, managed with yadm, plus Ghostty, niri and Zed configs
+website: https://okgreat.ca
+os: [linux, macos]
+tags: [arch]

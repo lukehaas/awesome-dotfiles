@@ -1,0 +1,6 @@
+name: Yuta Katayama
+repo: https://github.com/yutkat/dotfiles
+description: Neovim, Zsh and WezTerm on Hyprland for NixOS and Arch Linux, with CI tests and startup-time benchmarks
+website: https://yutkat.github.io
+x: yutkat
+tags: [arch]

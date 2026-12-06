@@ -1,0 +1,5 @@
+name: Lars Kappert
+repo: https://github.com/webpro/dotfiles
+description: Lars Kappert's Bash and Homebrew setup, linked with GNU Stow, mainly for macOS but also Ubuntu and Arch Linux
+website: https://webpro.nl
+os: [linux, macos]

@@ -1,0 +1,4 @@
+name: sobolevn
+repo: https://github.com/sobolevn/dotfiles
+description: Minimalist macOS setup with Zsh, VS Code and Homebrew, installed step by step with Dotbot
+website: https://sobolevn.me

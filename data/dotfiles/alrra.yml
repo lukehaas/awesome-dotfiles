@@ -1,0 +1,3 @@
+name: alrra
+repo: https://github.com/alrra/dotfiles
+description: Bash, Vim, tmux and Git setup for macOS with a one-line install script and per-machine local config files

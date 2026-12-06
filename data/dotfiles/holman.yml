@@ -1,0 +1,5 @@
+name: Zach Holman
+repo: https://github.com/holman/dotfiles
+description: "Topic-based dotfiles: each tool gets a folder of .zsh, .symlink and install files that Zsh loads automatically"
+website: https://zachholman.com
+x: holman

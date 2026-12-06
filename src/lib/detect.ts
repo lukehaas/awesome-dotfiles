@@ -35,9 +35,9 @@ interface CompiledTool {
 }
 
 /** Folders that hold configs rather than being a tool themselves. */
-const ROOTS = new Set(['config', 'configs', 'home', 'dotfiles', 'dots', 'files', 'xdg', 'stow']);
+const ROOTS = new Set(['config', 'configs', 'home', 'dotfiles', 'dots', 'files', 'xdg', 'stow', 'src', 'shell']);
 /** Folders whose contents are not part of the current setup. */
-const SKIP_SEGMENT = /^(archive|archived|old|backup|backups|deprecated|unused|legacy|node_modules|git)$|[-_.](old|bak|backup|legacy)$/;
+const SKIP_SEGMENT = /^(archive|archived|old|backup|backups|deprecated|unused|legacy|node_modules)$|[-_.](old|bak|backup|legacy)$/;
 /** Media and caption files say nothing about configuration. */
 const SKIP_FILE = /\.(png|jpe?g|gif|svg|webp|ico|mp4|mov|mp3|wav|pdf|srt|vtt)$/i;
 const CHEZMOI_PREFIX = /^(?:(?:dot|private|readonly|executable|empty|exact|create|modify|remove|symlink|encrypted|literal)_)+/;
@@ -47,7 +47,7 @@ const HOUSEKEEPING = /^\.(git(ignore|-?keep|attributes|modules)?|keep|ds_store|l
 /** Files that imply an OS on their own. */
 const OS_FILES: Record<string, RegExp> = {
   macos: /(^|\/)(macos|osx|mac|darwin)(\.sh)?(\/|$)/,
-  linux: /(^|\/)(xinitrc|xresources|xprofile)$|(^|\/)apt[-_]?packages|(^|\/)(pacman|paru|yay)(\/|\.txt$|$)/,
+  linux: /(^|\/)linux(\/|$)|(^|\/)(xinitrc|xresources|xprofile)$|(^|\/)apt[-_]?packages|(^|\/)(pacman|paru|yay)(\/|\.txt$|$)/,
   windows: /^([^/]+\/)?windows\/|(^|\/)(winget|scoop)(\.[a-z0-9]+)?$|(^|\/)autohotkey(\/|$)|\.ahk$/i,
 };
 

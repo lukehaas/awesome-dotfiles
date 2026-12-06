@@ -1,0 +1,5 @@
+name: atomantic
+repo: https://github.com/atomantic/dotfiles
+description: A chatty bot script that sets up a Mac from scratch with system defaults, Homebrew apps, Zsh, Vim and iTerm2
+website: https://antic.substack.com
+x: antic

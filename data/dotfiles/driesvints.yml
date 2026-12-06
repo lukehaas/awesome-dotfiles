@@ -1,0 +1,6 @@
+name: Dries Vints
+repo: https://github.com/driesvints/dotfiles
+description: Dries Vints's fresh-Mac setup with Zsh and a Brewfile, plus a guide to starting your own dotfiles
+website: https://driesvints.com
+x: driesvints
+os: [macos]

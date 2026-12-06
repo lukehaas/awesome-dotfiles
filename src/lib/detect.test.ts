@@ -34,6 +34,12 @@ test('home/.config and config/ roots', async () => {
   assert.deepEqual(d.tools, ['bash', 'vim', 'wezterm']);
 });
 
+test('src/ and shell/ roots, and git/ topic folders', async () => {
+  assert.deepEqual((await run(['src/shell/bashrc', 'src/shell/bash_prompt'])).tools, ['bash']);
+  assert.deepEqual((await run(['git/gitconfig.symlink', 'zsh/zshrc.symlink'])).tools, ['git', 'zsh']);
+  assert.deepEqual((await run(['.config/git/config'])).tools, ['git']);
+});
+
 test('tool names deep inside another config do not count', async () => {
   const d = await run(['.config/nvim/lua/plugins/git.lua', '.config/nvim/lua/plugins/tmux.lua', '.config/nvim/init.lua']);
   assert.deepEqual(d.tools, ['neovim']);
@@ -64,6 +70,8 @@ test('distinctive deep paths', async () => {
 test('OS is inferred from tools and hint files', async () => {
   assert.deepEqual((await run(['.config/hypr/hyprland.conf'])).os, ['linux']);
   assert.deepEqual((await run(['apt-packages.txt'])).os, ['linux']);
+  assert.deepEqual((await run(['scripts/linux/motd.sh'])).os, ['linux']);
+  assert.deepEqual((await run(['bin/gzthermal/linux-64'])).os, []);
   assert.deepEqual((await run(['install/mac/setup.sh'])).os, ['macos']);
   assert.deepEqual((await run(['windows/install/winget.ps1'])).os, ['windows']);
   assert.deepEqual((await run(['scoop.ps1'])).os, ['windows']);

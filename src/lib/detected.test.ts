@@ -18,7 +18,7 @@ test('resolveSetup works before an entry has been scanned', () => {
 
 test('serializeDetected sorts entries for stable diffs and round-trips', () => {
   const file = {
-    catalog: 'abc',
+    rules: 'abc',
     entries: {
       zed: { repo: 'https://x/z', commit: '1', os: [], tools: [] },
       alpha: { repo: 'https://x/a', commit: '2', os: ['linux'], tools: ['zsh'] },

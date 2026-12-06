@@ -5,7 +5,7 @@
  *   npm run detect -- --all        rescan everything
  *   npm run detect -- --only slug  scan one entry and print the result (writes nothing)
  *
- * Everything is rescanned when data/tools.yml changes. Repos are cloned
+ * Everything is rescanned when the rules change (data/tools.yml or the detector code). Repos are cloned
  * without a working tree (file list only) and nothing from them is run.
  * A repo that can't be scanned keeps its previous result.
  */
@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { CATALOG_FILE, loadDataset } from '../src/lib/data.ts';
 import { compileCatalog } from '../src/lib/detect.ts';
-import { catalogHash, DETECTED_FILE, loadDetected, serializeDetected, type DetectedEntry } from '../src/lib/detected.ts';
+import { DETECTED_FILE, loadDetected, rulesHash, serializeDetected, type DetectedEntry } from '../src/lib/detected.ts';
 import { remoteHead } from '../src/lib/git.ts';
 import { mapLimit } from '../src/lib/links.ts';
 import { DEFAULT_CLONE_CACHE, scanRepo } from '../src/lib/scan.ts';
@@ -48,10 +48,13 @@ if (values.only) {
   process.exit(0);
 }
 
-const hash = catalogHash(await readFile(join(dataDir, CATALOG_FILE), 'utf8'));
+const hash = rulesHash(
+  await readFile(join(dataDir, CATALOG_FILE), 'utf8'),
+  await readFile(join(root, 'src/lib/detect.ts'), 'utf8'),
+);
 const previous = await loadDetected(dataDir);
-const rescanAll = values.all || previous.catalog !== hash;
-if (rescanAll && !values.all) console.log('Catalog changed: rescanning everything.');
+const rescanAll = values.all || previous.rules !== hash;
+if (rescanAll && !values.all) console.log('Detection rules changed: rescanning everything.');
 
 type Outcome = { slug: string; result?: DetectedEntry; skipped?: boolean; error?: string };
 
@@ -69,7 +72,7 @@ const outcomes: Outcome[] = await mapLimit(entries, 4, async ({ slug, entry }) =
   }
 });
 
-const next: typeof previous = { catalog: hash, entries: {} };
+const next: typeof previous = { rules: hash, entries: {} };
 let scanned = 0;
 for (const { slug, result, error } of outcomes) {
   const prev = previous.entries[slug];
