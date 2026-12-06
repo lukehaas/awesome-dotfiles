@@ -675,7 +675,7 @@
     },
     "linkarzu": {
       "repo": "https://github.com/linkarzu/dotfiles-latest",
-      "commit": "24fe7adfe2659c0a8a799c45ad20f56c6e979f67",
+      "commit": "759c3de82ccc690b5d17f92a3e84d7f75b9f2d25",
       "os": [
         "macos",
         "windows"
@@ -959,7 +959,7 @@
     },
     "piotr1215": {
       "repo": "https://github.com/Piotr1215/dotfiles",
-      "commit": "93e1ebeb022276bcd7adccd9bb3b333f5dc42ae3",
+      "commit": "ad665f76178c7bcb5ceab492236f74f09189bec5",
       "os": [
         "linux"
       ],
@@ -1065,7 +1065,7 @@
     },
     "sylvanfranklin": {
       "repo": "https://github.com/SylvanFranklin/.config",
-      "commit": "2e5256ce9829bfe799451c42811c00cecbf86166",
+      "commit": "5f6e865fe32eb094bdbaf6199b915fcc1d40737e",
       "os": [
         "macos"
       ],
