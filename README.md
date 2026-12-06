@@ -13,8 +13,10 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 
 ## Dotfiles
 
+- [alrra](https://github.com/alrra/dotfiles) - Bash, Vim, tmux and Git setup for macOS with a one-line install script and per-machine local config files
 - [Andrew Gallant](https://github.com/BurntSushi/dotfiles) - The ripgrep author's Linux config and personal scripts, with Bash and Zsh, Neovim, Helix, tmux and Nushell
 - [Anish Athalye](https://github.com/anishathalye/dotfiles) - Zsh, Vim, tmux and Git config from the author of Dotbot and MIT's Missing Semester, installed with Dotbot
+- [atomantic](https://github.com/atomantic/dotfiles) - A chatty bot script that sets up a Mac from scratch with system defaults, Homebrew apps, Zsh, Vim and iTerm2
 - [Aylur](https://github.com/Aylur/dotfiles) - NixOS and Home Manager config from the author of AGS and Astal, running the Marble Shell desktop on niri
 - [bashbunni](https://github.com/bashbunni/dotfiles) - NixOS with i3 and Sway, Neovim and Doom Emacs, managed with GNU Stow
 - [Ben Alman](https://github.com/cowboy/dotfiles) - Ben Alman's classic Ubuntu and macOS dotfiles, installed and kept up to date by a single dotfiles command
@@ -25,10 +27,13 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Christian Lempa](https://github.com/ChristianLempa/dotfiles) - Christian Lempa's macOS setup with Zsh, Helix, Ghostty and Warp, managed with yadm
 - [Dillon Mulroy](https://github.com/dmmulroy/.dotfiles) - macOS and Linux setup with Fish, Neovim, Ghostty and AI agent configs, driven by a small dot CLI over Stow
 - [Dreams of Code](https://github.com/dreamsofcode-io/dotfiles) - Arch Linux dotfiles with Neovim, tmux and several window managers, managed with GNU Stow
+- [Dries Vints](https://github.com/driesvints/dotfiles) - Dries Vints's fresh-Mac setup with Zsh and a Brewfile, plus a guide to starting your own dotfiles
 - [Elijah Manor](https://github.com/elijahmanor/dotfiles) - macOS dotfiles with Neovim, tmux and Zellij, WezTerm and Zsh, managed with GNU Stow
 - [Felix Kratz](https://github.com/FelixKratz/dotfiles) - macOS setup from the author of SketchyBar and JankyBorders, with yabai, skhd and a SketchyBar config in Lua
 - [Folke Lemaitre](https://github.com/folke/dot) - Neovim, fish, kitty and niri on Arch Linux, plus Windows setup scripts, from the author of lazy.nvim and LazyVim
+- [Freek Van der Herten](https://github.com/freekmurze/dotfiles) - The Spatie developer's macOS setup for Laravel and PHP work, with Zsh, Starship, Ghostty, Zed and Mackup
 - [Gary Bernhardt](https://github.com/garybernhardt/dotfiles) - Gary Bernhardt's \(Destroy All Software\) Vim, Zsh, tmux and Git config, leaning on a bin/ of interdependent scripts
+- [Gianni Chiappetta](https://github.com/gf3/dotfiles) - fish and Emacs setup for macOS and Arch Linux, managed with yadm, plus Ghostty, niri and Zed configs
 - [Greg Hurrell](https://github.com/wincent/wincent) - Dotfiles tuned since the early 2000s, with Neovim, tmux and kitty on macOS and Linux, deployed by a custom tool, Fig
 - [Henrik Lissner](https://github.com/hlissner/dotfiles) - The Doom Emacs author's NixOS flake, a declarative and proudly over-engineered system config with niri and Zsh
 - [Jess Archer](https://github.com/jessarcher/dotfiles) - Neovim, tmux, Kitty and Zsh, tuned for PHP and Laravel development
@@ -38,22 +43,29 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Josh Medeski](https://github.com/joshmedeski/dotfiles) - Terminal-first macOS setup: Fish, Neovim \(LazyVim\), tmux and sesh, with AeroSpace
 - [Kent C. Dodds](https://github.com/kentcdodds/dotfiles) - Kent C. Dodds's macOS setup with Zsh, a modular Vim config, Git aliases and a folder of helper scripts
 - [Kun Chen](https://github.com/kunchenguid/dotfiles) - macOS managed with nix-darwin and Home Manager, with Zsh, Neovim, WezTerm and shared AI agent configs
+- [Lars Kappert](https://github.com/webpro/dotfiles) - Lars Kappert's Bash and Homebrew setup, linked with GNU Stow, mainly for macOS but also Ubuntu and Arch Linux
 - [linkarzu](https://github.com/linkarzu/dotfiles-latest) - macOS setup with the Neobean Neovim config, tmux, Kitty and Ghostty, AeroSpace and SketchyBar
 - [Luke Haas](https://github.com/lukehaas/dotfiles) - macOS setup with zsh, tmux and WezTerm
 - [Luke Smith](https://github.com/LukeSmithxyz/voidrice) - The voidrice: Luke Smith's Arch Linux dotfiles with dwm, st and Neovim, deployed by LARBS
 - [Marco Hinz](https://github.com/mhinz/dotfiles) - Vim, Zsh, tmux and Git config for macOS and Linux from the author of vim-startify
+- [Mathias Bynens](https://github.com/mathiasbynens/dotfiles) - The best-known dotfiles repo: Bash, Git and Vim config plus a .macos script of sensible hacker defaults
 - [Mitchell Hashimoto](https://github.com/mitchellh/nixos-config) - Mitchell Hashimoto's NixOS dev VMs on a Mac host managed by nix-darwin, with i3, Ghostty, fish and Neovim
 - [Nick Janetakis](https://github.com/nickjj/dotfriedrice) - DotFriedRice: an opinionated one-command setup for Arch, Debian, WSL 2 and macOS, with a niri desktop on Arch
 - [Nick Nisi](https://github.com/nicknisi/dotfiles) - Nick Nisi's macOS setup with Ghostty, Zsh, Starship, tmux and Neovim, bootstrapped with mise tasks
 - [Omer H.](https://github.com/omerxx/dotfiles) - macOS with AeroSpace, SketchyBar, Ghostty, LazyVim, tmux, Zsh and Nushell
 - [Paul Irish](https://github.com/paulirish/dotfiles) - Paul Irish's fish and Bash setup for macOS, packed with aliases, functions, a readline config and new-machine notes
+- [Paul Miller](https://github.com/paulmillr/dotfiles) - Paul Miller's colourful, security-minded Zsh config and utilities for macOS, Linux and BSD
 - [Piotr](https://github.com/Piotr1215/dotfiles) - Pop\!\_OS dotfiles with Hyprland, Neovim and tmux, installed by an Ansible playbook and GNU Stow
 - [Rob Muhlestein](https://github.com/rwxrob/dot) - Bash, Vim and tmux dotfiles plus scripts for Linux, macOS and WSL, with no hidden files in the repo
 - [Ryan Bates](https://github.com/ryanb/dotfiles) - The Railscasts creator's Zsh setup for macOS with fzf project jumping, plus Neovim, tmux and Ghostty configs
+- [sobolevn](https://github.com/sobolevn/dotfiles) - Minimalist macOS setup with Zsh, VS Code and Homebrew, installed step by step with Dotbot
 - [Sylvan Franklin](https://github.com/SylvanFranklin/.config) - MacBook config for Ghostty, Neovim, tmux, Karabiner-Elements and AeroSpace, cloned straight into \~/.config
 - [Takuya Matsuyama](https://github.com/craftzdog/dotfiles) - The devaslife setup: fish and Neovim, managed with chezmoi across macOS, Linux and Windows
+- [thoughtbot](https://github.com/thoughtbot/dotfiles) - thoughtbot's team dotfiles for Zsh, Vim, tmux and Git, managed with rcm and built to be extended with local overrides
 - [Tim Pope](https://github.com/tpope/dotfiles) - Vim, Zsh, tmux and Git config from the author of vim-fugitive and many other Vim plugins
 - [Typecraft](https://github.com/typecraft-dev/dotfiles) - Linux with Hyprland \(Omarchy\) and i3, Neovim, tmux and Zsh, with Polybar, Waybar and Rofi
 - [Wes Bos](https://github.com/wesbos/dotfiles) - Wes Bos's settings for VS Code, Zsh, Hyper, Karabiner and BetterTouchTool
+- [Yuta Katayama](https://github.com/yutkat/dotfiles) - Neovim, Zsh and WezTerm on Hyprland for NixOS and Arch Linux, with CI tests and startup-time benchmarks
+- [Zach Holman](https://github.com/holman/dotfiles) - Topic-based dotfiles: each tool gets a folder of .zsh, .symlink and install files that Zsh loads automatically
 
 [awesome-badge]: https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg
