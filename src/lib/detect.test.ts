@@ -87,6 +87,19 @@ test('nix flakes: nix-darwin and Home Manager from contents; configuration.nix a
   assert.deepEqual(d.os, ['macos']);
 });
 
+test('nix modules named after a program, at any depth; packages and overlays are not config', async () => {
+  const d = await run([
+    'flake.nix',
+    'home/terminal/emulators/foot.nix',
+    'modules/common/home/helix.nix',
+    'home/programs/neovim/default.nix',
+    'home/programs/neovim/plugins/git.lua',
+    'pkgs/kitty.nix',
+    'overlays/tmux/default.nix',
+  ]);
+  assert.deepEqual(d.tools, ['foot', 'helix', 'neovim', 'nix']);
+});
+
 test('README mentions: stow, bare repo', async () => {
   const managers = async (files: string[], readme = '') =>
     (await run(files, { 'README.md': readme })).tools.filter((t) => REAL_CATALOG.tools[t]?.categories.includes('dotfiles-manager'));

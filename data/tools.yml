@@ -57,6 +57,11 @@ tools:
     categories: [window-management]
     os: [macos]
     detect: [aerospace]
+  ags:
+    name: AGS
+    categories: [status-bar]
+    os: [linux]
+    detect: [ags, astal]
   alacritty:
     name: Alacritty
     categories: [terminal]
@@ -365,6 +370,11 @@ tools:
     categories: [window-management]
     os: [linux]
     detect: [qtile]
+  quickshell:
+    name: Quickshell
+    categories: [status-bar]
+    os: [linux]
+    detect: [quickshell]
   ranger:
     name: ranger
     categories: [file-manager]

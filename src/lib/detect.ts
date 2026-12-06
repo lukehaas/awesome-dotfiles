@@ -38,6 +38,8 @@ interface CompiledTool {
 const ROOTS = new Set(['config', 'configs', 'home', 'dotfiles', 'dots', 'files', 'xdg', 'stow', 'src', 'shell']);
 /** Folders whose contents are not part of the current setup. */
 const SKIP_SEGMENT = /^(archive|archived|old|backup|backups|deprecated|unused|legacy|node_modules)$|[-_.](old|bak|backup|legacy)$/;
+/** Nix folders that hold packages, overlays or helpers rather than modules configuring the owner's tools. */
+const NIX_NON_MODULE = /^(pkgs|packages|overlays?|lib|secrets|tests?|docs|templates)$/;
 /** Media and caption files say nothing about configuration. */
 const SKIP_FILE = /\.(png|jpe?g|gif|svg|webp|ico|mp4|mov|mp3|wav|pdf|srt|vtt)$/i;
 const CHEZMOI_PREFIX = /^(?:(?:dot|private|readonly|executable|empty|exact|create|modify|remove|symlink|encrypted|literal)_)+/;
@@ -83,6 +85,17 @@ function isCandidate(segments: Segment[], index: number): boolean {
   return before.every((s) => ROOTS.has(s)) || before.slice(1).every((s) => ROOTS.has(s));
 }
 
+/**
+ * Nix configs are modules named after the program they configure
+ * (home/programs/kitty.nix, modules/editors/helix/default.nix), at any depth.
+ */
+function nixModuleName(segments: Segment[]): string | null {
+  const file = segments.at(-1)?.name ?? '';
+  if (!file.endsWith('.nix')) return null;
+  const stem = file.slice(0, -'.nix'.length);
+  return stem === 'default' ? (segments.at(-2)?.name ?? null) : stem;
+}
+
 function looksLikeChezmoi(files: string[]): boolean {
   if (files.some((f) => /(^|\/)\.chezmoi/.test(f))) return true;
   return files.filter((f) => /^dot_/.test(f)).length >= 3;
@@ -107,6 +120,8 @@ export async function detect({ files, readFile }: DetectInput, tools: CompiledTo
     if (SKIP_FILE.test(file)) continue;
     const path = normalisePath(file, chezmoi);
     if (path.segments.some((s) => SKIP_SEGMENT.test(s.name))) continue;
+    if (path.joined.endsWith('.nix') && path.segments.slice(0, -1).some((s) => NIX_NON_MODULE.test(s.name))) continue;
+    const nixModule = nixModuleName(path.segments);
 
     for (const tool of tools) {
       if (found.has(tool.slug)) continue;
@@ -115,7 +130,9 @@ export async function detect({ files, readFile }: DetectInput, tools: CompiledTo
         path.segments.some(
           (s, i) => (tool.names.has(s.name) || tool.names.has(s.stem)) && (tool.anywhere || isCandidate(path.segments, i)),
         );
-      if (byName || tool.paths.some((re) => re.test(path.joined))) found.add(tool.slug);
+      const byNixModule = nixModule !== null && tool.names.has(nixModule);
+
+      if (byName || byNixModule || tool.paths.some((re) => re.test(path.joined))) found.add(tool.slug);
     }
     for (const [name, re] of Object.entries(OS_FILES)) if (re.test(path.joined)) os.add(name);
   }

@@ -1,0 +1,6 @@
+name: ryan4yin
+repo: https://github.com/ryan4yin/nix-config
+description: NixOS and macOS desktops plus homelab servers in one flake, from the author of the NixOS & Flakes Book
+website: https://thiscute.world/en/
+x: ryan4yin
+tags: [homelab]

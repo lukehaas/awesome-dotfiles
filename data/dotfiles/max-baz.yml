@@ -1,0 +1,4 @@
+name: Max Baz
+repo: https://github.com/max-baz/dotfiles
+description: Max Baz's NixOS and nix-darwin flake with Sway, Waybar, kitty, Helix and Zsh
+website: https://max.baz.nu

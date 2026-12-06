@@ -1,0 +1,4 @@
+name: Gabriel Volpe
+repo: https://github.com/gvolpe/nix-config
+description: Gabriel Volpe's NixOS and Home Manager config on niri, with Neovim, fish, kitty and Waybar
+website: https://gvolpe.com

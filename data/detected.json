@@ -1,5 +1,5 @@
 {
-  "rules": "1e78d21d9808229a",
+  "rules": "da4645028e8f51a2",
   "entries": {
     "alrra": {
       "repo": "https://github.com/alrra/dotfiles",
@@ -51,6 +51,7 @@
         "linux"
       ],
       "tools": [
+        "ghostty",
         "home-manager",
         "neovim",
         "niri",
@@ -286,6 +287,7 @@
         "macos"
       ],
       "tools": [
+        "ags",
         "alacritty",
         "awesome",
         "dwm",
@@ -370,6 +372,7 @@
         "windows"
       ],
       "tools": [
+        "ags",
         "alacritty",
         "ansible",
         "atuin",
@@ -413,6 +416,30 @@
         "zsh"
       ]
     },
+    "fufexan": {
+      "repo": "https://github.com/fufexan/dotfiles",
+      "commit": "fb851ead97e2fd4b83de2e379ab04981b3cd6e71",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "bat",
+        "btop",
+        "foot",
+        "git",
+        "helix",
+        "home-manager",
+        "hyprland",
+        "kanata",
+        "mpv",
+        "nix",
+        "quickshell",
+        "starship",
+        "yazi",
+        "zathura",
+        "zsh"
+      ]
+    },
     "garybernhardt": {
       "repo": "https://github.com/garybernhardt/dotfiles",
       "commit": "eed3bbab874f15ddbaaf0341fac1923c12b30b5b",
@@ -442,6 +469,30 @@
         "zed"
       ]
     },
+    "gvolpe": {
+      "repo": "https://github.com/gvolpe/nix-config",
+      "commit": "22f37e34746bd1dd753af8dea0076fb4dc6c3ff5",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "atuin",
+        "fastfetch",
+        "fish",
+        "git",
+        "home-manager",
+        "kitty",
+        "mpv",
+        "neofetch",
+        "neovim",
+        "niri",
+        "nix",
+        "tmux",
+        "waybar",
+        "yazi",
+        "zathura"
+      ]
+    },
     "hlissner": {
       "repo": "https://github.com/hlissner/dotfiles",
       "commit": "8ea69ac3e2486e7196d835fff283c611abe10749",
@@ -461,6 +512,7 @@
         "nix",
         "rofi",
         "tmux",
+        "vim",
         "yazi",
         "zellij",
         "zsh"
@@ -707,6 +759,31 @@
         "vim"
       ]
     },
+    "max-baz": {
+      "repo": "https://github.com/max-baz/dotfiles",
+      "commit": "05ca0a17135bd16fbb56e292ce443221412eb785",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "atuin",
+        "bat",
+        "direnv",
+        "git",
+        "helix",
+        "home-manager",
+        "kitty",
+        "mpv",
+        "nix",
+        "nix-darwin",
+        "sway",
+        "vscode",
+        "waybar",
+        "zathura",
+        "zsh"
+      ]
+    },
     "mhinz": {
       "repo": "https://github.com/mhinz/dotfiles",
       "commit": "4f868c1f9c004560d567998d790bf8b7f09e9f92",
@@ -725,6 +802,31 @@
         "zsh"
       ]
     },
+    "misterio77": {
+      "repo": "https://github.com/Misterio77/Foundry",
+      "commit": "aecca8cb44c4fc2d9d701998775bb568209b19b6",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "alacritty",
+        "bash",
+        "bat",
+        "direnv",
+        "fish",
+        "git",
+        "helix",
+        "home-manager",
+        "hyprland",
+        "mako",
+        "nix",
+        "nushell",
+        "tmux",
+        "waybar",
+        "wofi",
+        "zathura"
+      ]
+    },
     "mitchellh": {
       "repo": "https://github.com/mitchellh/nixos-config",
       "commit": "2f3cdc8823d5486dd175463dcae0145f939d88fe",
@@ -734,6 +836,7 @@
       ],
       "tools": [
         "home-manager",
+        "i3",
         "nix",
         "nix-darwin"
       ]
@@ -781,6 +884,7 @@
         "lazygit",
         "mise",
         "neovim",
+        "quickshell",
         "sesh",
         "starship",
         "tmux",
@@ -894,6 +998,32 @@
         "tmux",
         "vim",
         "wezterm"
+      ]
+    },
+    "ryan4yin": {
+      "repo": "https://github.com/ryan4yin/nix-config",
+      "commit": "b49a1dc3cfd2581693c32a6c3a0ead69cb33ddf3",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "btop",
+        "codex",
+        "ghostty",
+        "git",
+        "helix",
+        "home-manager",
+        "i3",
+        "kitty",
+        "mpv",
+        "neovim",
+        "niri",
+        "nix",
+        "nix-darwin",
+        "opencode",
+        "starship",
+        "yazi"
       ]
     },
     "ryanb": {
