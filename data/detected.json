@@ -1,5 +1,5 @@
 {
-  "rules": "9d9bf8492b0a38e9",
+  "rules": "b39ad05ff28f19ca",
   "entries": {
     "alrra": {
       "repo": "https://github.com/alrra/dotfiles",
@@ -299,6 +299,7 @@
         "emacs",
         "fish",
         "foot",
+        "fzf",
         "git",
         "home-manager",
         "hyprland",
@@ -314,6 +315,7 @@
         "sway",
         "tmux",
         "waybar",
+        "zoxide",
         "zsh"
       ]
     },
@@ -326,6 +328,21 @@
         "git",
         "homebrew",
         "zsh"
+      ]
+    },
+    "dustinlyons": {
+      "repo": "https://github.com/dustinlyons/nixos-config",
+      "commit": "62b77d074db189e2f42b9ebceaf6cb1387884ed1",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "tools": [
+        "claude-code",
+        "emacs",
+        "home-manager",
+        "nix",
+        "nix-darwin"
       ]
     },
     "elijahmanor": {
@@ -464,6 +481,7 @@
         "starship",
         "yazi",
         "zathura",
+        "zoxide",
         "zsh"
       ]
     },
@@ -820,7 +838,8 @@
         "niri",
         "nix",
         "tmux",
-        "yazi"
+        "yazi",
+        "zoxide"
       ]
     },
     "lukehaas": {
@@ -932,6 +951,7 @@
         "bat",
         "direnv",
         "fish",
+        "fzf",
         "git",
         "helix",
         "home-manager",
@@ -944,7 +964,19 @@
         "tmux",
         "waybar",
         "wofi",
-        "zathura"
+        "zathura",
+        "zoxide"
+      ]
+    },
+    "misterio77-nix-starter-configs": {
+      "repo": "https://github.com/Misterio77/nix-starter-configs",
+      "commit": "fe4c4b136e0e073c71d8190a791ba03ccb47c5ac",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "home-manager",
+        "nix"
       ]
     },
     "mitchellh": {
@@ -973,6 +1005,7 @@
         "bat",
         "btop",
         "fastfetch",
+        "fzf",
         "ghostty",
         "git",
         "lazyvim",
@@ -1218,6 +1251,7 @@
       "commit": "939a27005b2dd4ac1556e104fc91122f3aea0a6c",
       "os": [],
       "tools": [
+        "fzf",
         "git",
         "rcm",
         "tmux",
@@ -1274,12 +1308,14 @@
       ],
       "tools": [
         "bash",
+        "fzf",
         "git",
         "glow",
         "homebrew",
         "stow",
         "tmux",
-        "vscode"
+        "vscode",
+        "zoxide"
       ]
     },
     "wesbos": {

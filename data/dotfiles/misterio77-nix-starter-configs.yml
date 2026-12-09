@@ -1,0 +1,4 @@
+name: Gabriel Fontes
+repo: https://github.com/Misterio77/nix-starter-configs
+description: Documented starter templates for NixOS, Home Manager and flakes, in a minimal and a standard version
+tags: [template]

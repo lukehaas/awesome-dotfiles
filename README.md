@@ -28,12 +28,14 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Dillon Mulroy](https://github.com/dmmulroy/.dotfiles) - macOS and Linux setup with Fish, Neovim, Ghostty and AI agent configs, driven by a small dot CLI over Stow
 - [Dreams of Code](https://github.com/dreamsofcode-io/dotfiles) - Arch Linux dotfiles with Neovim, tmux and several window managers, managed with GNU Stow
 - [Dries Vints](https://github.com/driesvints/dotfiles) - Dries Vints's fresh-Mac setup with Zsh and a Brewfile, plus a guide to starting your own dotfiles
+- [Dustin Lyons](https://github.com/dustinlyons/nixos-config) - Nix starter for macOS and NixOS with step-by-step setup, built from a real daily-driver config
 - [Elijah Manor](https://github.com/elijahmanor/dotfiles) - macOS dotfiles with Neovim, tmux and Zellij, WezTerm and Zsh, managed with GNU Stow
 - [end-4](https://github.com/end-4/dots-hyprland) - illogical-impulse, a usability-first Hyprland desktop built with Quickshell, plus foot, kitty, fish and Zsh configs
 - [Felix Kratz](https://github.com/FelixKratz/dotfiles) - macOS setup from the author of SketchyBar and JankyBorders, with yabai, skhd and a SketchyBar config in Lua
 - [Folke Lemaitre](https://github.com/folke/dot) - Neovim, fish, kitty and niri on Arch Linux, plus Windows setup scripts, from the author of lazy.nvim and LazyVim
 - [Freek Van der Herten](https://github.com/freekmurze/dotfiles) - The Spatie developer's macOS setup for Laravel and PHP work, with Zsh, Starship, Ghostty, Zed and Mackup
 - [Gabriel Fontes](https://github.com/Misterio77/Foundry) - Gabriel Fontes's NixOS and Home Manager monorepo with Hyprland, Helix and fish, plus the projects it deploys
+- [Gabriel Fontes](https://github.com/Misterio77/nix-starter-configs) - Documented starter templates for NixOS, Home Manager and flakes, in a minimal and a standard version
 - [Gabriel Volpe](https://github.com/gvolpe/nix-config) - Gabriel Volpe's NixOS and Home Manager config on niri, with Neovim, fish, kitty and Waybar
 - [Gary Bernhardt](https://github.com/garybernhardt/dotfiles) - Gary Bernhardt's \(Destroy All Software\) Vim, Zsh, tmux and Git config, leaning on a bin/ of interdependent scripts
 - [gh0stzk](https://github.com/gh0stzk/dotfiles) - A complete BSPWM environment with 18 themes you can switch on the fly, set up by a single installer for Arch

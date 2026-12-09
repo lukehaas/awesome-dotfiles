@@ -171,6 +171,10 @@ tools:
     name: espanso
     categories: [keyboard, automation]
     detect: [espanso]
+  eza:
+    name: eza
+    categories: [cli]
+    detect: [eza]
   fastfetch:
     name: fastfetch
     categories: [system-info]
@@ -184,6 +188,10 @@ tools:
     categories: [terminal]
     os: [linux]
     detect: [foot]
+  fzf:
+    name: fzf
+    categories: [cli]
+    detect: [fzf, fzfrc]
   gh-dash:
     name: gh-dash
     categories: [git]
@@ -601,6 +609,10 @@ tools:
     name: Zellij
     categories: [multiplexer]
     detect: [zellij]
+  zoxide:
+    name: zoxide
+    categories: [cli]
+    detect: [zoxide]
   zsh:
     name: Zsh
     categories: [shell]

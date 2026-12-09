@@ -1,0 +1,6 @@
+name: Dustin Lyons
+repo: https://github.com/dustinlyons/nixos-config
+description: Nix starter for macOS and NixOS with step-by-step setup, built from a real daily-driver config
+x: DustinHLyons
+tools: [alacritty, atuin, bat, direnv, eza, fzf, git, kde-plasma, tmux, vim, zoxide, zsh]
+tags: [template]
