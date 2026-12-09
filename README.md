@@ -29,15 +29,19 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Dreams of Code](https://github.com/dreamsofcode-io/dotfiles) - Arch Linux dotfiles with Neovim, tmux and several window managers, managed with GNU Stow
 - [Dries Vints](https://github.com/driesvints/dotfiles) - Dries Vints's fresh-Mac setup with Zsh and a Brewfile, plus a guide to starting your own dotfiles
 - [Elijah Manor](https://github.com/elijahmanor/dotfiles) - macOS dotfiles with Neovim, tmux and Zellij, WezTerm and Zsh, managed with GNU Stow
+- [end-4](https://github.com/end-4/dots-hyprland) - illogical-impulse, a usability-first Hyprland desktop built with Quickshell, plus foot, kitty, fish and Zsh configs
 - [Felix Kratz](https://github.com/FelixKratz/dotfiles) - macOS setup from the author of SketchyBar and JankyBorders, with yabai, skhd and a SketchyBar config in Lua
 - [Folke Lemaitre](https://github.com/folke/dot) - Neovim, fish, kitty and niri on Arch Linux, plus Windows setup scripts, from the author of lazy.nvim and LazyVim
 - [Freek Van der Herten](https://github.com/freekmurze/dotfiles) - The Spatie developer's macOS setup for Laravel and PHP work, with Zsh, Starship, Ghostty, Zed and Mackup
 - [Gabriel Fontes](https://github.com/Misterio77/Foundry) - Gabriel Fontes's NixOS and Home Manager monorepo with Hyprland, Helix and fish, plus the projects it deploys
 - [Gabriel Volpe](https://github.com/gvolpe/nix-config) - Gabriel Volpe's NixOS and Home Manager config on niri, with Neovim, fish, kitty and Waybar
 - [Gary Bernhardt](https://github.com/garybernhardt/dotfiles) - Gary Bernhardt's \(Destroy All Software\) Vim, Zsh, tmux and Git config, leaning on a bin/ of interdependent scripts
+- [gh0stzk](https://github.com/gh0stzk/dotfiles) - A complete BSPWM environment with 18 themes you can switch on the fly, set up by a single installer for Arch
 - [Gianni Chiappetta](https://github.com/gf3/dotfiles) - fish and Emacs setup for macOS and Arch Linux, managed with yadm, plus Ghostty, niri and Zed configs
 - [Greg Hurrell](https://github.com/wincent/wincent) - Dotfiles tuned since the early 2000s, with Neovim, tmux and kitty on macOS and Linux, deployed by a custom tool, Fig
 - [Henrik Lissner](https://github.com/hlissner/dotfiles) - The Doom Emacs author's NixOS flake, a declarative and proudly over-engineered system config with niri and Zsh
+- [HyDE Project](https://github.com/HyDE-Project/HyDE) - The continuation of prasanthrangan/hyprdots, an aesthetic and dynamic Hyprland desktop for Arch with many themes
+- [JaKooLit](https://github.com/JaKooLit/Hyprland-Dots) - A well-rounded Hyprland setup with Waybar, Rofi and Quickshell, used by the Distro-Hyprland install scripts
 - [Jess Archer](https://github.com/jessarcher/dotfiles) - Neovim, tmux, Kitty and Zsh, tuned for PHP and Laravel development
 - [Jess Frazelle](https://github.com/jessfraz/dotfiles) - Jess Frazelle's Linux setup with i3, Bash and URxvt, apps run in Docker via .dockerfunc, and a Home Manager flake
 - [Jon Gjengset](https://github.com/jonhoo/configs) - Jon Gjengset's configs grouped for GNU Stow, with Neovim, fish, Alacritty and Sway, plus NixOS host configs
@@ -47,6 +51,7 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Kun Chen](https://github.com/kunchenguid/dotfiles) - macOS managed with nix-darwin and Home Manager, with Zsh, Neovim, WezTerm and shared AI agent configs
 - [Lars Kappert](https://github.com/webpro/dotfiles) - Lars Kappert's Bash and Homebrew setup, linked with GNU Stow, mainly for macOS but also Ubuntu and Arch Linux
 - [linkarzu](https://github.com/linkarzu/dotfiles-latest) - macOS setup with the Neobean Neovim config, tmux, Kitty and Ghostty, AeroSpace and SketchyBar
+- [linkfrg](https://github.com/linkfrg/dotfiles) - NixOS and niri setup from the author of Ignis, with an Ignis shell, kitty, Neovim and Yazi
 - [Luke Haas](https://github.com/lukehaas/dotfiles) - macOS setup with zsh, tmux and WezTerm
 - [Luke Smith](https://github.com/LukeSmithxyz/voidrice) - The voidrice: Luke Smith's Arch Linux dotfiles with dwm, st and Neovim, deployed by LARBS
 - [Marco Hinz](https://github.com/mhinz/dotfiles) - Vim, Zsh, tmux and Git config for macOS and Linux from the author of vim-startify
@@ -70,6 +75,7 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Tim Pope](https://github.com/tpope/dotfiles) - Vim, Zsh, tmux and Git config from the author of vim-fugitive and many other Vim plugins
 - [Typecraft](https://github.com/typecraft-dev/dotfiles) - Linux with Hyprland \(Omarchy\) and i3, Neovim, tmux and Zsh, with Polybar, Waybar and Rofi
 - [Wes Bos](https://github.com/wesbos/dotfiles) - Wes Bos's settings for VS Code, Zsh, Hyper, Karabiner and BetterTouchTool
+- [xero](https://github.com/xero/dotfiles) - Linux rice and Neovim cult config with Zsh, tmux and Git, managed with GNU Stow and seen on r/unixporn
 - [Yuta Katayama](https://github.com/yutkat/dotfiles) - Neovim, Zsh and WezTerm on Hyprland for NixOS and Arch Linux, with CI tests and startup-time benchmarks
 - [Zach Holman](https://github.com/holman/dotfiles) - Topic-based dotfiles: each tool gets a folder of .zsh, .symlink and install files that Zsh loads automatically
 
