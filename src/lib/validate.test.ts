@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { makeDataDir, VALID_ENTRY } from '../test/fixtures.ts';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { CATALOG_YAML, makeDataDir, VALID_ENTRY } from '../test/fixtures.ts';
 import type { Detection } from './detect.ts';
 import type { LinkResult } from './links.ts';
+import { writeFixture } from './repo-fixtures.ts';
 import { formatReport, validate } from './validate.ts';
 
 const OTHER_ENTRY = VALID_ENTRY.replace('janedoe/dotfiles', 'bob/dotfiles').replace('Jane Doe', 'Bob');
@@ -126,4 +130,25 @@ test('a corrupt detected.json is an error', async () => {
     const report = await validate({ dataDir: candidate, network: false });
     assert.deepEqual(report.errors.map((e) => e.file), ['data/detected.json']);
   });
+});
+
+test('a catalog change shows its effect on recorded repos; an unchanged catalog shows nothing', async () => {
+  const fixturesDir = await mkdtemp(join(tmpdir(), 'awesome-dotfiles-fixtures-'));
+  try {
+    await writeFixture('jane', { repo: 'https://x/jane', commit: '1', files: ['.zshrc', '.tmux.conf'], contents: {} }, fixturesDir);
+    await writeFixture('bob', { repo: 'https://x/bob', commit: '2', files: ['.config/nvim/init.lua'], contents: {} }, fixturesDir);
+    const withTmux = `${CATALOG_YAML}  tmux: { name: tmux, categories: [shell], detect: [tmux] }\n`;
+
+    await withDirs({}, { 'tools.yml': withTmux }, async ({ base, candidate }) => {
+      const report = await validate({ dataDir: candidate, baseDataDir: base, network: false, fixturesDir });
+      assert.deepEqual(report.catalogEffects, ['~ jane: +tmux']);
+      assert.match(formatReport(report), /Effect of the `data\/tools.yml` change[\s\S]*~ jane: \+tmux/);
+    });
+    await withDirs({}, {}, async ({ base, candidate }) => {
+      const report = await validate({ dataDir: candidate, baseDataDir: base, network: false, fixturesDir });
+      assert.equal(report.catalogEffects, undefined);
+    });
+  } finally {
+    await rm(fixturesDir, { recursive: true, force: true });
+  }
 });

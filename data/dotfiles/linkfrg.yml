@@ -1,0 +1,3 @@
+name: linkfrg
+repo: https://github.com/linkfrg/dotfiles
+description: NixOS and niri setup from the author of Ignis, with an Ignis shell, kitty, Neovim and Yazi

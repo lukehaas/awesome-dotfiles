@@ -3,6 +3,16 @@
 # Runs after entries or the tool catalog change on main, and monthly to pick up
 # changes in the listed repos (only repos with new commits are rescanned). Repos are cloned without a working tree (file
 # list only, plus README and Nix flakes read as text); nothing from them is run.
+#
+# The commit message lists every change. When an entry loses most of its tools
+# (usually a restructured or emptied repo), it also opens or comments on a
+# "detection-review" issue so someone takes a look.
+#
+# It also keeps the detection snapshot (src/test/repos) current: it records new
+# entries' repos and accepts results that changed because data/tools.yml
+# changed (reviewed in that PR's comment). Results that changed for any other
+# reason mean the detector code changed without a snapshot update: the run
+# fails and nothing in the snapshot is accepted.
 name: Detect tools
 
 on:
@@ -26,6 +36,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: detect
@@ -34,6 +45,7 @@ concurrency:
 jobs:
   detect:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,16 +57,52 @@ jobs:
         env:
           ALL: ${{ inputs.all }}
         run: |
-          if [ "$ALL" = "true" ]; then npm run detect -- --all; else npm run detect; fi
-      - name: Commit data/detected.json if it changed
+          args=(--summary "$RUNNER_TEMP/changes.txt" --review "$RUNNER_TEMP/review.md")
+          if [ "$ALL" = "true" ]; then args+=(--all); fi
+          npm run --silent detect -- "${args[@]}"
+          if [ -s "$RUNNER_TEMP/changes.txt" ]; then
+            { echo '### Detection changes'; echo; echo '```text'; cat "$RUNNER_TEMP/changes.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Update the detection snapshot
+        id: snapshot
+        continue-on-error: true
+        run: npm run --silent detect:snapshot -- --catalog-only
+      - name: Commit changes
         run: |
-          if git diff --quiet -- data/detected.json; then
-            echo "data/detected.json is up to date."
+          paths=(data/detected.json src/test/repos)
+          if [ -z "$(git status --porcelain -- "${paths[@]}")" ]; then
+            echo "Detection results are up to date."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/detected.json
-          git commit -m 'chore: update detected tools'
+          git add -A -- "${paths[@]}"
+          { echo 'chore: update detected tools'; if [ -s "$RUNNER_TEMP/changes.txt" ]; then echo; cat "$RUNNER_TEMP/changes.txt"; fi; } > "$RUNNER_TEMP/message.txt"
+          git commit -F "$RUNNER_TEMP/message.txt"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Ask for a review when an entry lost most of its tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          review="$RUNNER_TEMP/review.md"
+          if [ ! -s "$review" ]; then
+            echo "No large changes."
+            exit 0
+          fi
+          printf '\nFrom run %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$review"
+
+          label=detection-review
+          gh label create "$label" --color FBCA04 --description 'Detected tools changed a lot and need a look' --force > /dev/null
+          existing=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$review"
+          else
+            gh issue create --title 'Detected tools need a review' --label "$label" --body-file "$review"
+          fi
+      - name: Fail if the snapshot could not be updated
+        if: steps.snapshot.outcome == 'failure'
+        run: |
+          echo "::error::Detection changed on recorded repos without a change to data/tools.yml. Run npm run detect:snapshot, review and commit."
+          exit 1

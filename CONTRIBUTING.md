@@ -85,6 +85,7 @@ The repository is an [Astro](https://astro.build) site plus a few scripts, all i
 | `npm run validate` | Validate `data/`, check links and show detected setups (add `-- --offline` to skip the network) |
 | `npm run readme` | Regenerate `README.md` from `templates/README.md` and `data/` |
 | `npm run detect` | Detect tools for new or changed repos and update `data/detected.json` (`-- --only <slug>` to preview one) |
+| `npm run detect:snapshot` | Record repos for the detection snapshot test and update its expected results (see below) |
 | `npm run link-check` | Check every link in the list |
 | `npm run dev` / `npm run build` | Run or build the website |
 
@@ -96,7 +97,17 @@ data/tools.yml       tool catalog: names, categories and detection rules
 data/detected.json   detected tools per entry (updated by a bot, don't edit)
 src/schema.ts        the entry and catalog schemas (shared by the site and scripts)
 src/lib/             loading, validation, detection, link checks, README rendering
+src/test/repos/      recorded copies of listed repos and their expected detection results
 scripts/             command-line entry points for the npm scripts
 templates/README.md  README template
 .github/workflows/   CI, PR validation, README regeneration, tool detection, monthly link check
 ```
+
+### Changing detection
+
+`npm test` includes a snapshot test: detection runs over recorded copies of every listed repo (`src/test/repos/`, file lists plus only the README and flake lines the rules match) and must match `src/test/repos/expected.json`.
+
+- **Changing `data/tools.yml`** needs nothing extra. The PR comment lists how the change affects listed repos, and after merge the detect workflow updates the snapshot.
+- **Changing the detector code** (`src/lib/detect.ts`): run `npm run detect:snapshot`, check the changes it prints, and commit `src/test/repos/`. The detect workflow refuses to accept code-caused changes on its own.
+- **New entries** are recorded by the detect workflow after merge. Re-record a repo that has changed shape with `npm run detect:snapshot -- --refresh <slug>`.
+

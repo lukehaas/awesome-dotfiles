@@ -1,0 +1,5 @@
+name: HyDE Project
+repo: https://github.com/HyDE-Project/HyDE
+description: The continuation of prasanthrangan/hyprdots, an aesthetic and dynamic Hyprland desktop for Arch with many themes
+ignore: [nix]
+tags: [arch, themes]

@@ -145,6 +145,29 @@ export async function detect({ files, readFile }: DetectInput, tools: CompiledTo
   return { os: [...os].sort(), tools: [...found].sort() };
 }
 
+/** A pattern that, when found on a line of a file, adds a tool or an OS. */
+interface ContentRule {
+  pattern: RegExp;
+  tool?: string;
+  os?: string;
+}
+
+const FLAKE_RULES: ContentRule[] = [
+  { pattern: /darwinConfigurations|nix-darwin/, tool: 'nix-darwin' },
+  { pattern: /homeConfigurations|home-manager/, tool: 'home-manager' },
+  { pattern: /nixosConfigurations/, os: 'linux' },
+];
+
+const README_RULES: ContentRule[] = [
+  { pattern: /\bstow(ed|ing)?\b/i, tool: 'stow' },
+  { pattern: /\byadm\b/i, tool: 'yadm' },
+  { pattern: /--bare\b/, tool: 'bare-repo' },
+  { pattern: /\bdotbot\b/i, tool: 'dotbot' },
+];
+
+/** Every content pattern. Each matches within a single line, so a line that matches none can never change a result. */
+export const CONTENT_PATTERNS: readonly RegExp[] = [...FLAKE_RULES, ...README_RULES].map((rule) => rule.pattern);
+
 /** Things that leave no distinctive files: read the README and Nix flakes. */
 async function detectFromContents(
   files: string[],
@@ -152,17 +175,16 @@ async function detectFromContents(
   found: Set<string>,
   os: Set<string>,
 ): Promise<void> {
+  const apply = (rules: ContentRule[], text: string) => {
+    for (const rule of rules) {
+      if (!rule.pattern.test(text)) continue;
+      if (rule.tool) found.add(rule.tool);
+      if (rule.os) os.add(rule.os);
+    }
+  };
   for (const flake of files.filter((f) => /(^|\/)flake\.nix$/.test(f) && f.split('/').length <= 3)) {
-    const text = (await readFile(flake)) ?? '';
-    if (/darwinConfigurations|nix-darwin/.test(text)) found.add('nix-darwin');
-    if (/homeConfigurations|home-manager/.test(text)) found.add('home-manager');
-    if (/nixosConfigurations/.test(text)) os.add('linux');
+    apply(FLAKE_RULES, (await readFile(flake)) ?? '');
   }
-
   const readme = files.find((f) => /^readme(\.(md|org|txt|rst))?$/i.test(f));
-  const text = readme ? ((await readFile(readme)) ?? '') : '';
-  if (/\bstow(ed|ing)?\b/i.test(text)) found.add('stow');
-  if (/\byadm\b/i.test(text)) found.add('yadm');
-  if (/--bare\b/.test(text)) found.add('bare-repo');
-  if (/\bdotbot\b/i.test(text)) found.add('dotbot');
+  if (readme) apply(README_RULES, (await readFile(readme)) ?? '');
 }

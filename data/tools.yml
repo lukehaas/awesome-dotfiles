@@ -30,6 +30,7 @@ os:
 categories:
   ai: AI tools
   automation: Automation
+  browser: Browser
   cli: CLI tools
   compositor: Compositor
   desktop-environment: Desktop environment
@@ -41,6 +42,7 @@ categories:
   launcher: Launcher
   media: Media
   multiplexer: Terminal multiplexer
+  news: News and RSS
   notifications: Notifications
   package-manager: Package manager
   prompt: Prompt
@@ -100,6 +102,10 @@ tools:
     name: bat
     categories: [cli]
     detect: [bat]
+  beets:
+    name: beets
+    categories: [media]
+    detect: [beets]
   bettertouchtool:
     name: BetterTouchTool
     categories: [automation, keyboard]
@@ -190,6 +196,10 @@ tools:
     name: Git
     categories: [git]
     detect: [gitconfig, git]
+  glow:
+    name: Glow
+    categories: [cli]
+    detect: [glow]
   gnome:
     name: GNOME
     categories: [desktop-environment]
@@ -207,6 +217,10 @@ tools:
     name: Helix
     categories: [editor]
     detect: [helix]
+  herdr:
+    name: herdr
+    categories: [ai, multiplexer]
+    detect: [herdr]
   home-manager:
     name: Home Manager
     categories: [dotfiles-manager]
@@ -220,6 +234,10 @@ tools:
     name: htop
     categories: [system-monitor]
     detect: [htop, htoprc]
+  hunk:
+    name: hunk
+    categories: [git]
+    detect: [hunk]
   hyper:
     name: Hyper
     categories: [terminal]
@@ -234,6 +252,11 @@ tools:
     categories: [window-management]
     os: [linux]
     detect: [i3]
+  ignis:
+    name: Ignis
+    categories: [status-bar]
+    os: [linux]
+    detect: [ignis]
   iterm2:
     name: iTerm2
     categories: [terminal]
@@ -249,6 +272,10 @@ tools:
     name: JetBrains IDEs
     categories: [editor]
     detect: [ideavimrc, jetbrains]
+  jujutsu:
+    name: Jujutsu
+    categories: [git]
+    detect: [jj, jujutsu]
   kakoune:
     name: Kakoune
     categories: [editor]
@@ -287,10 +314,19 @@ tools:
     name: LazyVim
     categories: [editor]
     paths: ['(^|/)lazyvim\.json$']
+  leaderkey:
+    name: Leader Key
+    categories: [launcher]
+    os: [macos]
+    detect: [leaderkey, leader-key]
   lf:
     name: lf
     categories: [file-manager]
     detect: [lf]
+  lynx:
+    name: Lynx
+    categories: [browser]
+    detect: [lynx, lynxrc]
   mackup:
     name: Mackup
     categories: [dotfiles-manager]
@@ -324,6 +360,14 @@ tools:
     name: Neovim
     categories: [editor]
     detect: [nvim, neovim]
+  newsboat:
+    name: Newsboat
+    categories: [news]
+    detect: [newsboat]
+  newsraft:
+    name: Newsraft
+    categories: [news]
+    detect: [newsraft]
   niri:
     name: niri
     categories: [window-management, compositor]
@@ -346,10 +390,20 @@ tools:
     name: Nushell
     categories: [shell]
     detect: [nushell, nu]
+  omniwm:
+    name: OmniWM
+    categories: [window-management]
+    os: [macos]
+    detect: [omniwm]
   opencode:
     name: opencode
     categories: [ai]
     detect: [opencode]
+  pi:
+    name: Pi
+    categories: [ai]
+    # Only Pi's own folders (.pi/agent, .pi/prompts, ...): a bare "pi" is often a Raspberry Pi host.
+    paths: ['(^|/)pi/(agent|prompts|extensions|skills|themes|todos)(/|$)']
   picom:
     name: picom
     categories: [compositor]
@@ -360,6 +414,10 @@ tools:
     categories: [status-bar]
     os: [linux]
     detect: [polybar]
+  powerline:
+    name: Powerline
+    categories: [prompt]
+    detect: [powerline]
   powershell:
     name: PowerShell
     categories: [shell]
@@ -434,6 +492,10 @@ tools:
     name: Sublime Text
     categories: [editor]
     detect: [sublime-text, sublime text, sublime-text-3]
+  superfile:
+    name: superfile
+    categories: [file-manager]
+    detect: [superfile]
   sway:
     name: Sway
     categories: [window-management, compositor]
@@ -443,10 +505,18 @@ tools:
     name: tcsh
     categories: [shell]
     detect: [tcshrc]
+  television:
+    name: Television
+    categories: [cli]
+    detect: [television]
   terminal-app:
     name: Terminal.app
     categories: [terminal]
     os: [macos]
+  tig:
+    name: tig
+    categories: [git]
+    detect: [tig, tigrc]
   tmux:
     name: tmux
     categories: [multiplexer]
@@ -469,6 +539,10 @@ tools:
     name: VSCodium
     categories: [editor]
     detect: [vscodium, codium]
+  w3m:
+    name: w3m
+    categories: [browser]
+    detect: [w3m]
   warp:
     name: Warp
     categories: [terminal]

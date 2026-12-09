@@ -1,0 +1,6 @@
+name: xero
+repo: https://github.com/xero/dotfiles
+description: Linux rice and Neovim cult config with Zsh, tmux and Git, managed with GNU Stow and seen on r/unixporn
+website: https://x-e.ro
+x: xerostyle
+os: [linux]

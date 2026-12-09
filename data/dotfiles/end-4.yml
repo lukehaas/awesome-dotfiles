@@ -1,0 +1,5 @@
+name: end-4
+repo: https://github.com/end-4/dots-hyprland
+description: illogical-impulse, a usability-first Hyprland desktop built with Quickshell, plus foot, kitty, fish and Zsh configs
+website: https://ii.clsty.link
+ignore: [home-manager, nix]

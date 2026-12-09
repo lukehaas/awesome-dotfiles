@@ -1,9 +1,11 @@
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CATALOG_FILE, DOTFILES_DIR, ENTRY_EXTENSION, loadDataset, type LoadedEntry, type Problem } from './data.ts';
+import { compareDetections, formatChange } from './detect-changes.ts';
 import { compileCatalog, type Detection } from './detect.ts';
 import { DETECTED_FILE, loadDetected, resolveSetup } from './detected.ts';
 import { checkUrl, mapLimit, type LinkResult } from './links.ts';
+import { detectFixtures, REPO_FIXTURES_DIR } from './repo-fixtures.ts';
 import { scanRepo } from './scan.ts';
 
 export interface ValidateOptions {
@@ -24,6 +26,8 @@ export interface ValidateOptions {
   checkLink?: (url: string) => Promise<LinkResult>;
   /** Detects a repo's tools. Defaults to cloning the repo's file list. */
   scan?: (url: string) => Promise<Detection>;
+  /** Recorded repos used to show a catalog change's effect. Defaults to src/test/repos. */
+  fixturesDir?: string;
 }
 
 /** What a changed entry will show on the site, after detection and the entry's overrides. Display names. */
@@ -40,6 +44,11 @@ export interface ValidationReport {
   changedEntries: string[];
   linksChecked: number;
   setups: EntrySetup[];
+  /**
+   * When data/tools.yml differs from the base: how detection changes on the
+   * recorded copies of listed repos, one line per entry (empty: no change).
+   */
+  catalogEffects?: string[];
 }
 
 const ALLOWED_PATHS = [new RegExp(`^data/${DOTFILES_DIR}/[^/]+$`), new RegExp(`^data/${CATALOG_FILE.replace('.', '\\.')}$`)];
@@ -122,7 +131,27 @@ export async function validate(options: ValidateOptions): Promise<ValidationRepo
     changedEntries: changed.map((loaded) => loaded.file),
     linksChecked,
     setups,
+    catalogEffects: catalog && baseDataDir ? await catalogEffects(dataDir, baseDataDir, options.fixturesDir) : undefined,
   };
+}
+
+/**
+ * How a changed catalog changes detection on the recorded repos: the same
+ * (trusted) detector code run with the base and the new catalog. Both come
+ * from the same fixtures, so only the catalog change shows. Undefined when the
+ * catalog is unchanged or the base has none.
+ */
+async function catalogEffects(dataDir: string, baseDataDir: string, fixturesDir = REPO_FIXTURES_DIR): Promise<string[] | undefined> {
+  const read = (dir: string) => readFile(join(dir, CATALOG_FILE), 'utf8').catch(() => null);
+  if ((await read(dataDir)) === (await read(baseDataDir))) return undefined;
+  const [next, base] = [(await loadDataset(dataDir)).catalog, (await loadDataset(baseDataDir)).catalog];
+  if (!next || !base) return undefined;
+  const name = (slug: string) => next.tools[slug]?.name ?? base.tools[slug]?.name ?? next.os[slug] ?? slug;
+  const changes = compareDetections(
+    await detectFixtures(compileCatalog(base), fixturesDir),
+    await detectFixtures(compileCatalog(next), fixturesDir),
+  );
+  return changes.map((change) => formatChange(change, name));
 }
 
 /** Entries that are new, or whose file differs from the base (trusted) data directory. */
@@ -169,6 +198,14 @@ export function formatReport(report: ValidationReport, options: { contributingUr
       codeBlock(formatSetups(report.setups)),
     );
   }
+  if (report.catalogEffects) {
+    lines.push(
+      '',
+      '**Effect of the `data/tools.yml` change** on listed repos (detection on recorded copies of them):',
+      '',
+      codeBlock(formatEffects(report.catalogEffects)),
+    );
+  }
   if (!passed) {
     const contributing = options.contributingUrl ? `[CONTRIBUTING.md](${options.contributingUrl})` : 'CONTRIBUTING.md';
     lines.push('', `See ${contributing} for the entry format and rules.`);
@@ -184,8 +221,13 @@ export function formatReportText(report: ValidationReport): string {
   if (report.errors.length > 0) sections.push(`Errors:\n${groupByFile(report.errors)}`);
   if (report.warnings.length > 0) sections.push(`Warnings:\n${groupByFile(report.warnings)}`);
   if (report.setups.length > 0) sections.push(`Detected setup:\n${formatSetups(report.setups)}`);
+  if (report.catalogEffects) sections.push(`Effect of the data/tools.yml change on listed repos:\n${formatEffects(report.catalogEffects)}`);
   sections.push(report.errors.length === 0 ? 'Validation passed.' : 'Validation failed.');
   return `${sections.join('\n\n')}\n`;
+}
+
+function formatEffects(effects: string[]): string {
+  return effects.length ? effects.join('\n') : 'No listed repo changes.';
 }
 
 function formatSetups(setups: EntrySetup[]): string {

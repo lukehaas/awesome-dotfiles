@@ -5,14 +5,18 @@
  *   npm run detect -- --all        rescan everything
  *   npm run detect -- --only slug  scan one entry and print the result (writes nothing)
  *
+ *   --summary <file>  write the list of changes as plain text (the detect workflow's commit message body)
+ *   --review <file>   write a markdown report when an entry lost most of its tools; no file otherwise
+ *
  * Everything is rescanned when the rules change (data/tools.yml or the detector code). Repos are cloned
  * without a working tree (file list only) and nothing from them is run.
  * A repo that can't be scanned keeps its previous result.
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { CATALOG_FILE, loadDataset } from '../src/lib/data.ts';
+import { compareDetections, formatChange, type DetectionChange } from '../src/lib/detect-changes.ts';
 import { compileCatalog } from '../src/lib/detect.ts';
 import { DETECTED_FILE, loadDetected, rulesHash, serializeDetected, type DetectedEntry } from '../src/lib/detected.ts';
 import { remoteHead } from '../src/lib/git.ts';
@@ -26,6 +30,8 @@ const { values } = parseArgs({
     all: { type: 'boolean', default: false },
     only: { type: 'string' },
     cache: { type: 'string', default: DEFAULT_CLONE_CACHE },
+    summary: { type: 'string' },
+    review: { type: 'string' },
   },
 });
 
@@ -73,37 +79,60 @@ const outcomes: Outcome[] = await mapLimit(entries, 4, async ({ slug, entry }) =
 });
 
 const next: typeof previous = { rules: hash, entries: {} };
-let scanned = 0;
+const failures: string[] = [];
 for (const { slug, result, error } of outcomes) {
   const prev = previous.entries[slug];
-  if (result) {
-    scanned++;
-    next.entries[slug] = result;
-    const before = new Set(prev?.tools ?? []);
-    const added = result.tools.filter((t) => !before.has(t));
-    const removed = [...before].filter((t) => !result.tools.includes(t));
-    if (!prev) console.log(`+ ${slug}: ${result.tools.map(name).join(', ')}`);
-    else if (added.length || removed.length) {
-      console.log(`~ ${slug}: ${[...added.map((t) => `+${name(t)}`), ...removed.map((t) => `-${name(t)}`)].join(' ')}`);
-    }
-  } else if (prev) {
-    next.entries[slug] = prev;
-    if (error) console.warn(`! ${slug}: kept previous result, scan failed: ${error}`);
-  } else if (error) {
-    console.warn(`! ${slug}: scan failed: ${error}`);
-  }
+  if (result) next.entries[slug] = result;
+  else if (prev) next.entries[slug] = prev;
+  if (error) failures.push(`! ${slug}: scan failed${prev ? ', kept previous result' : ''}: ${error}`);
 }
 
-const pruned = Object.keys(previous.entries).filter((slug) => !entries.some((e) => e.slug === slug));
-for (const slug of pruned) console.log(`- ${slug}: entry removed`);
+const changes = compareDetections(previous.entries, next.entries);
+const lines = [...changes.map((change) => formatChange(change, name)), ...failures];
+if (lines.length) console.log(lines.join('\n'));
 
-const failed = outcomes.filter((o) => o.error).length;
+const scanned = outcomes.filter((o) => o.result).length;
 const unchanged = outcomes.filter((o) => o.skipped).length;
 const output = serializeDetected(next);
 const current = await readFile(join(dataDir, DETECTED_FILE), 'utf8').catch(() => '');
 if (output !== current) await writeFile(join(dataDir, DETECTED_FILE), output);
 
 console.log(
-  `\n${entries.length} entries: ${scanned} scanned, ${unchanged} unchanged, ${failed} failed.` +
+  `\n${entries.length} entries: ${scanned} scanned, ${unchanged} unchanged, ${failures.length} failed.` +
     (output !== current ? ` ${DETECTED_FILE} updated.` : ` ${DETECTED_FILE} already up to date.`),
 );
+
+const drastic = changes.filter((change) => change.drastic);
+if (drastic.length) {
+  const which = drastic.length === 1 ? '1 entry lost most of its tools' : `${drastic.length} entries lost most of their tools`;
+  console.log(`\n${which}: worth a look.`);
+}
+if (values.summary) await writeFile(values.summary, lines.length ? `${lines.join('\n')}\n` : '');
+if (values.review) {
+  if (drastic.length) await writeFile(values.review, reviewReport(drastic));
+  else await rm(values.review, { force: true });
+}
+
+/** Markdown for the review issue: what each entry lost, with a link to look at the repo. */
+function reviewReport(changes: DetectionChange[]): string {
+  const blocks = changes.map((change) => {
+    const repo = next.entries[change.slug]!.repo;
+    return [
+      `### ${change.slug}`,
+      '',
+      `Repo: ${repo}`,
+      '',
+      '```text',
+      `before: ${change.before!.tools.map(name).join(', ')}`,
+      `now:    ${change.after!.tools.map(name).join(', ') || '(no tools)'}`,
+      '```',
+    ].join('\n');
+  });
+  return [
+    'The latest detection run found entries that lost most of their tools. Usually the repo was restructured, emptied or moved somewhere else; sometimes it is a gap in the detection rules.',
+    '',
+    'For each one, check the repo and then: fix the rules or `data/tools.yml`, add `tools` / `ignore` to the entry, or remove the entry if the repo no longer qualifies. Close this issue when done.',
+    '',
+    ...blocks.flatMap((block) => [block, '']),
+  ].join('\n');
+}

@@ -1,5 +1,5 @@
 {
-  "rules": "da4645028e8f51a2",
+  "rules": "9d9bf8492b0a38e9",
   "entries": {
     "alrra": {
       "repo": "https://github.com/alrra/dotfiles",
@@ -133,6 +133,7 @@
         "mpv",
         "neofetch",
         "neovim",
+        "newsboat",
         "nnn",
         "polybar",
         "ranger",
@@ -164,14 +165,13 @@
     },
     "caarlos0": {
       "repo": "https://github.com/caarlos0/dotfiles",
-      "commit": "cc9e65ed0cf4a401699a402c990142aabf62d91f",
+      "commit": "b90027ea8f22d939a43f53f949bc477f8d3088b5",
       "os": [
         "macos"
       ],
       "tools": [
         "direnv",
         "fish",
-        "gh-dash",
         "git",
         "hammerspoon",
         "homebrew",
@@ -214,9 +214,11 @@
       ],
       "tools": [
         "ghostty",
+        "glow",
         "helix",
         "iterm2",
         "neofetch",
+        "pi",
         "starship",
         "warp",
         "yadm",
@@ -235,6 +237,7 @@
         "bash",
         "git",
         "htop",
+        "powerline",
         "stow",
         "tmux",
         "vim"
@@ -253,6 +256,7 @@
         "fish",
         "ghostty",
         "git",
+        "herdr",
         "homebrew",
         "karabiner",
         "lazygit",
@@ -275,6 +279,7 @@
         "git",
         "jetbrains",
         "neovim",
+        "pi",
         "starship",
         "stow"
       ]
@@ -339,10 +344,32 @@
         "lazygit",
         "lf",
         "neovim",
+        "newsboat",
         "stow",
         "tmux",
         "wezterm",
         "zellij",
+        "zsh"
+      ]
+    },
+    "end-4": {
+      "repo": "https://github.com/end-4/dots-hyprland",
+      "commit": "cbd6bd02f80547431d0e68b095f1d3ae4aeab201",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "emacs",
+        "fish",
+        "foot",
+        "home-manager",
+        "hyprland",
+        "kitty",
+        "konsole",
+        "mpv",
+        "nix",
+        "quickshell",
+        "starship",
         "zsh"
       ]
     },
@@ -418,7 +445,7 @@
     },
     "fufexan": {
       "repo": "https://github.com/fufexan/dotfiles",
-      "commit": "fb851ead97e2fd4b83de2e379ab04981b3cd6e71",
+      "commit": "ded2b5edd9a7a61b30dc0a9558fe520d4915c64f",
       "os": [
         "linux"
       ],
@@ -469,9 +496,29 @@
         "zed"
       ]
     },
+    "gh0stzk": {
+      "repo": "https://github.com/gh0stzk/dotfiles",
+      "commit": "7d3247ce6d8494b52a72c7131777639c02b6c8de",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "alacritty",
+        "bspwm",
+        "dunst",
+        "ghostty",
+        "kitty",
+        "mpv",
+        "neovim",
+        "st",
+        "yazi",
+        "zathura",
+        "zsh"
+      ]
+    },
     "gvolpe": {
       "repo": "https://github.com/gvolpe/nix-config",
-      "commit": "22f37e34746bd1dd753af8dea0076fb4dc6c3ff5",
+      "commit": "e374eb7d771663cd5af1ffbe36e83db758e1ff06",
       "os": [
         "linux"
       ],
@@ -481,6 +528,7 @@
         "fish",
         "git",
         "home-manager",
+        "jujutsu",
         "kitty",
         "mpv",
         "neofetch",
@@ -501,6 +549,7 @@
       ],
       "tools": [
         "bash",
+        "beets",
         "claude-code",
         "direnv",
         "emacs",
@@ -532,6 +581,47 @@
         "zsh"
       ]
     },
+    "hyde-project": {
+      "repo": "https://github.com/HyDE-Project/HyDE",
+      "commit": "cc824554ac63417d58253ea6764dc0045d963dce",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "dunst",
+        "fastfetch",
+        "fish",
+        "hyprland",
+        "kitty",
+        "nix",
+        "rofi",
+        "starship",
+        "vim",
+        "vscode",
+        "vscodium",
+        "waybar",
+        "zsh"
+      ]
+    },
+    "jakoolit": {
+      "repo": "https://github.com/JaKooLit/Hyprland-Dots",
+      "commit": "c093e836764d62346390ba307c9163ca11d0229b",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "ags",
+        "btop",
+        "fastfetch",
+        "ghostty",
+        "hyprland",
+        "kitty",
+        "quickshell",
+        "rofi",
+        "waybar",
+        "wezterm"
+      ]
+    },
     "jessarcher": {
       "repo": "https://github.com/jessarcher/dotfiles",
       "commit": "937de502c829412ac89bebc8825161457177a7d1",
@@ -546,7 +636,7 @@
     },
     "jessfraz": {
       "repo": "https://github.com/jessfraz/dotfiles",
-      "commit": "410e4127d077056a46f257864428e351dcf55aab",
+      "commit": "33b52e896a2c93ea0ae3338bd6c327b596eda285",
       "os": [
         "linux"
       ],
@@ -633,13 +723,16 @@
         "kitty",
         "lazygit",
         "lazyvim",
+        "leaderkey",
         "lf",
         "neofetch",
         "neovim",
+        "omniwm",
         "opencode",
         "sesh",
         "starship",
         "stow",
+        "superfile",
         "tmux",
         "yazi",
         "zsh"
@@ -666,10 +759,12 @@
       ],
       "tools": [
         "claude-code",
+        "herdr",
         "home-manager",
         "neovim",
         "nix",
         "nix-darwin",
+        "pi",
         "wezterm"
       ]
     },
@@ -711,6 +806,23 @@
         "zsh"
       ]
     },
+    "linkfrg": {
+      "repo": "https://github.com/linkfrg/dotfiles",
+      "commit": "9d1e780d5c5fd6067bd3ce6d7cbdccd196afbd72",
+      "os": [
+        "linux"
+      ],
+      "tools": [
+        "home-manager",
+        "ignis",
+        "kitty",
+        "neovim",
+        "niri",
+        "nix",
+        "tmux",
+        "yazi"
+      ]
+    },
     "lukehaas": {
       "repo": "https://github.com/lukehaas/dotfiles",
       "commit": "2a8b6fed552d1d5b0f48cd5a65a9bcb0e8a3a1a3",
@@ -722,9 +834,12 @@
         "hammerspoon",
         "homebrew",
         "neovim",
+        "newsraft",
         "starship",
         "stow",
+        "tig",
         "tmux",
+        "w3m",
         "wezterm",
         "zsh"
       ]
@@ -740,6 +855,7 @@
         "lf",
         "mpv",
         "neovim",
+        "newsboat",
         "zathura",
         "zsh"
       ]
@@ -778,7 +894,9 @@
         "nix",
         "nix-darwin",
         "sway",
+        "tig",
         "vscode",
+        "w3m",
         "waybar",
         "zathura",
         "zsh"
@@ -804,7 +922,7 @@
     },
     "misterio77": {
       "repo": "https://github.com/Misterio77/Foundry",
-      "commit": "aecca8cb44c4fc2d9d701998775bb568209b19b6",
+      "commit": "a147613003f962f4d4082bca00a7ed6432d28607",
       "os": [
         "linux"
       ],
@@ -818,9 +936,11 @@
         "helix",
         "home-manager",
         "hyprland",
+        "jujutsu",
         "mako",
         "nix",
         "nushell",
+        "pi",
         "tmux",
         "waybar",
         "wofi",
@@ -869,7 +989,7 @@
     },
     "nicknisi": {
       "repo": "https://github.com/nicknisi/dotfiles",
-      "commit": "9bb3d43daea965ff1af03636570230dfd94afad9",
+      "commit": "5b93a4b5990d83788339ae7813ee9f4a0c0ecc03",
       "os": [
         "linux",
         "macos"
@@ -884,6 +1004,8 @@
         "lazygit",
         "mise",
         "neovim",
+        "omniwm",
+        "pi",
         "quickshell",
         "sesh",
         "starship",
@@ -906,6 +1028,7 @@
         "ghostty",
         "hammerspoon",
         "home-manager",
+        "hunk",
         "karabiner",
         "lazyvim",
         "neovim",
@@ -917,6 +1040,7 @@
         "skhd",
         "starship",
         "stow",
+        "television",
         "tmux",
         "wezterm",
         "zellij",
@@ -959,7 +1083,7 @@
     },
     "piotr1215": {
       "repo": "https://github.com/Piotr1215/dotfiles",
-      "commit": "ad665f76178c7bcb5ceab492236f74f09189bec5",
+      "commit": "e9ed08d63183849b94e4f8bdf6e27b2077b0e919",
       "os": [
         "linux"
       ],
@@ -994,6 +1118,7 @@
         "bash",
         "git",
         "iterm2",
+        "lynx",
         "opencode",
         "tmux",
         "vim",
@@ -1002,7 +1127,7 @@
     },
     "ryan4yin": {
       "repo": "https://github.com/ryan4yin/nix-config",
-      "commit": "b49a1dc3cfd2581693c32a6c3a0ead69cb33ddf3",
+      "commit": "e54b77cf156eddc68d6002a656d9aa6dd0712dcb",
       "os": [
         "linux",
         "macos"
@@ -1065,7 +1190,7 @@
     },
     "sylvanfranklin": {
       "repo": "https://github.com/SylvanFranklin/.config",
-      "commit": "5f6e865fe32eb094bdbaf6199b915fcc1d40737e",
+      "commit": "70891761b61b3c458cf489f11fa02eae52b85089",
       "os": [
         "macos"
       ],
@@ -1076,11 +1201,13 @@
         "ghostty",
         "git",
         "hammerspoon",
+        "herdr",
         "homebrew",
         "karabiner",
         "lazygit",
         "neovim",
         "opencode",
+        "superfile",
         "tmux",
         "yazi",
         "zsh"
@@ -1123,6 +1250,7 @@
       "tools": [
         "alacritty",
         "ghostty",
+        "herdr",
         "hyprland",
         "i3",
         "kitty",
@@ -1147,6 +1275,7 @@
       "tools": [
         "bash",
         "git",
+        "glow",
         "homebrew",
         "stow",
         "tmux",
@@ -1169,7 +1298,7 @@
     },
     "wincent": {
       "repo": "https://github.com/wincent/wincent",
-      "commit": "3624aa6588c90265736680f256e5cc7105673f8a",
+      "commit": "8d576d08963b2b4859f817288609ea25d31fda24",
       "os": [
         "linux",
         "macos"
@@ -1180,22 +1309,39 @@
         "dunst",
         "ghostty",
         "git",
+        "glow",
         "hammerspoon",
         "i3",
         "iterm2",
+        "jujutsu",
         "karabiner",
         "kitty",
         "neovim",
         "nix",
+        "pi",
         "picom",
         "tmux",
         "yazi",
         "zsh"
       ]
     },
+    "xero": {
+      "repo": "https://github.com/xero/dotfiles",
+      "commit": "b83fd1e642132c1551e1903396f334d2e64c28a7",
+      "os": [],
+      "tools": [
+        "bash",
+        "git",
+        "neovim",
+        "starship",
+        "stow",
+        "tmux",
+        "zsh"
+      ]
+    },
     "yutkat": {
       "repo": "https://github.com/yutkat/dotfiles",
-      "commit": "127f1a94f3dec5b0d68868969b269fa26c0759df",
+      "commit": "c43548df2a71c83e2b85506d1275efea5fc79f7c",
       "os": [
         "linux"
       ],
@@ -1212,6 +1358,7 @@
         "helix",
         "home-manager",
         "hyprland",
+        "jujutsu",
         "mise",
         "neovim",
         "nix",
