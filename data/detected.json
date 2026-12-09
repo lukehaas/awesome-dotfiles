@@ -1109,7 +1109,7 @@
     },
     "rwxrob": {
       "repo": "https://github.com/rwxrob/dot",
-      "commit": "f78b9e3a21f780e2123af220e573644b0133844e",
+      "commit": "1b684594d20ffee51cdac6a8973c74643c15cdd2",
       "os": [
         "macos",
         "windows"
