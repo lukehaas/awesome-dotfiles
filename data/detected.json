@@ -536,7 +536,7 @@
     },
     "gvolpe": {
       "repo": "https://github.com/gvolpe/nix-config",
-      "commit": "e374eb7d771663cd5af1ffbe36e83db758e1ff06",
+      "commit": "525018f2e50c260f345ac87d87ab210453f06945",
       "os": [
         "linux"
       ],
@@ -995,7 +995,7 @@
     },
     "nickjj": {
       "repo": "https://github.com/nickjj/dotfriedrice",
-      "commit": "0fc2cc73f6b7f52b908377cee358249a4194dfee",
+      "commit": "988ac57269732bda0630c18ba6146c453a5a82dd",
       "os": [
         "linux",
         "macos",
