@@ -1,15 +1,261 @@
 ---
-// Placeholder until the website phase. The real site is built from data/dotfiles.
+// Coming-soon page served at dotfiles.computer until the real site replaces it.
+// It's built from the same data as the README, so invalid data fails the build.
+import { resolve } from 'node:path';
+import { Font } from 'astro:assets';
+import { loadDataset } from '../lib/data.ts';
+import { loadDetected, resolveSetup } from '../lib/detected.ts';
+
+const dataDir = resolve('data');
+const [{ catalog, entries, problems }, detected] = await Promise.all([loadDataset(dataDir), loadDetected(dataDir)]);
+if (!catalog || problems.length > 0) {
+  const lines = problems.map((p) => `  ${p.file}: ${p.message}`).join('\n');
+  throw new Error(`Invalid data, run \`npm run validate\` for details:\n${lines}`);
+}
+
+// How many setups configure each tool. Tools seen only once are left out to keep the list readable.
+const counts = new Map<string, number>();
+for (const { slug, entry } of entries) {
+  for (const tool of resolveSetup(entry, detected.entries[slug]).tools) {
+    counts.set(tool, (counts.get(tool) ?? 0) + 1);
+  }
+}
+const tools = [...counts]
+  .filter(([, count]) => count > 1)
+  .map(([slug, count]) => ({ name: catalog.tools[slug]?.name ?? slug, count }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+const repoUrl = 'https://github.com/lukehaas/awesome-dotfiles';
+const title = 'dotfiles.computer';
+const description = `A hand-picked collection of developers' dotfiles: ${entries.length} setups so far, soon searchable by the tools they configure.`;
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>awesome-dotfiles</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2b36d9" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:type" content="website" />
+    <Font cssVariable="--font-mono" preload />
+    <Font cssVariable="--font-text" preload />
   </head>
   <body>
-    <h1>awesome-dotfiles</h1>
-    <p>A curated list of awesome dotfiles repositories. Coming soon.</p>
+    <main>
+      <div class="dot" aria-hidden="true"></div>
+
+      <header class="intro">
+        <h1><span>dotfiles.</span><span>computer</span></h1>
+        <p class="lede">{description}</p>
+        <p>The website is still being built. Until it's ready, the full list lives on GitHub.</p>
+        <ul class="actions">
+          <li><a class="primary" href={repoUrl}>Browse the list on GitHub</a></li>
+          <li><a href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>Add your dotfiles</a></li>
+        </ul>
+      </header>
+
+      <section class="tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Tools in the collection, and how many setups configure each</h2>
+        <ul>
+          {
+            tools.map(({ name, count }) => (
+              <li>
+                {name} <span class="count">{count}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
   </body>
 </html>
+
+<style is:global>
+  :root {
+    --field: #2b36d9;
+    --paper: #f4f6ff;
+    --mist: #c3c9ff;
+    --signal: #ffd447;
+    --gutter: clamp(1.5rem, 5vw, 4.5rem);
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--field);
+    color: var(--paper);
+    font-family: var(--font-text);
+    font-size: 100%;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--field);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 4px;
+  }
+</style>
+
+<style>
+  main {
+    display: grid;
+    grid-template-areas: 'dot' 'intro' 'tools';
+    gap: clamp(2.5rem, 7vw, 5rem);
+    min-height: 100svh;
+    padding: var(--gutter);
+  }
+
+  .dot {
+    grid-area: dot;
+    width: clamp(7rem, 34vw, 13rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+
+  .intro {
+    grid-area: intro;
+    max-width: 38rem;
+  }
+
+  h1 {
+    margin: 0 0 2rem;
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 13vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .intro p {
+    margin: 0 0 1rem;
+    color: var(--mist);
+    max-width: 34rem;
+  }
+
+  .intro .lede {
+    color: var(--paper);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+
+  .actions a {
+    color: var(--paper);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.25em;
+  }
+
+  .actions a:hover {
+    text-decoration-color: var(--signal);
+  }
+
+  .actions .primary {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    background: var(--signal);
+    color: var(--field);
+    text-decoration: none;
+  }
+
+  .actions .primary:hover {
+    background: var(--paper);
+  }
+
+  .tools {
+    grid-area: tools;
+    align-self: end;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .tools ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--paper);
+  }
+
+  .count {
+    color: var(--mist);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 60rem) {
+    main {
+      grid-template-columns: minmax(0, 40rem) 1fr;
+      grid-template-areas: 'intro dot' 'tools tools';
+      column-gap: var(--gutter);
+    }
+
+    .intro {
+      padding-top: clamp(1rem, 6vh, 5rem);
+    }
+
+    /* The dot runs off the right edge of the page. */
+    .dot {
+      justify-self: end;
+      align-self: start;
+      width: min(46vw, 40rem);
+      margin-right: calc(-1 * var(--gutter) - 8vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dot {
+      animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(25%) scale(0.9);
+        opacity: 0;
+      }
+    }
+  }
+</style>
