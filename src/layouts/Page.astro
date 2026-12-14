@@ -1,16 +1,19 @@
 ---
-// A plain text page (about, privacy): home link, heading and prose.
+// A plain text page (about, privacy, 404): home link, heading and prose.
 import Base from './Base.astro';
 
 interface Props {
   heading: string;
   description: string;
+  /** Browser tab title, before " - dotfiles.computer". Defaults to the heading. */
+  title?: string;
+  indexed?: boolean;
 }
 
-const { heading, description } = Astro.props;
+const { heading, description, title = heading, indexed } = Astro.props;
 ---
 
-<Base title={`${heading} - dotfiles.computer`} description={description}>
+<Base title={`${title} - dotfiles.computer`} description={description} indexed={indexed}>
   <header class="masthead">
     <a href="/" class="home"><span class="dot" aria-hidden="true"></span>dotfiles.computer</a>
   </header>

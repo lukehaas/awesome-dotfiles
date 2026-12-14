@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-14",
   "assets": {
     "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
   },
   // Needs the dotfiles.computer zone in this Cloudflare account; Cloudflare
   // creates the DNS record and certificate on deploy.

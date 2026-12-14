@@ -6,9 +6,11 @@ import { REPO_URL } from '../lib/site.ts';
 interface Props {
   title: string;
   description: string;
+  /** False for pages search engines shouldn't list, such as the 404 page. */
+  indexed?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, indexed = true } = Astro.props;
 // Pages build to about.html (build.format 'file') but are served at /about,
 // and Astro.url names the built file, so drop the file ending.
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
@@ -21,13 +23,13 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#2b36d9" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {indexed && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
     <Font cssVariable="--font-mono" preload />
     <Font cssVariable="--font-text" preload />

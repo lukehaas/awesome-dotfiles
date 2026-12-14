@@ -1,0 +1,15 @@
+---
+// Served by Cloudflare for any unknown path (not_found_handling in wrangler.jsonc).
+import Page from '../layouts/Page.astro';
+import { REPO_URL } from '../lib/site.ts';
+---
+
+<Page
+  heading="No such file or directory"
+  title="Page not found"
+  description="There's no page at this address on dotfiles.computer."
+  indexed={false}
+>
+  <p class="lede">There's no page at this address. The link may be mistyped, or the page may have moved.</p>
+  <p>Go to the <a href="/">home page</a>, or browse the <a href={REPO_URL}>full list on GitHub</a>.</p>
+</Page>
