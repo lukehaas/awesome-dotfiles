@@ -1,4 +1,5 @@
 name: Luke Haas
 repo: https://github.com/lukehaas/dotfiles
-description: macOS setup with zsh, tmux and WezTerm
-tags: [minimal, lua]
+description: macOS setup with zsh, tmux and wezterm, theming for e-ink and window manaement with hammerspoon
+website: https://lukehaas.me
+x: lukehaas

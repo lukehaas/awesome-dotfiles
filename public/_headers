@@ -1,0 +1,15 @@
+# Response headers for Cloudflare Workers static assets. Not served itself.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  # No scripts yet: script-src 'none'. When the search island arrives, change
+  # it to 'self' and add connect-src 'self' for the JSON index. Styles are
+  # inline (Astro inlines small stylesheets and the @font-face rules).
+  Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Built assets have a content hash in their names, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
