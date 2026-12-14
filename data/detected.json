@@ -46,7 +46,7 @@
     },
     "aylur": {
       "repo": "https://github.com/Aylur/dotfiles",
-      "commit": "b3a43b1229d747ec089b62b06303eb09cb01d389",
+      "commit": "413e061b21a45d59c7252f87cd542bb32c0da72c",
       "os": [
         "linux"
       ],
@@ -62,7 +62,7 @@
     },
     "bashbunni": {
       "repo": "https://github.com/bashbunni/dotfiles",
-      "commit": "ed3b05d0395b644e5bd2925a341f225205bb8f92",
+      "commit": "d245f477cea4caf09ac170f5b00b43ac36f3b95a",
       "os": [
         "linux"
       ],
@@ -165,7 +165,7 @@
     },
     "caarlos0": {
       "repo": "https://github.com/caarlos0/dotfiles",
-      "commit": "b90027ea8f22d939a43f53f949bc477f8d3088b5",
+      "commit": "8d95dc06701f6d3d11d42e9eb8cc6a5d98f46a9a",
       "os": [
         "macos"
       ],
@@ -245,7 +245,7 @@
     },
     "craftzdog": {
       "repo": "https://github.com/craftzdog/dotfiles",
-      "commit": "e7262598454b7e6d66c9d07276b5aaf8cab01588",
+      "commit": "0b1dd406ac45abe255adc0624133387b2a608880",
       "os": [
         "linux",
         "macos",
@@ -268,7 +268,7 @@
     },
     "dmmulroy": {
       "repo": "https://github.com/dmmulroy/.dotfiles",
-      "commit": "84547d8a5d76978e40787cc6ffdf57697f1146bc",
+      "commit": "f54c514fb6599424b127be1d6e027cfa69d487f9",
       "os": [
         "linux",
         "macos"
@@ -332,7 +332,7 @@
     },
     "dustinlyons": {
       "repo": "https://github.com/dustinlyons/nixos-config",
-      "commit": "62b77d074db189e2f42b9ebceaf6cb1387884ed1",
+      "commit": "31938074bcb9b1b2135ee62b9c0be75f278da9e8",
       "os": [
         "linux",
         "macos"
@@ -410,7 +410,7 @@
     },
     "folke": {
       "repo": "https://github.com/folke/dot",
-      "commit": "e3e971362149aa013b1498e6fdcd775138c7eab5",
+      "commit": "cc36048bd6cd34d3b7929d07389d95c668f69f94",
       "os": [
         "linux",
         "windows"
@@ -536,7 +536,7 @@
     },
     "gvolpe": {
       "repo": "https://github.com/gvolpe/nix-config",
-      "commit": "525018f2e50c260f345ac87d87ab210453f06945",
+      "commit": "df6339b080a3a8802661fef607fad4e9c0ad3f19",
       "os": [
         "linux"
       ],
@@ -561,7 +561,7 @@
     },
     "hlissner": {
       "repo": "https://github.com/hlissner/dotfiles",
-      "commit": "8ea69ac3e2486e7196d835fff283c611abe10749",
+      "commit": "eeeaabe8711c4730ff044dc37e7daf81b767609b",
       "os": [
         "linux"
       ],
@@ -587,7 +587,7 @@
     },
     "holman": {
       "repo": "https://github.com/holman/dotfiles",
-      "commit": "9a90082b61fa5659789b9d41544c19098825a3ca",
+      "commit": "99f306ed109417ab2951e07c6e9c37515b0338f8",
       "os": [
         "macos"
       ],
@@ -654,7 +654,7 @@
     },
     "jessfraz": {
       "repo": "https://github.com/jessfraz/dotfiles",
-      "commit": "33b52e896a2c93ea0ae3338bd6c327b596eda285",
+      "commit": "36412d23602ed88a4f43cf8376f4afb781b1f66a",
       "os": [
         "linux"
       ],
@@ -788,7 +788,7 @@
     },
     "linkarzu": {
       "repo": "https://github.com/linkarzu/dotfiles-latest",
-      "commit": "759c3de82ccc690b5d17f92a3e84d7f75b9f2d25",
+      "commit": "560001639bc10638cd42fe55d5cb64641c6ed916",
       "os": [
         "macos",
         "windows"
@@ -844,7 +844,7 @@
     },
     "lukehaas": {
       "repo": "https://github.com/lukehaas/dotfiles",
-      "commit": "2a8b6fed552d1d5b0f48cd5a65a9bcb0e8a3a1a3",
+      "commit": "29a9df94f6b365cd5bbfab2df1c6196efacf6fe7",
       "os": [
         "macos"
       ],
@@ -941,7 +941,7 @@
     },
     "misterio77": {
       "repo": "https://github.com/Misterio77/Foundry",
-      "commit": "a147613003f962f4d4082bca00a7ed6432d28607",
+      "commit": "4c0c672bd12a080871adb71aaafcc8253371cad7",
       "os": [
         "linux"
       ],
@@ -981,7 +981,7 @@
     },
     "mitchellh": {
       "repo": "https://github.com/mitchellh/nixos-config",
-      "commit": "2f3cdc8823d5486dd175463dcae0145f939d88fe",
+      "commit": "baee99049d86d1b4ceb634b6d26d7c1bd8f4b9dc",
       "os": [
         "linux",
         "macos"
@@ -995,7 +995,7 @@
     },
     "nickjj": {
       "repo": "https://github.com/nickjj/dotfriedrice",
-      "commit": "988ac57269732bda0630c18ba6146c453a5a82dd",
+      "commit": "fa202e296d3f8ef7d1b15088c9c7f38ffee0d4ec",
       "os": [
         "linux",
         "macos",
@@ -1022,7 +1022,7 @@
     },
     "nicknisi": {
       "repo": "https://github.com/nicknisi/dotfiles",
-      "commit": "5b93a4b5990d83788339ae7813ee9f4a0c0ecc03",
+      "commit": "a2618f038237cc09fa5f1388501bd1a3c74b6af6",
       "os": [
         "linux",
         "macos"
@@ -1116,7 +1116,7 @@
     },
     "piotr1215": {
       "repo": "https://github.com/Piotr1215/dotfiles",
-      "commit": "e9ed08d63183849b94e4f8bdf6e27b2077b0e919",
+      "commit": "69224f46271badf50d43586481f5087ba4362708",
       "os": [
         "linux"
       ],
@@ -1142,7 +1142,7 @@
     },
     "rwxrob": {
       "repo": "https://github.com/rwxrob/dot",
-      "commit": "1b684594d20ffee51cdac6a8973c74643c15cdd2",
+      "commit": "6337af8efcdbc68df4d9f70081bc9f6e3e39b9c6",
       "os": [
         "macos",
         "windows"
@@ -1160,7 +1160,7 @@
     },
     "ryan4yin": {
       "repo": "https://github.com/ryan4yin/nix-config",
-      "commit": "e54b77cf156eddc68d6002a656d9aa6dd0712dcb",
+      "commit": "7159e0b1ba4f1ae66fe72f8b2b5a6dac8d36d3a7",
       "os": [
         "linux",
         "macos"
@@ -1223,7 +1223,7 @@
     },
     "sylvanfranklin": {
       "repo": "https://github.com/SylvanFranklin/.config",
-      "commit": "70891761b61b3c458cf489f11fa02eae52b85089",
+      "commit": "e32bd68b0976ed5143d977f9e87351e47359ee1b",
       "os": [
         "macos"
       ],
@@ -1334,7 +1334,7 @@
     },
     "wincent": {
       "repo": "https://github.com/wincent/wincent",
-      "commit": "8d576d08963b2b4859f817288609ea25d31fda24",
+      "commit": "02c7cf071d91620ad73238c03611b306675a88f2",
       "os": [
         "linux",
         "macos"
@@ -1377,7 +1377,7 @@
     },
     "yutkat": {
       "repo": "https://github.com/yutkat/dotfiles",
-      "commit": "c43548df2a71c83e2b85506d1275efea5fc79f7c",
+      "commit": "e0640bcd68f4ed0b3e9752d5f907084f0db5fa1e",
       "os": [
         "linux"
       ],
