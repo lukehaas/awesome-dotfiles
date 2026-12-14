@@ -2,9 +2,10 @@
 // Coming-soon page served at dotfiles.computer until the real site replaces it.
 // It's built from the same data as the README, so invalid data fails the build.
 import { resolve } from 'node:path';
-import { Font } from 'astro:assets';
+import Base from '../layouts/Base.astro';
 import { loadDataset } from '../lib/data.ts';
 import { loadDetected, resolveSetup } from '../lib/detected.ts';
+import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
 
 const dataDir = resolve('data');
 const [{ catalog, entries, problems }, detected] = await Promise.all([loadDataset(dataDir), loadDetected(dataDir)]);
@@ -25,106 +26,47 @@ const tools = [...counts]
   .map(([slug, count]) => ({ name: catalog.tools[slug]?.name ?? slug, count }))
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
-const repoUrl = 'https://github.com/lukehaas/awesome-dotfiles';
 const title = 'dotfiles.computer';
 const description = `A hand-picked collection of developers' dotfiles: ${entries.length} setups so far, soon searchable by the tools they configure.`;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={Astro.site} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#2b36d9" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.site} />
-    <meta property="og:type" content="website" />
-    <Font cssVariable="--font-mono" preload />
-    <Font cssVariable="--font-text" preload />
-  </head>
-  <body>
-    <main>
-      <div class="dot" aria-hidden="true"></div>
+<Base title={title} description={description}>
+  <main>
+    <div class="dot" aria-hidden="true"></div>
 
-      <header class="intro">
-        <h1><span>dotfiles.</span><span>computer</span></h1>
-        <p class="lede">{description}</p>
-        <p>The website is still being built. Until it's ready, the full list lives on GitHub.</p>
-        <ul class="actions">
-          <li><a class="primary" href={repoUrl}>Browse the list on GitHub</a></li>
-          <li><a href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>Add your dotfiles</a></li>
-        </ul>
-      </header>
+    <header class="intro">
+      <h1><span>dotfiles.</span><span>computer</span></h1>
+      <p class="lede">{description}</p>
+      <p>The website is still being built. Until it's ready, the full list lives on GitHub.</p>
+      <ul class="actions">
+        <li><a class="primary" href={REPO_URL}>Browse the list on GitHub</a></li>
+        <li><a href={CONTRIBUTING_URL}>Add your dotfiles</a></li>
+      </ul>
+    </header>
 
-      <section class="tools" aria-labelledby="tools-heading">
-        <h2 id="tools-heading">Tools in the collection, and how many setups configure each</h2>
-        <ul>
-          {
-            tools.map(({ name, count }) => (
-              <li>
-                {name} <span class="count">{count}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </main>
-  </body>
-</html>
-
-<style is:global>
-  :root {
-    --field: #2b36d9;
-    --paper: #f4f6ff;
-    --mist: #c3c9ff;
-    --signal: #ffd447;
-    --gutter: clamp(1.5rem, 5vw, 4.5rem);
-    color-scheme: dark;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    background: var(--field);
-    color: var(--paper);
-    font-family: var(--font-text);
-    font-size: 100%;
-    line-height: 1.55;
-    -webkit-text-size-adjust: 100%;
-    overflow-x: clip;
-  }
-
-  body {
-    margin: 0;
-  }
-
-  ::selection {
-    background: var(--signal);
-    color: var(--field);
-  }
-
-  a:focus-visible {
-    outline: 3px solid var(--signal);
-    outline-offset: 4px;
-  }
-</style>
+    <section class="tools" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">Tools in the collection, and how many setups configure each</h2>
+      <ul>
+        {
+          tools.map(({ name, count }) => (
+            <li>
+              {name} <span class="count">{count}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</Base>
 
 <style>
   main {
     display: grid;
     grid-template-areas: 'dot' 'intro' 'tools';
     gap: clamp(2.5rem, 7vw, 5rem);
-    min-height: 100svh;
     padding: var(--gutter);
+    /* Crops the dot where it runs off the page, without adding a horizontal scroll. */
+    overflow-x: clip;
   }
 
   .dot {
@@ -175,16 +117,6 @@ const description = `A hand-picked collection of developers' dotfiles: ${entries
     padding: 0;
     list-style: none;
     font-weight: 600;
-  }
-
-  .actions a {
-    color: var(--paper);
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.25em;
-  }
-
-  .actions a:hover {
-    text-decoration-color: var(--signal);
   }
 
   .actions .primary {

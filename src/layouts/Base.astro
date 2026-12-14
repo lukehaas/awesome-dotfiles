@@ -1,0 +1,125 @@
+---
+// Shared document shell: head tags, fonts, colours and the site footer.
+import { Font } from 'astro:assets';
+import { REPO_URL } from '../lib/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+// Pages build to about.html (build.format 'file') but are served at /about,
+// and Astro.url names the built file, so drop the file ending.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#2b36d9" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <Font cssVariable="--font-mono" preload />
+    <Font cssVariable="--font-text" preload />
+  </head>
+  <body>
+    <slot />
+    <footer>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href={REPO_URL}>GitHub</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --field: #2b36d9;
+    --paper: #f4f6ff;
+    --mist: #c3c9ff;
+    --signal: #ffd447;
+    --gutter: clamp(1.5rem, 5vw, 4.5rem);
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--field);
+    color: var(--paper);
+    font-family: var(--font-text);
+    font-size: 100%;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* The footer sits at the bottom of short pages. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin: 0;
+  }
+
+  body > main {
+    flex: 1;
+  }
+
+  a {
+    color: var(--paper);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.25em;
+  }
+
+  a:hover {
+    text-decoration-color: var(--signal);
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--field);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 4px;
+  }
+</style>
+
+<style>
+  footer {
+    padding: 0 var(--gutter) var(--gutter);
+  }
+
+  footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+
+  footer a {
+    color: var(--mist);
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// A plain text page (about, privacy): home link, heading and prose.
+import Base from './Base.astro';
+
+interface Props {
+  heading: string;
+  description: string;
+}
+
+const { heading, description } = Astro.props;
+---
+
+<Base title={`${heading} - dotfiles.computer`} description={description}>
+  <header class="masthead">
+    <a href="/" class="home"><span class="dot" aria-hidden="true"></span>dotfiles.computer</a>
+  </header>
+  <main>
+    <h1>{heading}</h1>
+    <slot />
+  </main>
+</Base>
+
+<style>
+  .masthead {
+    padding: var(--gutter) var(--gutter) 0;
+  }
+
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .dot {
+    width: 1.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+
+  main {
+    max-width: calc(36rem + 2 * var(--gutter));
+    padding: clamp(3rem, 10vw, 6rem) var(--gutter) clamp(3rem, 8vw, 5rem);
+  }
+
+  h1 {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-mono);
+    font-size: clamp(2.25rem, 8vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  main :global(p) {
+    margin: 0 0 1rem;
+    color: var(--mist);
+  }
+
+  main :global(.lede) {
+    color: var(--paper);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+  }
+</style>

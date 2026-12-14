@@ -1,0 +1,10 @@
+---
+// Holding page until the website launches.
+import Page from '../layouts/Page.astro';
+import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
+---
+
+<Page heading="About" description="About dotfiles.computer, a hand-picked collection of developers' dotfiles.">
+  <p class="lede">dotfiles.computer is a hand-picked collection of developers' dotfiles, built from the open <a href={REPO_URL}>awesome-dotfiles</a> list on GitHub.</p>
+  <p>More about the project is coming with the website. Until then, the list and how to <a href={CONTRIBUTING_URL}>add your dotfiles</a> are on GitHub.</p>
+</Page>
