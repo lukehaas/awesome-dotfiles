@@ -1,5 +1,5 @@
 {
-  "rules": "b39ad05ff28f19ca",
+  "rules": "73443fe35c8a0105",
   "entries": {
     "alrra": {
       "repo": "https://github.com/alrra/dotfiles",
@@ -90,7 +90,6 @@
       ],
       "tools": [
         "asdf",
-        "bare-repo",
         "bash",
         "bat",
         "direnv",

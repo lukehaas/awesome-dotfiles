@@ -14,8 +14,11 @@
 #   anywhere:    match `detect` names at any depth, for marker files (optional)
 #
 # A tool with no detect/paths is either found by code (Stow and chezmoi layouts,
-# Nix flakes, bare repos, install scripts) or can only be added by hand with
-# `tools:` in an entry.
+# Nix flakes, install scripts) or can only be added by hand with `tools:` in an
+# entry.
+#
+# Techniques aren't tools: how a repo is installed (a bare git repo, symlink
+# scripts) isn't listed (decided 2026-12-17).
 #
 # Adding a tool? Keep `tools` alphabetical.
 
@@ -91,9 +94,6 @@ tools:
     categories: [window-management]
     os: [linux]
     detect: [awesome]
-  bare-repo:
-    name: Bare git repo
-    categories: [dotfiles-manager]
   bash:
     name: Bash
     categories: [shell]

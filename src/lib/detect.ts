@@ -161,7 +161,6 @@ const FLAKE_RULES: ContentRule[] = [
 const README_RULES: ContentRule[] = [
   { pattern: /\bstow(ed|ing)?\b/i, tool: 'stow' },
   { pattern: /\byadm\b/i, tool: 'yadm' },
-  { pattern: /--bare\b/, tool: 'bare-repo' },
   { pattern: /\bdotbot\b/i, tool: 'dotbot' },
 ];
 

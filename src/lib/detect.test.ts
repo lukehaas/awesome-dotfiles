@@ -100,11 +100,11 @@ test('nix modules named after a program, at any depth; packages and overlays are
   assert.deepEqual(d.tools, ['foot', 'helix', 'neovim', 'nix']);
 });
 
-test('README mentions: stow, bare repo', async () => {
+test('README mentions: stow; a bare repo is a technique, not a tool', async () => {
   const managers = async (files: string[], readme = '') =>
     (await run(files, { 'README.md': readme })).tools.filter((t) => REAL_CATALOG.tools[t]?.categories.includes('dotfiles-manager'));
   assert.deepEqual(await managers(['README.md', 'home/.zshrc'], 'Everything is stowed into ~'), ['stow']);
-  assert.deepEqual(await managers(['README.md'], 'git clone --bare https://x ~/dotfiles'), ['bare-repo']);
+  assert.deepEqual(await managers(['README.md'], 'git clone --bare https://x ~/dotfiles'), []);
   assert.deepEqual(await managers(['install.sh', 'zshrc']), []);
   assert.deepEqual(await managers(['install.sh', '.stowrc']), ['stow']);
   // chezmoi always leaves files (dot_ names, .chezmoi*), so a README that only mentions it as an alternative doesn't count
@@ -112,7 +112,7 @@ test('README mentions: stow, bare repo', async () => {
 });
 
 test('every code-detected tool exists in the real catalog', async () => {
-  for (const slug of ['stow', 'chezmoi', 'bare-repo', 'home-manager', 'nix-darwin', 'dotbot', 'yadm']) {
+  for (const slug of ['stow', 'chezmoi', 'home-manager', 'nix-darwin', 'dotbot', 'yadm']) {
     assert.ok(slug in REAL_CATALOG.tools, slug);
   }
 });

@@ -15,7 +15,6 @@ categories:
   dotfiles-manager: Dotfiles manager
   window-management: Window management
 tools:
-  bare-repo: { name: Bare git repo, categories: [dotfiles-manager] }
   chezmoi: { name: chezmoi, categories: [dotfiles-manager] }
   dwm: { name: dwm, categories: [window-management], os: [linux] }
   fish: { name: fish, categories: [shell], detect: [fish] }

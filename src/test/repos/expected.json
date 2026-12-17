@@ -1,12 +1,12 @@
 {
-  "catalog": "849c4e049e486930",
+  "catalog": "188b091d59055480",
   "entries": {
     "alrra": {"os":["macos"],"tools":["bash","git","tmux","vim"]},
     "anishathalye": {"os":[],"tools":["bash","claude-code","dotbot","emacs","git","tmux","vim","zsh"]},
     "atomantic": {"os":["macos"],"tools":["git","homebrew","iterm2","tmux","vim","zsh"]},
     "aylur": {"os":["linux"],"tools":["ghostty","home-manager","neovim","niri","nix","nushell","tmux"]},
     "bashbunni": {"os":["linux"],"tools":["emacs","fish","git","i3","neovim","nix","polybar","rofi","stow","sway","tmux","waybar","zsh"]},
-    "bbenzikry": {"os":["macos"],"tools":["asdf","bare-repo","bash","bat","direnv","emacs","fish","git","hammerspoon","homebrew","iterm2","karabiner","neofetch","neovim","nnn","nushell","skhd","starship","tmux","vscode","yabai","zsh"]},
+    "bbenzikry": {"os":["macos"],"tools":["asdf","bash","bat","direnv","emacs","fish","git","hammerspoon","homebrew","iterm2","karabiner","neofetch","neovim","nnn","nushell","skhd","starship","tmux","vscode","yabai","zsh"]},
     "brodierobertson": {"os":["linux"],"tools":["alacritty","awesome","bash","bspwm","btop","dunst","hyprland","i3","kitty","lf","mpv","neofetch","neovim","newsboat","nnn","polybar","ranger","rofi","starship","vscodium","waybar","zsh"]},
     "burntsushi": {"os":["linux"],"tools":["bash","codex","dunst","helix","mpv","neovim","nushell","tmux","vim","zsh"]},
     "caarlos0": {"os":["macos"],"tools":["direnv","fish","gh-dash","git","hammerspoon","homebrew","neovim"]},
