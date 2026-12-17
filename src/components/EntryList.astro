@@ -19,7 +19,7 @@ const { entries, highlight } = Astro.props;
 <style>
   .entries {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
     gap: var(--space-4);
   }
 </style>

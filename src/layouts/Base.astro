@@ -105,7 +105,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     --space-8: 2rem;
     --space-12: 3rem;
     --radius: 4px;
-    --page-max: 72rem;
+    /* Wide enough for four cards of --card-min across (plus gutters), never five. */
+    --page-max: 90rem;
+    --card-min: 20rem;
     --text-max: 38rem;
     --gutter: clamp(1rem, 4vw, 2.5rem);
   }
