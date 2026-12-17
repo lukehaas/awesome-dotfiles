@@ -1,0 +1,372 @@
+---
+// Search and filters for the setup list on the same page (EntryList).
+// The island (src/scripts/filters.ts) filters the cards already in the page;
+// there is no JSON index (website-ux.md section 7).
+//
+// Without JavaScript the form is hidden (the <noscript> style) and tool and OS
+// pages do the filtering with plain links. Counts are rendered here too, so the
+// form is right before the script runs.
+import { loadSiteData, type SiteEntry } from '../lib/site-data.ts';
+import { plural } from '../lib/format.ts';
+import { CONTRIBUTING_URL } from '../lib/site.ts';
+
+const QUICK_PICKS = 12;
+
+interface Props {
+  /** The setups in the list this form filters. */
+  entries: SiteEntry[];
+  /** On a tool page: its tool, which every setup has, so it isn't offered. */
+  fixedTool?: string;
+  /** On an OS page: no OS filter. */
+  fixedOs?: string;
+  /** Most used tools as checkboxes up front. Off where the page already lists them. */
+  quickPicks?: boolean;
+}
+
+const { entries, fixedTool, fixedOs, quickPicks = true } = Astro.props;
+const data = await loadSiteData();
+
+const toolCounts = new Map<string, number>();
+const osCounts = new Map<string, number>();
+for (const entry of entries) {
+  for (const tool of entry.tools) if (tool !== fixedTool) toolCounts.set(tool, (toolCounts.get(tool) ?? 0) + 1);
+  for (const os of entry.os) osCounts.set(os, (osCounts.get(os) ?? 0) + 1);
+}
+const toolName = (slug: string) => data.tools.get(slug)?.name ?? slug;
+const quick = [...toolCounts]
+  .sort((a, b) => b[1] - a[1] || toolName(a[0]).localeCompare(toolName(b[0])))
+  .slice(0, QUICK_PICKS)
+  .map(([slug]) => slug);
+const categories = data.categories
+  .map((c) => ({ ...c, tools: c.tools.filter((t) => toolCounts.has(t)) }))
+  .filter((c) => c.tools.length > 0);
+const osOptions = fixedOs ? [] : [...data.os.values()].filter((os) => osCounts.has(os.slug));
+const total = entries.length;
+---
+
+<!-- Must beat the scoped .filters rule below, hence !important. -->
+<noscript><style is:inline>form[data-filters] { display: none !important; }</style></noscript>
+
+<form class="filters" data-filters data-total={total} role="search" aria-label="Filter setups">
+  <div class="field">
+    <label for="filter-q">Search setups</label>
+    <input
+      id="filter-q"
+      type="search"
+      name="q"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Name, tool or keyword"
+      aria-describedby="filter-suggestions-label"
+    />
+    <!-- Tools matching the typed text, as one-click filters (the island fills this in). -->
+    <div class="suggestions" data-suggestions hidden>
+      <span id="filter-suggestions-label" class="suggestions-label">Matching tools</span>
+      <ul class="plain" data-suggestion-list aria-labelledby="filter-suggestions-label"></ul>
+    </div>
+  </div>
+
+  <!-- On small screens OS and tools fold away behind "Filters"; the island opens it on wider screens. -->
+  <details class="panel" data-panel>
+    <summary>Filters <span data-panel-count></span></summary>
+    <div class="panel-body">
+  {
+    osOptions.length > 1 && (
+      <fieldset class="group">
+        <legend>Operating system</legend>
+        <div class="options">
+          {osOptions.map((os) => (
+            <label class="option">
+              <input type="checkbox" name="os" value={os.slug} data-name={os.name} />
+              <span>{os.name}</span>
+              <span class="count">
+                <span data-count>{osCounts.get(os.slug)}</span>
+                <span class="visually-hidden"> setups</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+
+  <fieldset class="group">
+    <legend>{fixedTool ? `Also configures` : 'Tools'}</legend>
+    {
+      quickPicks && (
+        <div class="options">
+          {quick.map((slug) => (
+            <label class="option">
+              <input type="checkbox" name="tool" value={slug} data-name={toolName(slug)} />
+              <span>{toolName(slug)}</span>
+              <span class="count">
+                <span data-count>{toolCounts.get(slug)}</span>
+                <span class="visually-hidden"> setups</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      )
+    }
+    <details class="all-tools">
+      <summary>{quickPicks ? `All ${toolCounts.size} tools` : `Choose from ${toolCounts.size} tools`}</summary>
+      {
+        categories.map((category) => (
+          <fieldset class="category">
+            <legend>{category.name}</legend>
+            <div class="options">
+              {category.tools.map((slug) => (
+                <label class="option">
+                  <input type="checkbox" name="tool" value={slug} data-name={toolName(slug)} />
+                  <span>{toolName(slug)}</span>
+                  <span class="count">
+                    <span data-count>{toolCounts.get(slug)}</span>
+                    <span class="visually-hidden"> setups</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))
+      }
+    </details>
+  </fieldset>
+    </div>
+  </details>
+
+  <div class="active" data-active hidden>
+    <ul class="plain" data-active-list aria-label="Active filters"></ul>
+    <button type="button" data-clear>Clear all</button>
+  </div>
+
+  <p class="status" role="status" data-status>{plural(total, 'setup')}</p>
+</form>
+
+<div class="empty" data-empty hidden>
+  <p data-empty-message>No setups match these filters.</p>
+  <p><button type="button" data-undo>Remove the last filter</button></p>
+  <p>Know a setup that fits? <a href={CONTRIBUTING_URL}>Add it to the list</a>.</p>
+</div>
+
+<script>
+  import { initFilters } from '../scripts/filters.ts';
+  initFilters();
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 28rem;
+  }
+
+  label,
+  legend {
+    font-weight: 600;
+  }
+
+  input[type='search'] {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    font: inherit;
+  }
+
+  .group,
+  .category {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .group > legend,
+  .category > legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    background: var(--surface);
+    border-radius: var(--radius);
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .option:has(input:checked) {
+    background: var(--mark);
+    font-weight: 700;
+  }
+
+  .option:has(input:disabled) {
+    color: var(--muted);
+    cursor: default;
+  }
+
+  .option:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .all-tools {
+    margin-top: var(--space-3);
+  }
+
+  .all-tools summary {
+    cursor: pointer;
+  }
+
+  .all-tools[open] summary {
+    margin-bottom: var(--space-3);
+  }
+
+  .all-tools .category {
+    margin-top: var(--space-4);
+  }
+
+  .category > legend {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .active ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* Created by the island, so outside the scoped styles: hence :global. */
+  .active :global(button) {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--mark);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .suggestions-label {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
+  }
+
+  .suggestions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .suggestions :global(button) {
+    padding: var(--space-1) var(--space-3);
+    border: 1px dashed var(--muted);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .suggestions :global(.count) {
+    margin-left: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .panel > summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .panel-body {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  /* Wide screens: always open (the island sets it), no toggle. */
+  @media (min-width: 48rem) {
+    .panel > summary {
+      display: none;
+    }
+
+    .panel-body {
+      margin-top: 0;
+    }
+  }
+
+  .active[hidden],
+  .empty[hidden],
+  .suggestions[hidden] {
+    display: none;
+  }
+
+  button {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .status {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .empty {
+    padding: var(--space-6) var(--space-4);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  .empty p {
+    margin: 0 0 var(--space-3);
+  }
+
+  .empty p:last-child {
+    margin: 0;
+  }
+</style>

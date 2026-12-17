@@ -1,21 +1,15 @@
 ---
+// Home: every setup, with search and filters. Without JavaScript the filters
+// are hidden and /tools (linked here and in the header) does the browsing.
 // Section ids use "_" so they never clash with card anchors (entry slugs have no "_").
-// Home: every setup. Search and filters (the island) come in a later step;
-// until then, and without JavaScript, the quick picks link to tool pages.
 import Base from '../layouts/Base.astro';
 import EntryList from '../components/EntryList.astro';
-import ToolCounts from '../components/ToolCounts.astro';
+import Filters from '../components/Filters.astro';
 import { loadSiteData } from '../lib/site-data.ts';
 import { plural } from '../lib/format.ts';
 import { CONTRIBUTING_URL } from '../lib/site.ts';
 
-const QUICK_PICKS = 12;
-
 const data = await loadSiteData();
-const popular = [...data.tools.values()]
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  .slice(0, QUICK_PICKS)
-  .map(({ slug, count }) => ({ slug, count }));
 const total = data.entries.length;
 ---
 
@@ -32,14 +26,12 @@ const total = data.entries.length;
       </p>
     </section>
 
-    <section aria-labelledby="browse_heading">
-      <h2 id="browse_heading">Most configured tools</h2>
-      <ToolCounts items={popular} label="Most configured tools" />
-      <p class="all-tools"><a href="/tools">All {data.tools.size} tools, by category</a></p>
-    </section>
-
     <section aria-labelledby="setups_heading">
       <h2 id="setups_heading">All {total} setups</h2>
+      <div class="list-tools">
+        <Filters entries={data.entries} />
+        <p class="browse"><a href="/tools">Browse all {data.tools.size} tools by category</a></p>
+      </div>
       <EntryList entries={data.entries} />
     </section>
   </main>
@@ -64,7 +56,13 @@ const total = data.entries.length;
     margin-bottom: var(--space-4);
   }
 
-  .all-tools {
-    margin: var(--space-3) 0 0;
+  .list-tools {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .browse {
+    margin: 0;
   }
 </style>

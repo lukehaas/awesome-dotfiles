@@ -12,7 +12,7 @@ interface Props {
 const { entries, highlight } = Astro.props;
 ---
 
-<ul class="entries plain">
+<ul class="entries plain" data-filter-list>
   {entries.map((entry) => <EntryCard entry={entry} highlight={highlight} />)}
 </ul>
 

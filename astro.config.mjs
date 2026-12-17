@@ -19,5 +19,8 @@ export default defineConfig({
   // Cloudflare serves at /about. Links, canonical URLs and the sitemap match.
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Never inline scripts (or anything else) into the HTML: the CSP allows
+  // scripts only from our own files (public/_headers).
+  vite: { build: { assetsInlineLimit: 0 } },
   // Fonts come with the visual design pass; the wireframe uses system fonts.
 });

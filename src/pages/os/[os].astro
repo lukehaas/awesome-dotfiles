@@ -3,6 +3,7 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import EntryList from '../../components/EntryList.astro';
+import Filters from '../../components/Filters.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
 import { entriesWith, loadSiteData, type SiteOs } from '../../lib/site-data.ts';
 import { plural } from '../../lib/format.ts';
@@ -50,6 +51,7 @@ const setups = plural(os.count, 'setup');
 
     <section aria-labelledby="setups_section">
       <h2 id="setups_section">{os.name} setups</h2>
+      {entries.length > 1 && <Filters entries={entries} fixedOs={os.slug} quickPicks={false} />}
       <EntryList entries={entries} />
     </section>
   </main>
@@ -78,5 +80,9 @@ const setups = plural(os.count, 'setup');
 
   h2 {
     margin-bottom: var(--space-4);
+  }
+
+  section :global(.filters) {
+    margin-bottom: var(--space-6);
   }
 </style>

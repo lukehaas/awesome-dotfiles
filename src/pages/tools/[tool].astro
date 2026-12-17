@@ -5,6 +5,7 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import EntryList from '../../components/EntryList.astro';
+import Filters from '../../components/Filters.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
 import { entriesWith, loadSiteData, type SiteTool } from '../../lib/site-data.ts';
 import { joinList, plural } from '../../lib/format.ts';
@@ -70,6 +71,7 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
 
     <section aria-labelledby="setups_section">
       <h2 id="setups_section">Setups that configure {tool.name}</h2>
+      {entries.length > 1 && <Filters entries={entries} fixedTool={tool.slug} quickPicks={false} />}
       <EntryList entries={entries} highlight={tool.slug} />
     </section>
   </main>
@@ -104,5 +106,9 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
 
   h2 {
     margin-bottom: var(--space-4);
+  }
+
+  section :global(.filters) {
+    margin-bottom: var(--space-6);
   }
 </style>
