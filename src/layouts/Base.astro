@@ -1,19 +1,29 @@
 ---
-// Shared document shell: head tags, fonts, colours and the site footer.
-import { Font } from 'astro:assets';
-import { REPO_URL } from '../lib/site.ts';
+// Shared document shell: head tags, site header and footer, and the design tokens.
+//
+// WIREFRAME: greyscale and system fonts on purpose. The visual design pass
+// replaces the tokens in :root and adds detail; structure stays.
+import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
 
 interface Props {
   title: string;
   description: string;
-  /** False for pages search engines shouldn't list, such as the 404 page. */
+  /** False for pages search engines shouldn't list: the 404 page, thin tool and OS pages. */
   indexed?: boolean;
 }
 
 const { title, description, indexed = true } = Astro.props;
 // Pages build to about.html (build.format 'file') but are served at /about,
 // and Astro.url names the built file, so drop the file ending.
-const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
+const path = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const canonical = new URL(path, Astro.site);
+
+const nav = [
+  { href: '/', label: 'Setups' },
+  { href: '/tools', label: 'Tools' },
+  { href: '/about', label: 'About' },
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 ---
 
 <!doctype html>
@@ -26,17 +36,34 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
     {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#2b36d9" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {indexed && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
-    <Font cssVariable="--font-mono" preload />
-    <Font cssVariable="--font-text" preload />
   </head>
   <body>
-    <slot />
-    <footer>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">dotfiles.computer</a>
+      <nav aria-label="Main">
+        <ul>
+          {
+            nav.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href={CONTRIBUTING_URL}>Add your dotfiles</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div id="content" class="content">
+      <slot />
+    </div>
+    <footer class="site-footer">
       <nav aria-label="Site">
         <ul>
           <li><a href="/about">About</a></li>
@@ -44,18 +71,43 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
           <li><a href={REPO_URL}>GitHub</a></li>
         </ul>
       </nav>
+      <p>Code MIT, list and data CC0.</p>
     </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --field: #2b36d9;
-    --paper: #f4f6ff;
-    --mist: #c3c9ff;
-    --signal: #ffd447;
-    --gutter: clamp(1.5rem, 5vw, 4.5rem);
-    color-scheme: dark;
+    /* Colour */
+    --bg: #ffffff;
+    --surface: #f3f3f3;
+    --ink: #1a1a1a;
+    --muted: #5c5c5c;
+    --line: #d4d4d4;
+    --mark: #e2e2e2;
+    --focus: #1a1a1a;
+
+    /* Type */
+    --font-text: system-ui, sans-serif;
+    --font-code: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2.25rem;
+
+    /* Space and shape */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --radius: 4px;
+    --page-max: 72rem;
+    --text-max: 38rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
   }
 
   *,
@@ -65,15 +117,14 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
   }
 
   html {
-    background: var(--field);
-    color: var(--paper);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--font-text);
     font-size: 100%;
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-text-size-adjust: 100%;
   }
 
-  /* The footer sits at the bottom of short pages. */
   body {
     display: flex;
     flex-direction: column;
@@ -81,47 +132,135 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
     margin: 0;
   }
 
-  body > main {
+  .content {
     flex: 1;
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
   }
 
   a {
-    color: var(--paper);
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.25em;
+    color: inherit;
+    text-underline-offset: 0.2em;
   }
 
-  a:hover {
-    text-decoration-color: var(--signal);
+  a:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 
-  ::selection {
-    background: var(--signal);
-    color: var(--field);
+  ul.plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  a:focus-visible {
-    outline: 3px solid var(--signal);
-    outline-offset: 4px;
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 
 <style>
-  footer {
-    padding: 0 var(--gutter) var(--gutter);
+  .skip {
+    position: absolute;
+    left: var(--space-2);
+    top: -10rem;
+    padding: var(--space-2) var(--space-4);
+    background: var(--ink);
+    color: var(--bg);
   }
 
-  footer ul {
+  .skip:focus {
+    top: var(--space-2);
+  }
+
+  .site-header,
+  .site-footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--space-4) var(--gutter);
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .site-name {
+    font-family: var(--font-code);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.9375rem;
   }
 
-  footer a {
-    color: var(--mist);
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration: underline;
   }
 </style>

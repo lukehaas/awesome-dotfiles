@@ -1,0 +1,108 @@
+---
+// One page per tool in use: the main search landing page ("neovim dotfiles").
+// Tools with fewer than INDEX_THRESHOLD setups still get a page (cards link
+// here) but are noindex and left out of the sitemap.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+import ToolCounts from '../../components/ToolCounts.astro';
+import { entriesWith, loadSiteData, type SiteTool } from '../../lib/site-data.ts';
+import { joinList, plural } from '../../lib/format.ts';
+
+export const getStaticPaths = (async () => {
+  const data = await loadSiteData();
+  return [...data.tools.values()].map((tool) => ({ params: { tool: tool.slug }, props: { tool } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  tool: SiteTool;
+}
+
+const { tool } = Astro.props;
+const data = await loadSiteData();
+const entries = entriesWith(data, { tool: tool.slug });
+const categories = data.categories.filter((c) => tool.categories.includes(c.slug));
+const osSplit = tool.os.map(({ slug, count }) => `${count} on ${data.os.get(slug)?.name ?? slug}`);
+const setups = plural(tool.count, 'setup');
+const summary = [
+  `${setups} in the collection ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name}.`,
+  osSplit.length > 0 ? `By operating system: ${joinList(osSplit)}.` : '',
+]
+  .filter(Boolean)
+  .join(' ');
+// "Often configured with" only means something once there are a few setups to compare.
+const showRelated = tool.count > 1 && tool.related.length > 0;
+---
+
+<Base
+  title={`${tool.name} dotfiles: ${setups} that ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name} - dotfiles.computer`}
+  description={`${setups} from developers that ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name}${tool.related.length ? `, often together with ${joinList(tool.related.slice(0, 3).map((r) => data.tools.get(r.slug)?.name ?? r.slug))}` : ''}. Open any of them to see the config.`}
+  indexed={tool.indexed}
+>
+  <main>
+    <header class="intro">
+      <p class="crumbs"><a href="/tools">Tools</a></p>
+      <h1>{tool.name} dotfiles</h1>
+      <p>{summary}</p>
+      {
+        categories.length > 0 && (
+          <p class="categories">
+            In{' '}
+            {categories.map((c, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`/tools#${c.slug}`}>{c.name}</a>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </header>
+
+    {
+      showRelated && (
+        <section aria-labelledby="related_section">
+          <h2 id="related_section">Often configured with {tool.name}</h2>
+          <ToolCounts items={tool.related} label={`Often configured with ${tool.name}`} unit={`setup with ${tool.name}`} />
+        </section>
+      )
+    }
+
+    <section aria-labelledby="setups_section">
+      <h2 id="setups_section">Setups that configure {tool.name}</h2>
+      <EntryList entries={entries} highlight={tool.slug} />
+    </section>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .intro {
+    max-width: var(--text-max);
+  }
+
+  .intro p {
+    margin: var(--space-4) 0 0;
+  }
+
+  .intro .crumbs {
+    margin: 0 0 var(--space-2);
+    color: var(--muted);
+  }
+
+  .intro h1 + p {
+    font-size: var(--text-lg);
+  }
+
+  .categories {
+    color: var(--muted);
+  }
+
+  h2 {
+    margin-bottom: var(--space-4);
+  }
+</style>

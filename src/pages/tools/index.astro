@@ -1,0 +1,98 @@
+---
+// Every tool in use, grouped by category (/tools#editor), and every OS.
+// Also the no-JS way into filtering: each tool and OS has its own page.
+import Base from '../../layouts/Base.astro';
+import ToolCounts from '../../components/ToolCounts.astro';
+import { loadSiteData } from '../../lib/site-data.ts';
+import { plural } from '../../lib/format.ts';
+
+const data = await loadSiteData();
+const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.tools.get(slug)?.count ?? 0 }));
+---
+
+<Base
+  title="Dotfiles by tool - dotfiles.computer"
+  description={`Browse developers' dotfiles by the tools they configure: ${plural(data.tools.size, 'tool')} across ${plural(data.entries.length, 'setup')}, from editors and shells to window managers.`}
+>
+  <main>
+    <header class="intro">
+      <h1>Dotfiles by tool</h1>
+      <p>
+        {plural(data.tools.size, 'tool')} configured across {plural(data.entries.length, 'setup')}. Each tool has a page with
+        every setup that configures it.
+      </p>
+    </header>
+
+    <nav class="jump" aria-label="Categories">
+      <ul class="plain">
+        {
+          data.categories.map((c) => (
+            <li>
+              <a href={`#${c.slug}`}>{c.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section aria-labelledby="os">
+      <h2 id="os">Operating system</h2>
+      <ul class="os plain">
+        {
+          [...data.os.values()].map((os) => (
+            <li>
+              <a href={`/os/${os.slug}`}>{os.name}</a> <span class="count">{plural(os.count, 'setup')}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      data.categories.map((category) => (
+        <section aria-labelledby={category.slug}>
+          <h2 id={category.slug}>{category.name}</h2>
+          <ToolCounts items={countsFor(category.tools)} label={category.name} />
+        </section>
+      ))
+    }
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .intro {
+    max-width: var(--text-max);
+  }
+
+  .intro p {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-lg);
+  }
+
+  h2 {
+    margin-bottom: var(--space-4);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .os {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+</style>

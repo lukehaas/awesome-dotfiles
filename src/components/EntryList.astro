@@ -1,0 +1,25 @@
+---
+// A list of setups as cards. Every list renders all of its cards in the HTML,
+// so it works without JavaScript and search engines see every setup.
+import type { SiteEntry } from '../lib/site-data.ts';
+import EntryCard from './EntryCard.astro';
+
+interface Props {
+  entries: SiteEntry[];
+  highlight?: string;
+}
+
+const { entries, highlight } = Astro.props;
+---
+
+<ul class="entries plain">
+  {entries.map((entry) => <EntryCard entry={entry} highlight={highlight} />)}
+</ul>
+
+<style>
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+  }
+</style>

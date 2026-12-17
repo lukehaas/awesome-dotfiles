@@ -1,60 +1,46 @@
 ---
-// Coming-soon page served at dotfiles.computer until the real site replaces it.
-// It's built from the same data as the README, so invalid data fails the build.
-import { resolve } from 'node:path';
+// Section ids use "_" so they never clash with card anchors (entry slugs have no "_").
+// Home: every setup. Search and filters (the island) come in a later step;
+// until then, and without JavaScript, the quick picks link to tool pages.
 import Base from '../layouts/Base.astro';
-import { loadDataset } from '../lib/data.ts';
-import { loadDetected, resolveSetup } from '../lib/detected.ts';
-import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
+import EntryList from '../components/EntryList.astro';
+import ToolCounts from '../components/ToolCounts.astro';
+import { loadSiteData } from '../lib/site-data.ts';
+import { plural } from '../lib/format.ts';
+import { CONTRIBUTING_URL } from '../lib/site.ts';
 
-const dataDir = resolve('data');
-const [{ catalog, entries, problems }, detected] = await Promise.all([loadDataset(dataDir), loadDetected(dataDir)]);
-if (!catalog || problems.length > 0) {
-  const lines = problems.map((p) => `  ${p.file}: ${p.message}`).join('\n');
-  throw new Error(`Invalid data, run \`npm run validate\` for details:\n${lines}`);
-}
+const QUICK_PICKS = 12;
 
-// How many setups configure each tool. Tools seen only once are left out to keep the list readable.
-const counts = new Map<string, number>();
-for (const { slug, entry } of entries) {
-  for (const tool of resolveSetup(entry, detected.entries[slug]).tools) {
-    counts.set(tool, (counts.get(tool) ?? 0) + 1);
-  }
-}
-const tools = [...counts]
-  .filter(([, count]) => count > 1)
-  .map(([slug, count]) => ({ name: catalog.tools[slug]?.name ?? slug, count }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
-const title = 'dotfiles.computer';
-const description = `A hand-picked collection of developers' dotfiles: ${entries.length} setups so far, soon searchable by the tools they configure.`;
+const data = await loadSiteData();
+const popular = [...data.tools.values()]
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+  .slice(0, QUICK_PICKS)
+  .map(({ slug, count }) => ({ slug, count }));
+const total = data.entries.length;
 ---
 
-<Base title={title} description={description}>
+<Base
+  title="dotfiles.computer: developers' dotfiles, searchable by the tools they use"
+  description={`A hand-picked collection of ${total} developers' dotfiles, searchable by the ${data.tools.size} tools they configure, from Neovim and tmux to Hyprland.`}
+>
   <main>
-    <div class="dot" aria-hidden="true"></div>
+    <section class="intro">
+      <h1>Developers' dotfiles, searchable by the tools they configure</h1>
+      <p>
+        {plural(total, 'hand-picked setup')} and the {plural(data.tools.size, 'tool')} they configure. Find a config to learn
+        from, or <a href={CONTRIBUTING_URL}>add your own</a>.
+      </p>
+    </section>
 
-    <header class="intro">
-      <h1><span>dotfiles.</span><span>computer</span></h1>
-      <p class="lede">{description}</p>
-      <p>The website is still being built. Until it's ready, the full list lives on GitHub.</p>
-      <ul class="actions">
-        <li><a class="primary" href={REPO_URL}>Browse the list on GitHub</a></li>
-        <li><a href={CONTRIBUTING_URL}>Add your dotfiles</a></li>
-      </ul>
-    </header>
+    <section aria-labelledby="browse_heading">
+      <h2 id="browse_heading">Most configured tools</h2>
+      <ToolCounts items={popular} label="Most configured tools" />
+      <p class="all-tools"><a href="/tools">All {data.tools.size} tools, by category</a></p>
+    </section>
 
-    <section class="tools" aria-labelledby="tools-heading">
-      <h2 id="tools-heading">Tools in the collection, and how many setups configure each</h2>
-      <ul>
-        {
-          tools.map(({ name, count }) => (
-            <li>
-              {name} <span class="count">{count}</span>
-            </li>
-          ))
-        }
-      </ul>
+    <section aria-labelledby="setups_heading">
+      <h2 id="setups_heading">All {total} setups</h2>
+      <EntryList entries={data.entries} />
     </section>
   </main>
 </Base>
@@ -62,132 +48,23 @@ const description = `A hand-picked collection of developers' dotfiles: ${entries
 <style>
   main {
     display: grid;
-    grid-template-areas: 'dot' 'intro' 'tools';
-    gap: clamp(2.5rem, 7vw, 5rem);
-    padding: var(--gutter);
-    /* Crops the dot where it runs off the page, without adding a horizontal scroll. */
-    overflow-x: clip;
-  }
-
-  .dot {
-    grid-area: dot;
-    width: clamp(7rem, 34vw, 13rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--signal);
+    gap: var(--space-8);
   }
 
   .intro {
-    grid-area: intro;
-    max-width: 38rem;
-  }
-
-  h1 {
-    margin: 0 0 2rem;
-    font-family: var(--font-mono);
-    font-size: clamp(2.5rem, 13vw, 5.5rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-
-  h1 span {
-    display: block;
+    max-width: var(--text-max);
   }
 
   .intro p {
-    margin: 0 0 1rem;
-    color: var(--mist);
-    max-width: 34rem;
-  }
-
-  .intro .lede {
-    color: var(--paper);
-    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
-    line-height: 1.4;
-    margin-bottom: 1.25rem;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2rem;
-    margin: 2.25rem 0 0;
-    padding: 0;
-    list-style: none;
-    font-weight: 600;
-  }
-
-  .actions .primary {
-    display: inline-block;
-    padding: 0.8rem 1.5rem;
-    border-radius: 999px;
-    background: var(--signal);
-    color: var(--field);
-    text-decoration: none;
-  }
-
-  .actions .primary:hover {
-    background: var(--paper);
-  }
-
-  .tools {
-    grid-area: tools;
-    align-self: end;
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-lg);
   }
 
   h2 {
-    margin: 0 0 1rem;
-    font-size: 1rem;
-    font-weight: 600;
+    margin-bottom: var(--space-4);
   }
 
-  .tools ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--paper);
-  }
-
-  .count {
-    color: var(--mist);
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (min-width: 60rem) {
-    main {
-      grid-template-columns: minmax(0, 40rem) 1fr;
-      grid-template-areas: 'intro dot' 'tools tools';
-      column-gap: var(--gutter);
-    }
-
-    .intro {
-      padding-top: clamp(1rem, 6vh, 5rem);
-    }
-
-    /* The dot runs off the right edge of the page. */
-    .dot {
-      justify-self: end;
-      align-self: start;
-      width: min(46vw, 40rem);
-      margin-right: calc(-1 * var(--gutter) - 8vw);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .dot {
-      animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.15, 1) both;
-    }
-
-    @keyframes rise {
-      from {
-        transform: translateY(25%) scale(0.9);
-        opacity: 0;
-      }
-    }
+  .all-tools {
+    margin: var(--space-3) 0 0;
   }
 </style>

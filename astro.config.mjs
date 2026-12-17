@@ -1,34 +1,23 @@
 // @ts-check
 import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
+import { loadSiteData } from './src/lib/site-data.ts';
+
+// Tool and OS pages below the index threshold are noindex (see Base.astro),
+// so they're left out of the sitemap too.
+const data = await loadSiteData();
+const unindexed = new Set([
+  ...[...data.tools.values()].filter((t) => !t.indexed).map((t) => `/tools/${t.slug}`),
+  ...[...data.os.values()].filter((o) => !o.indexed).map((o) => `/os/${o.slug}`),
+]);
 
 export default defineConfig({
   site: 'https://dotfiles.computer',
   // Writes sitemap-index.xml (submitted to search engines) on every build.
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !unindexed.has(new URL(page).pathname) })],
   // Pages are served without a trailing slash (/about): about.html, which
   // Cloudflare serves at /about. Links, canonical URLs and the sitemap match.
   trailingSlash: 'never',
   build: { format: 'file' },
-  // Fonts are downloaded at build time and served from our own domain.
-  fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Martian Mono',
-      cssVariable: '--font-mono',
-      weights: ['300 700'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['ui-monospace', 'monospace'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Hanken Grotesk',
-      cssVariable: '--font-text',
-      weights: ['400 600'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['system-ui', 'sans-serif'],
-    },
-  ],
+  // Fonts come with the visual design pass; the wireframe uses system fonts.
 });

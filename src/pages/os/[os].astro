@@ -1,0 +1,82 @@
+---
+// One page per OS in use ("macos dotfiles"). Same noindex rule as tool pages.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+import ToolCounts from '../../components/ToolCounts.astro';
+import { entriesWith, loadSiteData, type SiteOs } from '../../lib/site-data.ts';
+import { plural } from '../../lib/format.ts';
+
+const TOP_TOOLS = 12;
+
+export const getStaticPaths = (async () => {
+  const data = await loadSiteData();
+  return [...data.os.values()].map((os) => ({ params: { os: os.slug }, props: { os } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  os: SiteOs;
+}
+
+const { os } = Astro.props;
+const data = await loadSiteData();
+const entries = entriesWith(data, { os: os.slug });
+
+const counts = new Map<string, number>();
+for (const entry of entries) for (const tool of entry.tools) counts.set(tool, (counts.get(tool) ?? 0) + 1);
+const topTools = [...counts]
+  .map(([slug, count]) => ({ slug, count }))
+  .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))
+  .slice(0, TOP_TOOLS);
+const setups = plural(os.count, 'setup');
+---
+
+<Base
+  title={`${os.name} dotfiles: ${setups} for ${os.name} - dotfiles.computer`}
+  description={`${setups} from developers on ${os.name}, with the tools each one configures. Open any of them to see the config.`}
+  indexed={os.indexed}
+>
+  <main>
+    <header class="intro">
+      <p class="crumbs"><a href="/tools#os">Operating systems</a></p>
+      <h1>{os.name} dotfiles</h1>
+      <p>{setups} in the collection {os.count === 1 ? 'runs' : 'run'} on {os.name}.</p>
+    </header>
+
+    <section aria-labelledby="top_tools">
+      <h2 id="top_tools">Most configured on {os.name}</h2>
+      <ToolCounts items={topTools} label={`Most configured on ${os.name}`} unit={`${os.name} setup`} />
+    </section>
+
+    <section aria-labelledby="setups_section">
+      <h2 id="setups_section">{os.name} setups</h2>
+      <EntryList entries={entries} />
+    </section>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .intro {
+    max-width: var(--text-max);
+  }
+
+  .intro p {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-lg);
+  }
+
+  .intro .crumbs {
+    margin: 0 0 var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-base);
+  }
+
+  h2 {
+    margin-bottom: var(--space-4);
+  }
+</style>

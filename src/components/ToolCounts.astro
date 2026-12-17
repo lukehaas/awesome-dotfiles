@@ -1,0 +1,61 @@
+---
+// Tools as links to their pages, each with a setup count.
+import { loadSiteData, type Count } from '../lib/site-data.ts';
+import { plural } from '../lib/format.ts';
+
+interface Props {
+  items: Count[];
+  /** Accessible name for the list. */
+  label: string;
+  /** What the count counts, e.g. "setup" -> "36 setups". */
+  unit?: string;
+}
+
+const { items, label, unit = 'setup' } = Astro.props;
+const data = await loadSiteData();
+---
+
+<ul class="tool-counts plain" aria-label={label}>
+  {
+    items.map(({ slug, count }) => (
+      <li>
+        <a href={`/tools/${slug}`}>{data.tools.get(slug)?.name ?? slug}</a>
+        <span class="count" title={plural(count, unit)}>
+          {count}
+          <span class="visually-hidden"> {plural(count, unit).replace(/^\d+ /, '')}</span>
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tool-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

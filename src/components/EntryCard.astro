@@ -1,0 +1,216 @@
+---
+// One setup. There are no entry pages: the card carries everything we know
+// and its name links to the repo. id={slug} makes /#slug a shareable anchor.
+import { CARD_TOOL_LIMIT, loadSiteData, type SiteEntry } from '../lib/site-data.ts';
+
+interface Props {
+  entry: SiteEntry;
+  /** A tool to mark, e.g. on its tool page. It's always among the visible tools. */
+  highlight?: string;
+}
+
+const { entry, highlight } = Astro.props;
+const data = await loadSiteData();
+const toolName = (slug: string) => data.tools.get(slug)?.name ?? slug;
+const osName = (slug: string) => data.os.get(slug)?.name ?? slug;
+
+// The first CARD_TOOL_LIMIT tools; on a tool page its tool is swapped in if it
+// would be hidden. A disclosure that would hide a single tool shows it instead.
+const limit = entry.tools.length <= CARD_TOOL_LIMIT + 1 ? entry.tools.length : CARD_TOOL_LIMIT;
+let visible = entry.tools.slice(0, limit);
+if (highlight && entry.tools.includes(highlight) && !visible.includes(highlight)) {
+  const keep = new Set([...entry.tools.slice(0, limit - 1), highlight]);
+  visible = entry.tools.filter((t) => keep.has(t));
+}
+const hidden = entry.tools.filter((t) => !visible.includes(t));
+const repoLabel = entry.repoHost === 'github.com' ? entry.repoPath : `${entry.repoHost}/${entry.repoPath}`;
+const nameId = `${entry.slug}-name`;
+---
+
+<li class="entry" id={entry.slug} data-tools={entry.tools.join(' ')} data-os={entry.os.join(' ')}>
+  <article aria-labelledby={nameId}>
+    <header>
+      <h3 id={nameId}><a href={entry.repo}>{entry.name}</a></h3>
+      <a class="permalink" href={`#${entry.slug}`} aria-label={`Link to ${entry.name}'s setup on this page`}>#</a>
+    </header>
+    <p class="repo">{repoLabel}</p>
+    <p class="description">{entry.description}</p>
+
+    {
+      entry.os.length > 0 && (
+        <ul class="os plain" aria-label="Operating systems">
+          {entry.os.map((os) => (
+            <li>{osName(os)}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <ul class="tools plain" aria-label="Tools">
+      {
+        visible.map((tool) => (
+          <li class:list={{ match: tool === highlight }}>
+            <a href={`/tools/${tool}`}>{toolName(tool)}</a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      hidden.length > 0 && (
+        <details class="more">
+          <summary>
+            +{hidden.length} more <span class="visually-hidden">tools</span>
+          </summary>
+          <ul class="tools plain">
+            {hidden.map((tool) => (
+              <li>
+                <a href={`/tools/${tool}`}>{toolName(tool)}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    {
+      entry.tags.length > 0 && (
+        <ul class="tags plain" aria-label="Tags">
+          {entry.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      entry.links.length > 0 && (
+        <ul class="links plain" aria-label={`${entry.name} elsewhere`}>
+          {entry.links.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+</li>
+
+<style>
+  .entry {
+    /* Off-screen cards cost little to render, even with hundreds in the page. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 16rem;
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .permalink {
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0;
+  }
+
+  .entry:hover .permalink,
+  .permalink:focus-visible,
+  .entry:target .permalink {
+    opacity: 1;
+  }
+
+  .entry:target article {
+    outline: 2px solid var(--ink);
+  }
+
+  .repo {
+    margin: calc(-1 * var(--space-2)) 0 0;
+    color: var(--muted);
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+  }
+
+  .description {
+    margin: 0;
+  }
+
+  .os,
+  .tools,
+  .tags,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .os li {
+    padding: 0 var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .tools li {
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+
+  .tools li.match {
+    background: var(--mark);
+    font-weight: 700;
+  }
+
+  .tools a {
+    display: block;
+    padding: 0 var(--space-2);
+    text-decoration: none;
+  }
+
+  .tools a:hover {
+    text-decoration: underline;
+  }
+
+  .more summary {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .more .tools {
+    margin-top: var(--space-2);
+  }
+
+  .tags {
+    color: var(--muted);
+  }
+
+  .tags li::before {
+    content: '#';
+  }
+
+  .links {
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+</style>
