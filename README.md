@@ -54,7 +54,7 @@ Browse, search and filter them at **[dotfiles.computer](https://dotfiles.compute
 - [Lars Kappert](https://github.com/webpro/dotfiles) - Lars Kappert's Bash and Homebrew setup, linked with GNU Stow, mainly for macOS but also Ubuntu and Arch Linux
 - [linkarzu](https://github.com/linkarzu/dotfiles-latest) - macOS setup with the Neobean Neovim config, tmux, Kitty and Ghostty, AeroSpace and SketchyBar
 - [linkfrg](https://github.com/linkfrg/dotfiles) - NixOS and niri setup from the author of Ignis, with an Ignis shell, kitty, Neovim and Yazi
-- [Luke Haas](https://github.com/lukehaas/dotfiles) - macOS setup with zsh, tmux and wezterm, theming for e-ink and window manaement with hammerspoon
+- [Luke Haas](https://github.com/lukehaas/dotfiles) - macOS setup with zsh, tmux and wezterm, theming for e-ink and window management with hammerspoon
 - [Luke Smith](https://github.com/LukeSmithxyz/voidrice) - The voidrice: Luke Smith's Arch Linux dotfiles with dwm, st and Neovim, deployed by LARBS
 - [Marco Hinz](https://github.com/mhinz/dotfiles) - Vim, Zsh, tmux and Git config for macOS and Linux from the author of vim-startify
 - [Mathias Bynens](https://github.com/mathiasbynens/dotfiles) - The best-known dotfiles repo: Bash, Git and Vim config plus a .macos script of sensible hacker defaults
