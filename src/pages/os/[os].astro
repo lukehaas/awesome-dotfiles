@@ -34,7 +34,7 @@ const setups = plural(os.count, 'setup');
 
 <Base
   title={`${os.name} dotfiles: ${setups} for ${os.name} - dotfiles.computer`}
-  description={`${setups} from developers on ${os.name}, with the tools each one configures. Open any of them to see the config.`}
+  description={`${plural(os.count, 'dotfiles setup')} on ${os.name}, with the tools ${os.count === 1 ? 'it configures. Open it' : 'each one configures. Open any of them'} to see the config.`}
   indexed={os.indexed}
 >
   <main>

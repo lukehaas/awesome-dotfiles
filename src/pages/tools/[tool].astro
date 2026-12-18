@@ -37,7 +37,7 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
 
 <Base
   title={`${tool.name} dotfiles: ${setups} that ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name} - dotfiles.computer`}
-  description={`${setups} from developers that ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name}${tool.related.length ? `, often together with ${joinList(tool.related.slice(0, 3).map((r) => data.tools.get(r.slug)?.name ?? r.slug))}` : ''}. Open any of them to see the config.`}
+  description={`${plural(tool.count, 'dotfiles setup')} that ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name}${showRelated ? `, often together with ${joinList(tool.related.slice(0, 3).map((r) => data.tools.get(r.slug)?.name ?? r.slug))}` : ''}. ${tool.count === 1 ? 'Open it' : 'Open any of them'} to see the config.`}
   indexed={tool.indexed}
 >
   <main>
