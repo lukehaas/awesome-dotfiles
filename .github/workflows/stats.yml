@@ -1,0 +1,54 @@
+# Fetches repo stats (stars, last push, archived, avatar, date added) into
+# data/stats.json, for sorting and for the website's cards.
+#
+# Monthly is enough: stars and push dates move slowly at this scale. It also
+# runs after entries change on main, so new entries get stats straight away.
+# The deploy workflow runs after it.
+name: Stats
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/dotfiles/**
+  schedule:
+    - cron: '0 6 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history: an entry's "date added" is its file's first commit.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Fetch stats
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run --silent stats
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/stats.json; then
+            echo "Stats are up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stats.json
+          git commit -m 'chore: update repo stats'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

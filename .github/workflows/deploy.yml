@@ -1,8 +1,9 @@
 # Builds the site and deploys it to Cloudflare (dotfiles.computer).
 #
-# Runs on every push to main, and after the detect workflow, whose commits
-# (like the README bot's) are pushed with the workflow token and so don't
-# trigger push workflows. The site shows detected tools, so it redeploys then.
+# Runs on every push to main, and after the detect and stats workflows, whose
+# commits (like the README bot's) are pushed with the workflow token and so
+# don't trigger push workflows. The site shows detected tools and repo stats,
+# so it redeploys then.
 #
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (an API token with the
 # "Edit Cloudflare Workers" template, scoped to the dotfiles.computer zone)
@@ -13,7 +14,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [Detect tools]
+    workflows: [Detect tools, Stats]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -42,7 +43,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           # workflow_run checks out the default branch's latest commit by default,
-          # which includes the detect workflow's commit.
+          # which includes the detect or stats workflow's commit.
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -54,6 +55,13 @@ jobs:
       - run: npm run typecheck
       - name: Validate data (offline)
         run: npm run validate -- --offline
+      # Avatars are downloaded and resized at build; keep them between runs so
+      # only new or changed ones are fetched (cacheDir in astro.config.mjs).
+      - uses: actions/cache@v6
+        with:
+          path: .cache/astro
+          key: astro-${{ hashFiles('data/stats.json') }}
+          restore-keys: astro-
       - run: npm run build
       - name: Deploy to Cloudflare
         run: npx wrangler deploy

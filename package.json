@@ -17,7 +17,8 @@
     "link-check": "node scripts/link-check.ts",
     "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "typecheck": "astro check && tsc --noEmit",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "stats": "node scripts/stats.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

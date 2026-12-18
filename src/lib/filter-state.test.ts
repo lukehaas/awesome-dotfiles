@@ -62,27 +62,31 @@ test('applyFilters with no filters shows everything', () => {
 
 test('parseState keeps only values offered on the page, without duplicates', () => {
   const allowed = { tools: new Set(['neovim', 'tmux']), os: new Set(['macos']) };
-  assert.deepEqual(parseState('?q=+minimal+&tool=neovim&tool=nope&tool=neovim&os=macos&os=beos', allowed), {
+  assert.deepEqual(parseState('?q=+minimal+&tool=neovim&tool=nope&tool=neovim&os=macos&os=beos&sort=updated', allowed), {
     q: 'minimal',
     tools: ['neovim'],
     os: ['macos'],
+    sort: 'updated',
   });
+  assert.equal(parseState('?sort=bogus', allowed).sort, 'stars', 'unknown sort falls back to the default');
   assert.deepEqual(parseState('', allowed), EMPTY_STATE);
 });
 
 test('serializeState round-trips and keeps other parameters', () => {
-  const state = { q: 'minimal setup', tools: ['neovim', 'tmux'], os: ['macos'] };
-  const query = serializeState(state, '?sort=updated&tool=old');
-  assert.equal(query, '?sort=updated&q=minimal+setup&tool=neovim&tool=tmux&os=macos');
+  const state = { q: 'minimal setup', tools: ['neovim', 'tmux'], os: ['macos'], sort: 'name' as const };
+  const query = serializeState(state, '?ref=hn&tool=old&sort=updated');
+  assert.equal(query, '?ref=hn&q=minimal+setup&tool=neovim&tool=tmux&os=macos&sort=name');
   const allowed = { tools: new Set(['neovim', 'tmux']), os: new Set(['macos']) };
   assert.deepEqual(parseState(query, allowed), state);
   assert.equal(serializeState(EMPTY_STATE), '');
+  assert.equal(serializeState({ ...EMPTY_STATE, sort: 'stars' }), '', 'the default sort stays out of the URL');
 });
 
 test('isEmpty', () => {
   assert.ok(isEmpty(EMPTY_STATE));
   assert.ok(isEmpty({ ...EMPTY_STATE, q: '  ' }));
   assert.ok(!isEmpty({ ...EMPTY_STATE, os: ['linux'] }));
+  assert.ok(isEmpty({ ...EMPTY_STATE, sort: 'updated' }), 'sorting is not filtering');
 });
 
 test('suggestTools: ranked exact, prefix, word start, anywhere; then by count', () => {

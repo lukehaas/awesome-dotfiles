@@ -4,7 +4,8 @@ import type { Entry } from '../schema.ts';
 import { CATALOG, REAL_CATALOG } from '../test/fixtures.ts';
 import type { LoadedEntry } from './data.ts';
 import type { DetectedFile } from './detected.ts';
-import { buildSiteData, CATEGORY_ORDER, entriesWith, INDEX_THRESHOLD, loadSiteData } from './site-data.ts';
+import type { StatsFile } from './stats.ts';
+import { buildSiteData, CATEGORY_ORDER, entriesWith, INDEX_THRESHOLD, loadSiteData, sortEntries } from './site-data.ts';
 
 const entry = (slug: string, fields: Partial<Entry> = {}): LoadedEntry => ({
   slug,
@@ -110,7 +111,56 @@ test('entriesWith filters by tool and OS', () => {
 });
 
 test('loadSiteData builds from the real data without problems', async () => {
-  const data = await loadSiteData();
+  const data = await loadSiteData(undefined, { verifyAvatars: false });
   assert.ok(data.entries.length > 50);
   for (const e of data.entries) for (const t of e.tools) assert.ok(data.tools.has(t), `${e.slug}: ${t} has a page`);
+});
+
+const statsFor = (entries: Record<string, { stars: number; pushedAt: string; addedAt: string; repo?: string }>): StatsFile => ({
+  fetchedAt: '2026-12-17',
+  entries: Object.fromEntries(
+    Object.entries(entries).map(([slug, e]) => [
+      slug,
+      { repo: e.repo ?? `https://github.com/${slug}/dotfiles`, stars: e.stars, pushedAt: e.pushedAt, addedAt: e.addedAt, archived: false, avatarUrl: `https://avatars.githubusercontent.com/u/${slug}` },
+    ]),
+  ),
+});
+
+test('stats: merged into entries, default order by stars, stale repo URLs ignored', () => {
+  const data = buildSiteData(
+    CATALOG,
+    [entry('a'), entry('b'), entry('c'), entry('moved', { repo: 'https://github.com/moved/new-dots' })],
+    detected({}),
+    statsFor({
+      a: { stars: 5, pushedAt: '2026-01-01T00:00:00Z', addedAt: '2026-12-03' },
+      b: { stars: 50, pushedAt: '2025-01-01T00:00:00Z', addedAt: '2026-12-01' },
+      moved: { stars: 999, pushedAt: '2026-06-01T00:00:00Z', addedAt: '2026-12-02', repo: 'https://github.com/moved/old-dots' },
+    }),
+  );
+  assert.equal(data.statsDate, '2026-12-17');
+  // c has no stats and moved's stats are for its old URL: both after the starred ones, by name.
+  assert.deepEqual(
+    data.entries.map((e) => e.slug),
+    ['b', 'a', 'c', 'moved'],
+  );
+  const moved = data.entries.find((e) => e.slug === 'moved');
+  assert.equal(moved?.stars, undefined);
+  assert.equal(data.entries[0]?.avatarUrl, 'https://avatars.githubusercontent.com/u/b');
+});
+
+test('sortEntries: updated, added, name; missing values last', () => {
+  const data = buildSiteData(
+    CATALOG,
+    [entry('a'), entry('b'), entry('c')],
+    detected({}),
+    statsFor({
+      a: { stars: 5, pushedAt: '2026-11-01T00:00:00Z', addedAt: '2026-12-01' },
+      b: { stars: 50, pushedAt: '2025-01-01T00:00:00Z', addedAt: '2026-12-09' },
+    }),
+  );
+  const order = (key: Parameters<typeof sortEntries>[1]) => sortEntries(data.entries, key).map((e) => e.slug);
+  assert.deepEqual(order('updated'), ['a', 'b', 'c']);
+  assert.deepEqual(order('added'), ['b', 'a', 'c']);
+  assert.deepEqual(order('name'), ['a', 'b', 'c']);
+  assert.deepEqual(order('stars'), ['b', 'a', 'c']);
 });

@@ -9,6 +9,7 @@
 import { loadSiteData, type SiteEntry } from '../lib/site-data.ts';
 import { plural } from '../lib/format.ts';
 import { CONTRIBUTING_URL } from '../lib/site.ts';
+import { SORTS } from '../lib/sort.ts';
 
 const QUICK_PICKS = 12;
 
@@ -48,24 +49,6 @@ const total = entries.length;
 <noscript><style is:inline>form[data-filters] { display: none !important; }</style></noscript>
 
 <form class="filters" data-filters data-total={total} role="search" aria-label="Filter setups">
-  <div class="field">
-    <label for="filter-q">Search setups</label>
-    <input
-      id="filter-q"
-      type="search"
-      name="q"
-      autocomplete="off"
-      spellcheck="false"
-      placeholder="Name, tool or keyword"
-      aria-describedby="filter-suggestions-label"
-    />
-    <!-- Tools matching the typed text, as one-click filters (the island fills this in). -->
-    <div class="suggestions" data-suggestions hidden>
-      <span id="filter-suggestions-label" class="suggestions-label">Matching tools</span>
-      <ul class="plain" data-suggestion-list aria-labelledby="filter-suggestions-label"></ul>
-    </div>
-  </div>
-
   <!-- On small screens OS and tools fold away behind "Filters"; the island opens it on wider screens. -->
   <details class="panel" data-panel>
     <summary>Filters <span data-panel-count></span></summary>
@@ -108,8 +91,8 @@ const total = entries.length;
         </div>
       )
     }
-    <details class="all-tools">
-      <summary>{quickPicks ? `All ${toolCounts.size} tools` : `Choose from ${toolCounts.size} tools`}</summary>
+    <details class="all-tools" data-all-tools>
+      <summary>{quickPicks ? `All ${toolCounts.size} tools, and search` : `Choose from ${toolCounts.size} tools, or search`}</summary>
       {
         categories.map((category) => (
           <fieldset class="category">
@@ -129,6 +112,24 @@ const total = entries.length;
           </fieldset>
         ))
       }
+      <!-- Text search, last: most visitors browse by tool, not by name (decided 2026-12-18). -->
+      <div class="field search">
+        <label for="filter-q">Search setups</label>
+        <input
+          id="filter-q"
+          type="search"
+          name="q"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Name, tool or keyword"
+          aria-describedby="filter-suggestions-label"
+        />
+        <!-- Tools matching the typed text, as one-click filters (the island fills this in). -->
+        <div class="suggestions" data-suggestions hidden>
+          <span id="filter-suggestions-label" class="suggestions-label">Matching tools</span>
+          <ul class="plain" data-suggestion-list aria-labelledby="filter-suggestions-label"></ul>
+        </div>
+      </div>
     </details>
   </fieldset>
     </div>
@@ -139,7 +140,15 @@ const total = entries.length;
     <button type="button" data-clear>Clear all</button>
   </div>
 
-  <p class="status" role="status" data-status>{plural(total, 'setup')}</p>
+  <div class="results">
+    <p class="status" role="status" data-status>{plural(total, 'setup')}</p>
+    <div class="sort">
+      <label for="filter-sort">Sort by</label>
+      <select id="filter-sort" name="sort" data-sort>
+        {SORTS.map((s) => <option value={s.key}>{s.label}</option>)}
+      </select>
+    </div>
+  </div>
 </form>
 
 <div class="empty" data-empty hidden>
@@ -244,7 +253,8 @@ const total = entries.length;
     margin-bottom: var(--space-3);
   }
 
-  .all-tools .category {
+  .all-tools .category,
+  .all-tools .search {
     margin-top: var(--space-4);
   }
 
@@ -351,9 +361,37 @@ const total = entries.length;
     cursor: pointer;
   }
 
+  .results {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
   .status {
     margin: 0;
     color: var(--muted);
+  }
+
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .sort label {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  select {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
   }
 
   .empty {

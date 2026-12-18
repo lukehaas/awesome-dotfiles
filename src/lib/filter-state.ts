@@ -6,12 +6,16 @@
  * - search: every word must appear in the setup's text (case and accents ignored)
  * - tools: a setup must have all selected tools
  * - os: a setup must run on any of the selected OSes
+ *
+ * The sort order travels with the state (it's in the URL too) but isn't a filter.
  */
+import { DEFAULT_SORT, isSortKey, type SortKey } from './sort.ts';
 
 export interface FilterState {
   q: string;
   tools: string[];
   os: string[];
+  sort: SortKey;
 }
 
 export interface FilterItem {
@@ -21,7 +25,7 @@ export interface FilterItem {
   text: string;
 }
 
-export const EMPTY_STATE: FilterState = { q: '', tools: [], os: [] };
+export const EMPTY_STATE: FilterState = { q: '', tools: [], os: [], sort: DEFAULT_SORT };
 
 /** Lowercase, accents removed, whitespace collapsed: "Zoë  Doe" -> "zoe doe". */
 export function normalize(text: string): string {
@@ -96,26 +100,28 @@ export function applyFilters(items: FilterItem[], state: FilterState): FilterRes
 export function parseState(search: string, allowed: { tools: ReadonlySet<string>; os: ReadonlySet<string> }): FilterState {
   const params = new URLSearchParams(search);
   const unique = (values: string[], ok: ReadonlySet<string>) => [...new Set(values)].filter((v) => ok.has(v));
+  const sort = params.get('sort');
   return {
     q: (params.get('q') ?? '').trim(),
     tools: unique(params.getAll('tool'), allowed.tools),
     os: unique(params.getAll('os'), allowed.os),
+    sort: isSortKey(sort) ? sort : DEFAULT_SORT,
   };
 }
 
-/** Writes a state as a query string ("" when empty), keeping any other parameters. */
+/** Writes a state as a query string ("" when empty; the default sort is left out), keeping any other parameters. */
 export function serializeState(state: FilterState, existing = ''): string {
   const params = new URLSearchParams(existing);
-  params.delete('q');
-  params.delete('tool');
-  params.delete('os');
+  for (const key of ['q', 'tool', 'os', 'sort']) params.delete(key);
   if (state.q.trim()) params.set('q', state.q.trim());
   for (const tool of state.tools) params.append('tool', tool);
   for (const os of state.os) params.append('os', os);
+  if (state.sort !== DEFAULT_SORT) params.set('sort', state.sort);
   const query = params.toString();
   return query ? `?${query}` : '';
 }
 
+/** No filters (the sort order doesn't count). */
 export function isEmpty(state: FilterState): boolean {
   return !state.q.trim() && state.tools.length === 0 && state.os.length === 0;
 }

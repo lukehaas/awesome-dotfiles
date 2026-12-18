@@ -7,8 +7,9 @@
  * - form[data-filters]: input[name=q], input[name=tool], input[name=os] (with data-name),
  *   [data-count] inside each option, [data-status], [data-active], [data-clear],
  *   [data-suggestions] with [data-suggestion-list] under the search box
- * - ul[data-filter-list] > li.entry[data-tools][data-os], text to search in [data-search],
- *   tools as li[data-tool]
+ * - select[data-sort] with the keys of SORTS
+ * - ul[data-filter-list] > li.entry[data-tools][data-os][data-stars][data-updated][data-added],
+ *   text to search in [data-search], the name in h3, tools as li[data-tool]
  */
 import {
   applyFilters,
@@ -22,6 +23,7 @@ import {
   type FilterState,
   type ToolOption,
 } from '../lib/filter-state.ts';
+import { compareBy, isSortKey, type Sortable, type SortKey } from '../lib/sort.ts';
 
 type Kind = 'tool' | 'os';
 interface Selection {
@@ -47,6 +49,7 @@ export function initFilters(): void {
   const suggestionList = $<HTMLElement>('[data-suggestion-list]');
   const panel = $<HTMLDetailsElement>('[data-panel]');
   const panelCount = $<HTMLElement>('[data-panel-count]');
+  const sortSelect = $<HTMLSelectElement>('[data-sort]');
   const empty = document.querySelector<HTMLElement>('[data-empty]');
   const emptyMessage = empty?.querySelector<HTMLElement>('[data-empty-message]');
   const undo = empty?.querySelector<HTMLButtonElement>('[data-undo]');
@@ -59,6 +62,12 @@ export function initFilters(): void {
     text: normalize([...card.querySelectorAll('[data-search]')].map((n) => n.textContent ?? '').join(' ')),
   }));
   const total = cards.length;
+  const sortables: Sortable[] = cards.map((card) => ({
+    name: card.querySelector('h3')?.textContent?.trim() ?? '',
+    stars: card.dataset.stars ? Number(card.dataset.stars) : undefined,
+    pushedAt: card.dataset.updated || undefined,
+    addedAt: card.dataset.added || undefined,
+  }));
 
   const inputs = (kind: Kind) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${kind}"]`)];
   const allInputs = [...inputs('tool'), ...inputs('os')];
@@ -74,11 +83,22 @@ export function initFilters(): void {
     ...initial.os.map((value) => ({ kind: 'os' as const, value })),
   ];
   search.value = initial.q;
+  if (sortSelect) sortSelect.value = initial.sort;
+  const currentSort = (): SortKey => (sortSelect && isSortKey(sortSelect.value) ? sortSelect.value : initial.sort);
+
+  // Moves the cards into the chosen order: real DOM order, so tab and
+  // screen-reader order follow. The HTML arrives in the default order.
+  const applySort = () => {
+    const compare = compareBy(currentSort());
+    const order = cards.map((_, i) => i).sort((a, b) => compare(sortables[a]!, sortables[b]!));
+    list.append(...order.map((i) => cards[i]!));
+  };
 
   const currentState = (): FilterState => ({
     q: search.value,
     tools: selections.filter((s) => s.kind === 'tool').map((s) => s.value),
     os: selections.filter((s) => s.kind === 'os').map((s) => s.value),
+    sort: currentSort(),
   });
 
   const syncCheckboxes = () => {
@@ -86,8 +106,41 @@ export function initFilters(): void {
     for (const input of allInputs) input.checked = chosen.has(`${input.name}:${input.value}`);
   };
 
+  // Where focus goes after a control removes itself (a chip, "Clear all"): the
+  // search box if it's showing, else the first visible control, never a hidden one.
+  // Closed <details> content can still report a size, so ask the browser
+  // whether it's really shown, and check that focus actually landed.
+  const focusControls = () => {
+    const controls = [search, ...form.querySelectorAll<HTMLElement>('summary, input:not(:disabled), select')];
+    for (const el of controls) {
+      const shown = el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
+      if (!shown) continue;
+      el.focus();
+      if (document.activeElement === el) return;
+    }
+  };
+
   const renderActive = (state: FilterState) => {
+    // The search box is tucked away at the bottom of "All tools", so an active
+    // search shows as a chip too (also for shared links, without opening the list).
+    const query = state.q.trim();
+    const searchChip: HTMLLIElement[] = [];
+    if (query) {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `“${query}” ×`;
+      button.setAttribute('aria-label', `Clear search: ${query}`);
+      button.addEventListener('click', () => {
+        search.value = '';
+        render();
+        focusControls();
+      });
+      li.append(button);
+      searchChip.push(li);
+    }
     activeList.replaceChildren(
+      ...searchChip,
       ...selections.map((selection) => {
         const li = document.createElement('li');
         const button = document.createElement('button');
@@ -96,7 +149,7 @@ export function initFilters(): void {
         button.setAttribute('aria-label', `Remove filter: ${nameOf(selection)}`);
         button.addEventListener('click', () => {
           remove(selection);
-          search.focus();
+          focusControls();
         });
         li.append(button);
         return li;
@@ -194,6 +247,11 @@ export function initFilters(): void {
 
   form.addEventListener('submit', (event) => event.preventDefault());
 
+  sortSelect?.addEventListener('change', () => {
+    applySort();
+    render();
+  });
+
   form.addEventListener('change', (event) => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement) || (input.name !== 'tool' && input.name !== 'os')) return;
@@ -212,7 +270,7 @@ export function initFilters(): void {
     search.value = EMPTY_STATE.q;
     syncCheckboxes();
     render();
-    search.focus();
+    focusControls();
   });
 
   undo?.addEventListener('click', () => {
@@ -221,7 +279,7 @@ export function initFilters(): void {
       search.value = '';
       render();
     } else remove(last);
-    search.focus();
+    focusControls();
   });
 
   // The filter panel folds away on small screens and is always open on wider ones.
@@ -235,5 +293,6 @@ export function initFilters(): void {
   }
 
   syncCheckboxes();
+  applySort();
   render();
 }

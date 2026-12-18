@@ -1,0 +1,541 @@
+{
+  "fetchedAt": "2026-12-17",
+  "entries": {
+    "alrra": {
+      "repo": "https://github.com/alrra/dotfiles",
+      "stars": 1543,
+      "pushedAt": "2026-09-14T05:42:44Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1223565?s=96&u=3ba2b4930809e7480b3ea05ca097ea94dc6f8fb0&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "anishathalye": {
+      "repo": "https://github.com/anishathalye/dotfiles",
+      "stars": 761,
+      "pushedAt": "2026-12-15T01:29:07Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/3526486?s=96&u=b5c6c765e87e17c6718563bae3e693179a039d44&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "atomantic": {
+      "repo": "https://github.com/atomantic/dotfiles",
+      "stars": 1368,
+      "pushedAt": "2026-11-02T07:43:57Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/70015?s=96&u=a002b341654aa4280376c7931f8f12a46ee17598&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "aylur": {
+      "repo": "https://github.com/Aylur/dotfiles",
+      "stars": 3104,
+      "pushedAt": "2026-12-17T11:29:41Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/104676705?s=96&u=f033ce967112817377f3ff9f3dd41f998aa20559&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "bashbunni": {
+      "repo": "https://github.com/bashbunni/dotfiles",
+      "stars": 636,
+      "pushedAt": "2026-12-14T04:48:16Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/15822994?s=96&u=4dc317f060a8cd55e5f7805f89d8b1631c03a737&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "bbenzikry": {
+      "repo": "https://github.com/bbenzikry/dotfiles",
+      "stars": 6,
+      "pushedAt": "2024-01-20T14:22:04Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1993348?s=96&u=1f87dc00918aa9c7e5c46c92cf478d2dfea49c31&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "brodierobertson": {
+      "repo": "https://github.com/BrodieRobertson/dotfiles",
+      "stars": 62,
+      "pushedAt": "2024-02-08T23:15:48Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/30792656?s=96&u=f65c0c6fa5669419379031d2ff1f992264f50122&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "burntsushi": {
+      "repo": "https://github.com/BurntSushi/dotfiles",
+      "stars": 198,
+      "pushedAt": "2026-11-21T01:59:20Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/456674?s=96&u=6b60f689b8054473ea9d8bddc42211e12ffacda2&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "caarlos0": {
+      "repo": "https://github.com/caarlos0/dotfiles",
+      "stars": 231,
+      "pushedAt": "2026-12-12T17:45:55Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/245435?s=96&u=016c628e1a5b95034b2b1af297827b7f545809bc&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "chrisatmachine": {
+      "repo": "https://github.com/chrisatmachine/machfiles",
+      "stars": 720,
+      "pushedAt": "2025-03-29T01:37:11Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/29136904?s=96&u=6d2ea00eee0a245795a20e75ed755e5f9fb7efc2&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "christianlempa": {
+      "repo": "https://github.com/ChristianLempa/dotfiles",
+      "stars": 1184,
+      "pushedAt": "2026-12-08T15:49:55Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/28359525?s=96&u=0ebed3ab713fbe032d3bfe0223bf002498bb3138&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "cowboy": {
+      "repo": "https://github.com/cowboy/dotfiles",
+      "stars": 1605,
+      "pushedAt": "2021-09-17T03:43:02Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/54051?s=96&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "craftzdog": {
+      "repo": "https://github.com/craftzdog/dotfiles",
+      "stars": 7407,
+      "pushedAt": "2026-12-11T01:44:44Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1332805?s=96&u=5b6e5cff00fb7e5ff533f3d3a0f5aa71b54337d4&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "dmmulroy": {
+      "repo": "https://github.com/dmmulroy/.dotfiles",
+      "stars": 1031,
+      "pushedAt": "2026-12-12T17:34:33Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/2755722?s=96&u=25950dae7ea516f2588726edb259e87e232de3a6&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "dreamsofcode-io": {
+      "repo": "https://github.com/dreamsofcode-io/dotfiles",
+      "stars": 303,
+      "pushedAt": "2024-06-02T14:19:49Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/124217325?s=96&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "driesvints": {
+      "repo": "https://github.com/driesvints/dotfiles",
+      "stars": 2740,
+      "pushedAt": "2026-12-04T21:38:31Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/594614?s=96&u=f96266e2d8ba83946fe5de16e7b40db002001159&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "dustinlyons": {
+      "repo": "https://github.com/dustinlyons/nixos-config",
+      "stars": 3661,
+      "pushedAt": "2026-12-17T14:20:02Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1292576?s=96&u=192653a9e6cc143237edba94f335a84396dce907&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "elijahmanor": {
+      "repo": "https://github.com/elijahmanor/dotfiles",
+      "stars": 171,
+      "pushedAt": "2023-08-17T01:36:06Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/86454?s=96&u=1d6b81eb137f33bcd3c27d7ad38080a96a73744c&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "end-4": {
+      "repo": "https://github.com/end-4/dots-hyprland",
+      "stars": 16905,
+      "pushedAt": "2026-12-06T10:56:17Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/97237370?s=96&u=44a6599bbf0173c31fefaaa7f2cfcecfc8fe4d93&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "felixkratz": {
+      "repo": "https://github.com/FelixKratz/dotfiles",
+      "stars": 2036,
+      "pushedAt": "2025-10-04T13:49:22Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/22680421?s=96&u=eee3b7e916807ea96107fd061395ce547ba536f1&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "folke": {
+      "repo": "https://github.com/folke/dot",
+      "stars": 1300,
+      "pushedAt": "2026-12-13T10:46:45Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/292349?s=96&u=f41721d6b12a34910119cd00209e711fcbc8cee6&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "freekmurze": {
+      "repo": "https://github.com/freekmurze/dotfiles",
+      "stars": 1025,
+      "pushedAt": "2026-12-03T23:31:41Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/483853?s=96&u=275b688424e090a2da0787d8ef08b6ac3e85747f&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "fufexan": {
+      "repo": "https://github.com/fufexan/dotfiles",
+      "stars": 1169,
+      "pushedAt": "2026-12-08T11:53:47Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/36706276?s=96&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "garybernhardt": {
+      "repo": "https://github.com/garybernhardt/dotfiles",
+      "stars": 1907,
+      "pushedAt": "2023-05-05T22:56:24Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/45707?s=96&u=ed2698db947efe2ef1378be4bf2c5ed28d527ed0&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "gf3": {
+      "repo": "https://github.com/gf3/dotfiles",
+      "stars": 1134,
+      "pushedAt": "2026-09-22T20:11:45Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/18397?s=96&u=1c39d0070ac67fab068a7381386d65da27f7a293&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "gh0stzk": {
+      "repo": "https://github.com/gh0stzk/dotfiles",
+      "stars": 4815,
+      "pushedAt": "2026-11-18T15:52:53Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/67278339?s=96&u=21e32eafc0c3353ebd343f343394212b7425d5ea&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "gvolpe": {
+      "repo": "https://github.com/gvolpe/nix-config",
+      "stars": 1131,
+      "pushedAt": "2026-12-13T11:26:07Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/443978?s=96&u=d9845904b6660ab20563d305d83e60a178506f9b&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "hlissner": {
+      "repo": "https://github.com/hlissner/dotfiles",
+      "stars": 1961,
+      "pushedAt": "2026-12-11T08:17:41Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/510883?s=96&u=cc33dad0beb74259a592b170074caea4f4ea6072&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "holman": {
+      "repo": "https://github.com/holman/dotfiles",
+      "stars": 7801,
+      "pushedAt": "2026-12-11T19:13:22Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/2723?s=96&u=af4e36d0aca5cf5a6a1f73948f7873a53735ab81&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "hyde-project": {
+      "repo": "https://github.com/HyDE-Project/HyDE",
+      "stars": 9779,
+      "pushedAt": "2026-12-11T19:36:40Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/181690790?s=96&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "jakoolit": {
+      "repo": "https://github.com/JaKooLit/Hyprland-Dots",
+      "stars": 3618,
+      "pushedAt": "2026-02-22T15:37:12Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/85185940?s=96&u=ef87f8b470f535e5a8175b31df0345ac283670d5&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "jessarcher": {
+      "repo": "https://github.com/jessarcher/dotfiles",
+      "stars": 642,
+      "pushedAt": "2026-11-15T03:35:37Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/4977161?s=96&u=a6c1a5a9ff0e8aca7d908e0d5fbf7a61cf1b3b70&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "jessfraz": {
+      "repo": "https://github.com/jessfraz/dotfiles",
+      "stars": 3569,
+      "pushedAt": "2026-12-16T00:04:40Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1445228?s=96&u=29296df39da3212024069f9c12655eb112ccdacc&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "jonhoo": {
+      "repo": "https://github.com/jonhoo/configs",
+      "stars": 1227,
+      "pushedAt": "2026-12-05T21:56:55Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/176295?s=96&u=264ece14e9ef7ce507becbaecc6b4ac4271d4e4f&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "josean-dev": {
+      "repo": "https://github.com/josean-dev/dev-environment-files",
+      "stars": 4154,
+      "pushedAt": "2026-05-28T19:36:23Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/114825290?s=96&u=b24746a26094157aa0982d12a27c5ac1c7f69ad9&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "joshmedeski": {
+      "repo": "https://github.com/joshmedeski/dotfiles",
+      "stars": 473,
+      "pushedAt": "2026-12-14T23:35:08Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/2036594?s=96&u=9d3b2553361529328977de7658a1fb0b5b55ff0b&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "kentcdodds": {
+      "repo": "https://github.com/kentcdodds/dotfiles",
+      "stars": 535,
+      "pushedAt": "2026-10-09T18:33:04Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1500684?s=96&u=2da020a41a4146447b4d101d566fbbdb4ad1c1c4&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "kunchenguid": {
+      "repo": "https://github.com/kunchenguid/dotfiles",
+      "stars": 725,
+      "pushedAt": "2026-08-27T06:49:43Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/3233006?s=96&u=e75449df599483f43d86c0f499a6220ea0191c60&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "linkarzu": {
+      "repo": "https://github.com/linkarzu/dotfiles-latest",
+      "stars": 1579,
+      "pushedAt": "2026-12-17T01:23:03Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/124211755?s=96&u=e5b12b106f977c537d31ab125a3b292ac8b7b8b2&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "linkfrg": {
+      "repo": "https://github.com/linkfrg/dotfiles",
+      "stars": 1011,
+      "pushedAt": "2026-08-18T08:58:52Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/127321188?s=96&u=0f343f48c7516082a4ac766745800b8bbe42c5a8&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "lukehaas": {
+      "repo": "https://github.com/lukehaas/dotfiles",
+      "stars": 0,
+      "pushedAt": "2026-12-14T11:31:46Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/741344?s=96&u=7b8a0dc0e8d3a16a3f1f3a4b5a3c7c663226ed58&v=4",
+      "addedAt": "2026-11-29"
+    },
+    "lukesmithxyz": {
+      "repo": "https://github.com/LukeSmithxyz/voidrice",
+      "stars": 4471,
+      "pushedAt": "2026-09-10T19:18:14Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/29150857?s=96&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "mathiasbynens": {
+      "repo": "https://github.com/mathiasbynens/dotfiles",
+      "stars": 31528,
+      "pushedAt": "2024-08-05T19:06:13Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/81942?s=96&u=284f01ab572101237f97e5e34d855fb580f614f5&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "max-baz": {
+      "repo": "https://github.com/max-baz/dotfiles",
+      "stars": 1094,
+      "pushedAt": "2026-11-19T20:26:44Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1177900?s=96&u=6b155307f3e055872f0372e572571ef3777cffe4&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "mhinz": {
+      "repo": "https://github.com/mhinz/dotfiles",
+      "stars": 321,
+      "pushedAt": "2021-05-17T17:45:23Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/972014?s=96&u=73c8ceaf757e54bf0480954036080d54239726c6&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "misterio77": {
+      "repo": "https://github.com/Misterio77/Foundry",
+      "stars": 1359,
+      "pushedAt": "2026-12-17T15:54:58Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5727578?s=96&u=af7f3366a0fd6bafa5a58cb757623184b7cfc217&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "misterio77-nix-starter-configs": {
+      "repo": "https://github.com/Misterio77/nix-starter-configs",
+      "stars": 3873,
+      "pushedAt": "2026-04-24T02:01:17Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5727578?s=96&u=af7f3366a0fd6bafa5a58cb757623184b7cfc217&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "mitchellh": {
+      "repo": "https://github.com/mitchellh/nixos-config",
+      "stars": 3150,
+      "pushedAt": "2026-12-11T20:49:58Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1299?s=96&u=a7c8c7406e5805a546027066d5a5e2aa45ad431d&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "nickjj": {
+      "repo": "https://github.com/nickjj/dotfriedrice",
+      "stars": 1375,
+      "pushedAt": "2026-12-15T15:13:20Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/813219?s=96&u=4071d58beb4b2fd0f75b47a1653ee5ea9b4a6261&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "nicknisi": {
+      "repo": "https://github.com/nicknisi/dotfiles",
+      "stars": 3011,
+      "pushedAt": "2026-12-15T16:37:47Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/293805?s=96&u=0e5c362aec8d7ff7368663afb24de120621bf03c&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "omerxx": {
+      "repo": "https://github.com/omerxx/dotfiles",
+      "stars": 3738,
+      "pushedAt": "2026-11-26T15:20:19Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/12237955?s=96&u=210c9cfefab962fda8e5b7e2c53055bc60199082&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "paulirish": {
+      "repo": "https://github.com/paulirish/dotfiles",
+      "stars": 4365,
+      "pushedAt": "2026-11-15T23:08:47Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/39191?s=96&u=6371e7d88f56f9fc4cf519a7ff4b1eb91dca2f17&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "paulmillr": {
+      "repo": "https://github.com/paulmillr/dotfiles",
+      "stars": 1247,
+      "pushedAt": "2026-12-02T13:26:48Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/574696?s=96&u=8f81cc3dbd2a586e2d608d695b905c069ad8050e&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "piotr1215": {
+      "repo": "https://github.com/Piotr1215/dotfiles",
+      "stars": 139,
+      "pushedAt": "2026-12-15T10:00:15Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8086638?s=96&u=a61cbc52c0f790555e0c65ff9ccbbd45593355f3&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "rwxrob": {
+      "repo": "https://github.com/rwxrob/dot",
+      "stars": 282,
+      "pushedAt": "2026-12-16T18:27:48Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/3749067?s=96&u=ae6aa8930f5ccae7999a9669697fba835a002b0a&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "ryan4yin": {
+      "repo": "https://github.com/ryan4yin/nix-config",
+      "stars": 2143,
+      "pushedAt": "2026-12-17T00:38:12Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/22363274?s=96&u=daa3405e66b1c6ac908bb46e558e2aa744388220&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "ryanb": {
+      "repo": "https://github.com/ryanb/dotfiles",
+      "stars": 2405,
+      "pushedAt": "2026-12-01T20:15:11Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/161?s=96&u=5c6c8b750e2959344c0fb98421aea064bf48038e&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "sobolevn": {
+      "repo": "https://github.com/sobolevn/dotfiles",
+      "stars": 995,
+      "pushedAt": "2026-10-31T11:26:07Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/4660275?s=96&u=42e203a9264267ffda774112d4edabc153981c9f&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "sylvanfranklin": {
+      "repo": "https://github.com/SylvanFranklin/.config",
+      "stars": 462,
+      "pushedAt": "2026-12-16T23:15:23Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/103258778?s=96&u=4ce859021a5d39482c571afe883760f982a201f1&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "thoughtbot": {
+      "repo": "https://github.com/thoughtbot/dotfiles",
+      "stars": 8176,
+      "pushedAt": "2026-09-03T11:30:55Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/6183?s=96&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "tpope": {
+      "repo": "https://github.com/tpope/dotfiles",
+      "stars": 621,
+      "pushedAt": "2023-02-25T19:17:39Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/378?s=96&u=5f1fc09a7c183450db7536ddaf3a2c6c25f0986f&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "typecraft-dev": {
+      "repo": "https://github.com/typecraft-dev/dotfiles",
+      "stars": 1479,
+      "pushedAt": "2026-11-12T21:39:05Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/158004072?s=96&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "webpro": {
+      "repo": "https://github.com/webpro/dotfiles",
+      "stars": 1254,
+      "pushedAt": "2026-11-23T04:41:27Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/456426?s=96&u=1d914b43a4f4e21e13d9e97ae4760f8bf41e0c89&v=4",
+      "addedAt": "2026-12-06"
+    },
+    "wesbos": {
+      "repo": "https://github.com/wesbos/dotfiles",
+      "stars": 1296,
+      "pushedAt": "2026-03-11T19:18:36Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/176013?s=96&u=1d436e62dc32dbbf1bfefb4d658cd67553154c42&v=4",
+      "addedAt": "2026-12-03"
+    },
+    "wincent": {
+      "repo": "https://github.com/wincent/wincent",
+      "stars": 1201,
+      "pushedAt": "2026-12-17T13:19:58Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/7074?s=96&u=393767c2ec38219ad47d82f5dbeb5028f5be4835&v=4",
+      "addedAt": "2026-12-05"
+    },
+    "xero": {
+      "repo": "https://github.com/xero/dotfiles",
+      "stars": 2403,
+      "pushedAt": "2026-12-16T19:48:11Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/227907?s=96&u=d9107b4d504dc7aa3e787a6d180f16652696dacf&v=4",
+      "addedAt": "2026-12-09"
+    },
+    "yutkat": {
+      "repo": "https://github.com/yutkat/dotfiles",
+      "stars": 1008,
+      "pushedAt": "2026-12-16T08:18:12Z",
+      "archived": false,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8683947?s=96&u=c9e8629a2414157cdf3c7a9f354a4c457daf3b5f&v=4",
+      "addedAt": "2026-12-06"
+    }
+  }
+}

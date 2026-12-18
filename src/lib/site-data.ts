@@ -8,6 +8,9 @@ import { resolve } from 'node:path';
 import type { Catalog, Entry } from '../schema.ts';
 import { loadDataset, type LoadedEntry } from './data.ts';
 import { loadDetected, resolveSetup, type DetectedFile } from './detected.ts';
+import { mapLimit } from './links.ts';
+import { compareBy, DEFAULT_SORT, type SortKey } from './sort.ts';
+import { loadStats, type StatsFile } from './stats.ts';
 
 /** Tool and OS pages with fewer setups are noindex and left out of the sitemap (website-ux.md section 3). */
 export const INDEX_THRESHOLD = 3;
@@ -68,7 +71,18 @@ export interface SiteEntry {
   tools: string[];
   os: string[];
   links: EntryLink[];
+  /** From data/stats.json; undefined for repos without stats (other hosts, or not fetched yet). */
+  stars?: number;
+  /** Last push, ISO date-time. */
+  pushedAt?: string;
+  /** Date added to the list, ISO date. */
+  addedAt?: string;
+  archived: boolean;
+  /** GitHub avatar URL, downloaded at build (never shown directly). */
+  avatarUrl?: string;
 }
+
+export { DEFAULT_SORT, SORTS, type SortKey } from './sort.ts';
 
 export interface Count {
   slug: string;
@@ -111,6 +125,13 @@ export interface SiteData {
   os: Map<string, SiteOs>;
   /** Categories with at least one tool in use, in CATEGORY_ORDER. */
   categories: SiteCategory[];
+  /** When the stats were fetched, ISO date ("updated 3 weeks ago" is relative to it). */
+  statsDate?: string;
+}
+
+/** A copy of the list in the given order. */
+export function sortEntries(entries: readonly SiteEntry[], key: SortKey): SiteEntry[] {
+  return [...entries].sort(compareBy(key));
 }
 
 const byCountThenName = (names: (slug: string) => string) => (a: Count, b: Count) =>
@@ -134,7 +155,7 @@ function entryLinks(entry: Entry): EntryLink[] {
 }
 
 /** Builds the site's view of the data. Pure: no I/O, so it's unit tested directly. */
-export function buildSiteData(catalog: Catalog, loaded: LoadedEntry[], detected: DetectedFile): SiteData {
+export function buildSiteData(catalog: Catalog, loaded: LoadedEntry[], detected: DetectedFile, stats?: StatsFile): SiteData {
   const toolName = (slug: string) => catalog.tools[slug]?.name ?? slug;
   const categoryRank = new Map<string, number>(CATEGORY_ORDER.map((slug, i) => [slug, i]));
   const rankOf = (tool: string) =>
@@ -154,23 +175,28 @@ export function buildSiteData(catalog: Catalog, loaded: LoadedEntry[], detected:
     (toolCounts.get(b) ?? 0) - (toolCounts.get(a) ?? 0) ||
     toolName(a).localeCompare(toolName(b), 'en', { sensitivity: 'base' });
 
-  const entries: SiteEntry[] = setups
-    .map(({ slug, entry, setup }) => {
-      const url = new URL(entry.repo);
-      return {
-        slug,
-        name: entry.name,
-        repo: entry.repo,
-        repoHost: url.host,
-        repoPath: url.pathname.replace(/^\/|\/$/g, ''),
-        description: entry.description,
-        tags: entry.tags ?? [],
-        tools: [...setup.tools].sort(cardOrder),
-        os: setup.os,
-        links: entryLinks(entry),
-      };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  const entries: SiteEntry[] = setups.map(({ slug, entry, setup }) => {
+    const url = new URL(entry.repo);
+    // Stats recorded for a different repo URL (the entry moved) are stale: ignore them.
+    const s = stats?.entries[slug]?.repo === entry.repo ? stats.entries[slug] : undefined;
+    return {
+      slug,
+      name: entry.name,
+      repo: entry.repo,
+      repoHost: url.host,
+      repoPath: url.pathname.replace(/^\/|\/$/g, ''),
+      description: entry.description,
+      tags: entry.tags ?? [],
+      tools: [...setup.tools].sort(cardOrder),
+      os: setup.os,
+      links: entryLinks(entry),
+      stars: s?.stars,
+      pushedAt: s?.pushedAt,
+      addedAt: s?.addedAt,
+      archived: s?.archived ?? false,
+      avatarUrl: s?.avatarUrl,
+    };
+  });
 
   const tools = new Map<string, SiteTool>();
   for (const [slug, count] of toolCounts) {
@@ -210,22 +236,67 @@ export function buildSiteData(catalog: Catalog, loaded: LoadedEntry[], detected:
     }))
     .filter((category) => category.tools.length > 0);
 
-  return { entries, tools, os, categories };
+  return { entries: sortEntries(entries, DEFAULT_SORT), tools, os, categories, statsDate: stats?.fetchedAt };
+}
+
+/**
+ * Drops avatars GitHub doesn't serve as an image right now (a deleted
+ * account, an outage), so their cards show a placeholder. Astro downloads
+ * avatars after the pages render, where a failure would fail the whole build.
+ */
+async function verifyAvatars(entries: SiteEntry[]): Promise<void> {
+  await mapLimit(
+    entries.filter((e) => e.avatarUrl),
+    8,
+    async (entry) => {
+      const check = async () => {
+        const response = await fetch(entry.avatarUrl!, {
+          method: 'HEAD',
+          redirect: 'manual',
+          signal: AbortSignal.timeout(10_000),
+        });
+        const type = response.headers.get('content-type') ?? '';
+        if (response.status !== 200 || !type.startsWith('image/')) throw new Error(`${response.status} ${type}`);
+      };
+      try {
+        // One retry after a short pause, so a network blip doesn't cost an avatar.
+        await check().catch(async () => {
+          await new Promise((done) => setTimeout(done, 1000));
+          await check();
+        });
+      } catch (error) {
+        console.warn(`Avatar for ${entry.slug} unavailable, showing a placeholder: ${error instanceof Error ? error.message : error}`);
+        entry.avatarUrl = undefined;
+      }
+    },
+  );
 }
 
 let cached: Promise<SiteData> | undefined;
 
-/** Loads data/ once per build. Throws on invalid data, so a broken entry fails the build. */
-export function loadSiteData(dataDir = resolve('data')): Promise<SiteData> {
-  cached ??= (async () => {
-    const [{ catalog, entries, problems }, detected] = await Promise.all([loadDataset(dataDir), loadDetected(dataDir)]);
-    if (!catalog || problems.length > 0) {
-      const lines = problems.map((p) => `  ${p.file}: ${p.message}`).join('\n');
-      throw new Error(`Invalid data, run \`npm run validate\` for details:\n${lines}`);
-    }
-    return buildSiteData(catalog, entries, detected);
-  })();
+/**
+ * Loads data/ once per build. Throws on invalid data, so a broken entry fails
+ * the build. `verifyAvatars: false` skips the network check (unit tests).
+ */
+export function loadSiteData(dataDir = resolve('data'), options: { verifyAvatars?: boolean } = {}): Promise<SiteData> {
+  if (options.verifyAvatars === false) return loadOnce(dataDir, false);
+  cached ??= loadOnce(dataDir, true);
   return cached;
+}
+
+async function loadOnce(dataDir: string, checkAvatars: boolean): Promise<SiteData> {
+  const [{ catalog, entries, problems }, detected, stats] = await Promise.all([
+    loadDataset(dataDir),
+    loadDetected(dataDir),
+    loadStats(dataDir),
+  ]);
+  if (!catalog || problems.length > 0) {
+    const lines = problems.map((p) => `  ${p.file}: ${p.message}`).join('\n');
+    throw new Error(`Invalid data, run \`npm run validate\` for details:\n${lines}`);
+  }
+  const data = buildSiteData(catalog, entries, detected, stats);
+  if (checkAvatars) await verifyAvatars(data.entries);
+  return data;
 }
 
 /** Setups that configure a tool, or run on an OS, in the default order. */

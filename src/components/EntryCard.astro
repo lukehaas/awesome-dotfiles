@@ -1,7 +1,12 @@
 ---
 // One setup. There are no entry pages: the card carries everything we know
 // and its name links to the repo. id={slug} makes /#slug a shareable anchor.
+import { getImage } from 'astro:assets';
+import { compactNumber, timeAgo } from '../lib/format.ts';
 import { CARD_TOOL_LIMIT, loadSiteData, type SiteEntry } from '../lib/site-data.ts';
+
+/** Avatar display size in CSS px; the 2x version covers high-density screens. */
+const AVATAR_SIZE = 48;
 
 interface Props {
   entry: SiteEntry;
@@ -25,15 +30,61 @@ if (highlight && entry.tools.includes(highlight) && !visible.includes(highlight)
 const hidden = entry.tools.filter((t) => !visible.includes(t));
 const repoLabel = entry.repoHost === 'github.com' ? entry.repoPath : `${entry.repoHost}/${entry.repoPath}`;
 const nameId = `${entry.slug}-name`;
+
+// The avatar is downloaded and resized at build and served from our domain.
+const avatar = entry.avatarUrl
+  ? await getImage({
+      src: entry.avatarUrl,
+      width: AVATAR_SIZE,
+      height: AVATAR_SIZE,
+      densities: [1, 2],
+      format: 'webp',
+    })
+  : undefined;
+const initial = entry.name.trim().charAt(0).toUpperCase();
+const hasStats = entry.stars !== undefined || entry.archived;
 ---
 
-<li class="entry" id={entry.slug} data-tools={entry.tools.join(' ')} data-os={entry.os.join(' ')}>
+<li
+  class="entry"
+  id={entry.slug}
+  data-tools={entry.tools.join(' ')}
+  data-os={entry.os.join(' ')}
+  data-stars={entry.stars}
+  data-updated={entry.pushedAt}
+  data-added={entry.addedAt}
+>
   <article aria-labelledby={nameId}>
     <header>
-      <h3 id={nameId} data-search><a href={entry.repo}>{entry.name}</a></h3>
+      {
+        avatar ? (
+          <img
+            class="avatar"
+            src={avatar.src}
+            srcset={avatar.srcSet.attribute}
+            width={AVATAR_SIZE}
+            height={AVATAR_SIZE}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <span class="avatar placeholder" aria-hidden="true">
+            {initial}
+          </span>
+        )
+      }
+      <div class="who">
+        <h3 id={nameId} data-search><a href={entry.repo}>{entry.name}</a></h3>
+        <p class="repo" data-search>
+          {/* Same link as the name: a bigger target for pointers, kept out of tab and screen reader order. */}
+          <a href={entry.repo} tabindex="-1" aria-hidden="true">
+            {repoLabel}
+          </a>
+        </p>
+      </div>
       <a class="permalink" href={`#${entry.slug}`} aria-label={`Link to ${entry.name}'s setup on this page`}>#</a>
     </header>
-    <p class="repo" data-search>{repoLabel}</p>
     <p class="description" data-search>{entry.description}</p>
 
     {
@@ -87,14 +138,33 @@ const nameId = `${entry.slug}-name`;
     }
 
     {
-      entry.links.length > 0 && (
-        <ul class="links plain" aria-label={`${entry.name} elsewhere`}>
-          {entry.links.map((link) => (
-            <li>
-              <a href={link.url}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
+      (hasStats || entry.links.length > 0) && (
+        <div class="meta">
+          {hasStats && (
+            <p class="stats">
+              {entry.stars !== undefined && (
+                <span title={`${entry.stars.toLocaleString('en')} stars on GitHub`}>
+                  {compactNumber(entry.stars)} {entry.stars === 1 ? 'star' : 'stars'}
+                </span>
+              )}
+              {entry.pushedAt && data.statsDate && (
+                <span>
+                  updated <time datetime={entry.pushedAt}>{timeAgo(entry.pushedAt, data.statsDate)}</time>
+                </span>
+              )}
+              {entry.archived && <span class="archived">Archived</span>}
+            </p>
+          )}
+          {entry.links.length > 0 && (
+            <ul class="links plain" aria-label={`${entry.name} elsewhere`}>
+              {entry.links.map((link) => (
+                <li>
+                  <a href={link.url}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )
     }
   </article>
@@ -119,9 +189,47 @@ const nameId = `${entry.slug}-name`;
 
   header {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-2);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .avatar {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .who {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .permalink {
+    align-self: flex-start;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .archived {
+    padding: 0 var(--space-2);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
   }
 
   h3 a {
@@ -148,8 +256,20 @@ const nameId = `${entry.slug}-name`;
     outline: 2px solid var(--ink);
   }
 
+  .repo a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .repo a:hover {
+    text-decoration: underline;
+  }
+
   .repo {
-    margin: calc(-1 * var(--space-2)) 0 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--muted);
     font-family: var(--font-code);
     font-size: var(--text-sm);
@@ -214,7 +334,10 @@ const nameId = `${entry.slug}-name`;
     content: '#';
   }
 
-  .links {
+  /* Stats and links sit at the bottom, so they line up across a row of cards. */
+  .meta {
+    display: grid;
+    gap: var(--space-2);
     margin-top: auto;
     padding-top: var(--space-2);
   }
