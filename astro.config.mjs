@@ -18,7 +18,9 @@ export default defineConfig({
   // Pages are served without a trailing slash (/about): about.html, which
   // Cloudflare serves at /about. Links, canonical URLs and the sitemap match.
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // Stylesheets inlined: the site's CSS is small, and it saves render-blocking
+  // requests (Lighthouse, 2026-12-18). The CSP allows inline styles.
+  build: { format: 'file', inlineStylesheets: 'always' },
   // Never inline scripts (or anything else) into the HTML: the CSP allows
   // scripts only from our own files (public/_headers).
   vite: { build: { assetsInlineLimit: 0 } },

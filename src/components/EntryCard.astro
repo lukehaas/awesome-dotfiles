@@ -171,11 +171,11 @@ const hasStats = entry.stars !== undefined || entry.archived;
 </li>
 
 <style>
-  .entry {
-    /* Off-screen cards cost little to render, even with hundreds in the page. */
-    content-visibility: auto;
-    contain-intrinsic-size: auto 16rem;
-  }
+  /*
+   * No content-visibility: auto here. Its placeholder height made taller cards
+   * overlap the next one until rendered (axe flagged obscured links, 2026-12-18),
+   * and under the page budget (src/lib/budget.ts) rendering every card is cheap.
+   */
 
   article {
     display: flex;
@@ -285,8 +285,15 @@ const hasStats = entry.stars !== undefined || entry.archived;
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-2);
+    gap: var(--space-1) var(--space-4);
     font-size: var(--text-sm);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--target-min);
+    min-height: var(--target-min);
   }
 
   .os li {

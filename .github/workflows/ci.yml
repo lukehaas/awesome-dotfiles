@@ -29,3 +29,5 @@ jobs:
       - name: Validate data (offline; links are checked by the validate workflow)
         run: npm run validate -- --offline
       - run: npm run build
+      - name: Page size budget
+        run: npm run budget
