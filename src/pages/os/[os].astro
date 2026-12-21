@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import EntryList from '../../components/EntryList.astro';
 import Filters from '../../components/Filters.astro';
+import PromptHeading from '../../components/PromptHeading.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
 import { entriesWith, loadSiteData, type SiteOs } from '../../lib/site-data.ts';
 import { plural } from '../../lib/format.ts';
@@ -39,8 +40,10 @@ const setups = plural(os.count, 'setup');
 >
   <main>
     <header class="intro">
-      <p class="crumbs"><a href="/tools#os">Operating systems</a></p>
-      <h1>{os.name} dotfiles</h1>
+      <p class="crumbs">
+        <a href="/">~</a>/<a href="/tools#os">os</a>/<span aria-current="page">{os.slug}</span>
+      </p>
+      <PromptHeading>{os.name} dotfiles</PromptHeading>
       <p>{setups} in the collection {os.count === 1 ? 'runs' : 'run'} on {os.name}.</p>
     </header>
 
@@ -73,13 +76,17 @@ const setups = plural(os.count, 'setup');
   }
 
   .intro .crumbs {
-    margin: 0 0 var(--space-2);
+    margin: 0 0 var(--space-3);
     color: var(--muted);
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
+  }
+
+  .crumbs a {
+    color: var(--blue);
   }
 
   h2 {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
   }
 
   section :global(.filters) {

@@ -3,6 +3,8 @@
 // Also the no-JS way into filtering: each tool and OS has its own page.
 import Base from '../../layouts/Base.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
+import PromptHeading from '../../components/PromptHeading.astro';
+import { categoryStyle } from '../../lib/categories.ts';
 import { loadSiteData } from '../../lib/site-data.ts';
 import { plural } from '../../lib/format.ts';
 
@@ -16,7 +18,7 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
 >
   <main>
     <header class="intro">
-      <h1>Dotfiles by tool</h1>
+      <PromptHeading>Dotfiles by tool</PromptHeading>
       <p>
         {plural(data.tools.size, 'tool')} configured across {plural(data.entries.length, 'setup')}. Each tool has a page with
         every setup that configures it.
@@ -27,7 +29,7 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
       <ul class="plain">
         {
           data.categories.map((c) => (
-            <li>
+            <li data-group={categoryStyle(c.slug).group}>
               <a href={`#${c.slug}`}>{c.name}</a>
             </li>
           ))
@@ -50,7 +52,7 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
 
     {
       data.categories.map((category) => (
-        <section aria-labelledby={category.slug}>
+        <section aria-labelledby={category.slug} data-group={categoryStyle(category.slug).group}>
           <h2 id={category.slug}>{category.name}</h2>
           <ToolCounts items={countsFor(category.tools)} label={category.name} />
         </section>
@@ -75,14 +77,26 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
   }
 
   h2 {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
     scroll-margin-top: var(--space-4);
+  }
+
+  section[data-group] h2 {
+    color: var(--group);
   }
 
   .jump ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    color: var(--group, var(--ink));
   }
 
   .os {

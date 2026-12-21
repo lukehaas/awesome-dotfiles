@@ -1,5 +1,7 @@
 ---
-// Tools as links to their pages, each with a setup count.
+// Tools as links to their pages, each with a setup count, coloured by the
+// tool's category group like the keys of a card's fetch readout.
+import { categoryStyle } from '../lib/categories.ts';
 import { loadSiteData, type Count } from '../lib/site-data.ts';
 import { plural } from '../lib/format.ts';
 
@@ -13,17 +15,20 @@ interface Props {
 
 const { items, label, unit = 'setup' } = Astro.props;
 const data = await loadSiteData();
+const group = (slug: string) => categoryStyle(data.tools.get(slug)?.primary ?? 'cli').group;
 ---
 
 <ul class="tool-counts plain" aria-label={label}>
   {
     items.map(({ slug, count }) => (
-      <li>
-        <a href={`/tools/${slug}`}>{data.tools.get(slug)?.name ?? slug}</a>
-        <span class="count" title={plural(count, unit)}>
-          {count}
-          <span class="visually-hidden"> {plural(count, unit).replace(/^\d+ /, '')}</span>
-        </span>
+      <li data-group={group(slug)}>
+        <a href={`/tools/${slug}`}>
+          <span class="name">{data.tools.get(slug)?.name ?? slug}</span>
+          <span class="count" title={plural(count, unit)}>
+            {count}
+            <span class="visually-hidden"> {plural(count, unit).replace(/^\d+ /, '')}</span>
+          </span>
+        </a>
       </li>
     ))
   }
@@ -33,23 +38,29 @@ const data = await loadSiteData();
   .tool-counts {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3);
-    background: var(--surface);
-    border-radius: var(--radius);
+    gap: var(--space-1) var(--space-2);
+    margin-left: -1ch;
   }
 
   a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1ch;
+    min-height: var(--target-min);
+    padding: 0 1ch;
+    border-radius: 2px;
     text-decoration: none;
   }
 
+  .name {
+    color: var(--group, var(--ink));
+  }
+
   a:hover {
+    background: var(--raised);
+  }
+
+  a:hover .name {
     text-decoration: underline;
   }
 

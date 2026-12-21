@@ -9,7 +9,7 @@
  *   [data-suggestions] with [data-suggestion-list] under the search box
  * - select[data-sort] with the keys of SORTS
  * - ul[data-filter-list] > li.entry[data-tools][data-os][data-stars][data-updated][data-added],
- *   text to search in [data-search], the name in h3, tools as li[data-tool]
+ *   text to search in [data-search], the name in h3, tools as [data-tool] links
  */
 import {
   applyFilters,
@@ -180,7 +180,7 @@ export function initFilters(): void {
       input.disabled = !input.checked && count === 0;
     }
 
-    for (const li of list.querySelectorAll<HTMLElement>('li[data-tool]')) {
+    for (const li of list.querySelectorAll<HTMLElement>('[data-tool]')) {
       li.classList.toggle('selected', selectedTools.has(li.dataset.tool ?? ''));
     }
 

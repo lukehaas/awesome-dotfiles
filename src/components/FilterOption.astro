@@ -1,0 +1,94 @@
+---
+// One filter checkbox, drawn as "[ ] Neovim 36" / "[x] Neovim 36". The real
+// checkbox stays in the page (visually hidden), so the label, keyboard and
+// screen readers work as usual; the island updates [data-count].
+import type { Group } from '../lib/categories.ts';
+
+interface Props {
+  name: 'tool' | 'os';
+  value: string;
+  label: string;
+  count: number;
+  /** Colour group for tools (by primary category). */
+  group?: Group;
+}
+
+const { name, value, label, count, group } = Astro.props;
+---
+
+<label class="option" data-group={group}>
+  <input type="checkbox" name={name} value={value} data-name={label} />
+  <span class="box" aria-hidden="true"></span>
+  <span class="name">{label}</span>
+  <span class="count">
+    <span data-count>{count}</span>
+    <span class="visually-hidden"> setups</span>
+  </span>
+</label>
+
+<style>
+  .option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75ch;
+    min-height: var(--target-min);
+    padding: 0 0.75ch;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .box::before {
+    content: '[ ]';
+    color: var(--group, var(--muted));
+    white-space: pre;
+  }
+
+  .option:has(input:checked) .box::before {
+    content: '[x]';
+  }
+
+  .option:has(input:checked) .name {
+    color: var(--group, var(--accent));
+    font-weight: 700;
+  }
+
+  .option:hover {
+    background: var(--raised);
+  }
+
+  .option:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Choices that would empty the list. */
+  .option:has(input:disabled) {
+    color: var(--surface2);
+    cursor: default;
+  }
+
+  .option:has(input:disabled):hover {
+    background: none;
+  }
+
+  .option:has(input:disabled) .box::before,
+  .option:has(input:disabled) .count {
+    color: var(--surface2);
+  }
+</style>

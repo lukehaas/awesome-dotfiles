@@ -14,8 +14,8 @@ import { loadStats, type StatsFile } from './stats.ts';
 
 /** Tool and OS pages with fewer setups are noindex and left out of the sitemap (website-ux.md section 3). */
 export const INDEX_THRESHOLD = 3;
-/** Tools listed on a card before the rest go behind "+N more". */
-export const CARD_TOOL_LIMIT = 12;
+/** Category rows in a card's fetch readout before the rest fold under "More". */
+export const FETCH_ROW_LIMIT = 6;
 /** "Often used with" tools on a tool page. */
 export const RELATED_TOOL_LIMIT = 8;
 
@@ -93,6 +93,8 @@ export interface SiteTool {
   slug: string;
   name: string;
   categories: string[];
+  /** The tool's first category in CATEGORY_ORDER: its row on cards and its colour. */
+  primary: string;
   /** Setups that configure this tool. */
   count: number;
   indexed: boolean;
@@ -208,10 +210,12 @@ export function buildSiteData(catalog: Catalog, loaded: LoadedEntry[], detected:
       tally(os, setup.os);
     }
     const tool = catalog.tools[slug];
+    const categories = tool?.categories ?? [];
     tools.set(slug, {
       slug,
       name: toolName(slug),
-      categories: tool?.categories ?? [],
+      categories,
+      primary: [...categories].sort((a, b) => (categoryRank.get(a) ?? 99) - (categoryRank.get(b) ?? 99))[0] ?? 'cli',
       count,
       indexed: count >= INDEX_THRESHOLD,
       related: toCounts(related).sort(byCountThenName(toolName)).slice(0, RELATED_TOOL_LIMIT),
@@ -297,6 +301,35 @@ async function loadOnce(dataDir: string, checkAvatars: boolean): Promise<SiteDat
   const data = buildSiteData(catalog, entries, detected, stats);
   if (checkAvatars) await verifyAvatars(data.entries);
   return data;
+}
+
+export interface FetchRow {
+  category: string;
+  tools: string[];
+}
+
+/**
+ * A card's tools as fetch-readout rows, one per primary category, in card
+ * order. The first FETCH_ROW_LIMIT rows show; the rest fold under "More". The
+ * row holding `highlight` (a tool page's tool) always shows. A fold that would
+ * hide a single tool shows it instead.
+ */
+export function fetchRows(
+  entry: Pick<SiteEntry, 'tools'>,
+  tools: ReadonlyMap<string, Pick<SiteTool, 'primary'>>,
+  highlight?: string,
+): { shown: FetchRow[]; more: FetchRow[] } {
+  const rows: FetchRow[] = [];
+  for (const tool of entry.tools) {
+    const category = tools.get(tool)?.primary ?? 'cli';
+    const row = rows.find((r) => r.category === category);
+    if (row) row.tools.push(tool);
+    else rows.push({ category, tools: [tool] });
+  }
+  const shown = rows.filter((row, i) => i < FETCH_ROW_LIMIT || (highlight !== undefined && row.tools.includes(highlight)));
+  const more = rows.filter((row) => !shown.includes(row));
+  if (more.reduce((n, row) => n + row.tools.length, 0) <= 1) return { shown: rows, more: [] };
+  return { shown, more };
 }
 
 /** Setups that configure a tool, or run on an OS, in the default order. */

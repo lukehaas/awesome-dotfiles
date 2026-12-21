@@ -20,6 +20,7 @@ const { entries, highlight } = Astro.props;
   .entries {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
-    gap: var(--space-4);
+    /* Extra row gap: pane titles sit on the top border. */
+    gap: var(--space-8) var(--space-4);
   }
 </style>

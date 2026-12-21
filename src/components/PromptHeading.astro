@@ -1,0 +1,42 @@
+---
+// A page's H1 drawn as a shell prompt: "❯ Find dotfiles by the tools you use▌".
+// The cursor blinks a few times on load and then rests: the site's only motion
+// (static with reduced motion, see Base.astro). Glyph and cursor are hidden from
+// screen readers.
+---
+
+<h1 class="prompt-heading">
+  <span class="glyph" aria-hidden="true">❯</span>
+  <span class="text"><slot /><span class="cursor" aria-hidden="true"></span></span>
+</h1>
+
+<style>
+  .prompt-heading {
+    display: flex;
+    gap: 1ch;
+  }
+
+  /* Departure Mono has no ❯, so the glyph uses the text face. */
+  .glyph {
+    flex: none;
+    color: var(--accent);
+    font-family: var(--font-text);
+    font-weight: 700;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.9em;
+    margin-left: 0.25ch;
+    vertical-align: -0.08em;
+    background: var(--ink);
+    animation: blink 1.1s steps(1, end) 4;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

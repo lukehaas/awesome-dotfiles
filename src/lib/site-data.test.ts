@@ -5,7 +5,7 @@ import { CATALOG, REAL_CATALOG } from '../test/fixtures.ts';
 import type { LoadedEntry } from './data.ts';
 import type { DetectedFile } from './detected.ts';
 import type { StatsFile } from './stats.ts';
-import { buildSiteData, CATEGORY_ORDER, entriesWith, INDEX_THRESHOLD, loadSiteData, sortEntries } from './site-data.ts';
+import { buildSiteData, CATEGORY_ORDER, entriesWith, fetchRows, INDEX_THRESHOLD, loadSiteData, sortEntries } from './site-data.ts';
 
 const entry = (slug: string, fields: Partial<Entry> = {}): LoadedEntry => ({
   slug,
@@ -163,4 +163,55 @@ test('sortEntries: updated, added, name; missing values last', () => {
   assert.deepEqual(order('added'), ['b', 'a', 'c']);
   assert.deepEqual(order('name'), ['a', 'b', 'c']);
   assert.deepEqual(order('stars'), ['b', 'a', 'c']);
+});
+
+test('tools: primary category is the first in CATEGORY_ORDER', () => {
+  const data = buildSiteData(CATALOG, [entry('a')], detected({ a: { tools: ['zsh', 'neovim', 'stow'] } }));
+  assert.equal(data.tools.get('neovim')?.primary, 'editor');
+  assert.equal(data.tools.get('stow')?.primary, 'dotfiles-manager');
+});
+
+test('fetchRows: one row per primary category in card order; fold after the limit; highlight always shown', () => {
+  const primary = (category: string) => ({ primary: category });
+  const tools = new Map(
+    [
+      ['nvim', 'editor'],
+      ['vim', 'editor'],
+      ['zsh', 'shell'],
+      ['kitty', 'terminal'],
+      ['tmux', 'multiplexer'],
+      ['niri', 'window-management'],
+      ['waybar', 'status-bar'],
+      ['git', 'git'],
+      ['bat', 'cli'],
+      ['eza', 'cli'],
+    ].map(([slug, category]) => [slug!, primary(category!)]),
+  );
+  const entry = { tools: ['nvim', 'vim', 'zsh', 'kitty', 'tmux', 'niri', 'waybar', 'git', 'bat', 'eza'] };
+  const { shown, more } = fetchRows(entry, tools);
+  assert.deepEqual(
+    shown.map((r) => r.category),
+    ['editor', 'shell', 'terminal', 'multiplexer', 'window-management', 'status-bar'],
+  );
+  assert.deepEqual(shown[0]?.tools, ['nvim', 'vim']);
+  assert.deepEqual(
+    more.map((r) => [r.category, r.tools]),
+    [
+      ['git', ['git']],
+      ['cli', ['bat', 'eza']],
+    ],
+  );
+  // On the bat page, the CLI row shows.
+  const onBat = fetchRows(entry, tools, 'bat');
+  assert.ok(onBat.shown.some((r) => r.tools.includes('bat')));
+  // That leaves only Git folded, a single tool, so it shows too.
+  assert.deepEqual(onBat.more, []);
+  assert.ok(onBat.shown.some((r) => r.tools.includes('git')));
+});
+
+test('fetchRows: a fold that would hide one tool shows it', () => {
+  const tools = new Map(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((t, i) => [t, { primary: `cat${i}` }]));
+  const { shown, more } = fetchRows({ tools: ['a', 'b', 'c', 'd', 'e', 'f', 'g'] }, tools);
+  assert.equal(shown.length, 7);
+  assert.equal(more.length, 0);
 });

@@ -1,6 +1,7 @@
 ---
 // A plain text page (about, privacy, 404): heading and prose.
 import Base from './Base.astro';
+import PromptHeading from '../components/PromptHeading.astro';
 
 interface Props {
   heading: string;
@@ -15,7 +16,7 @@ const { heading, description, title = heading, indexed } = Astro.props;
 
 <Base title={`${title} - dotfiles.computer`} description={description} indexed={indexed}>
   <main class="prose">
-    <h1>{heading}</h1>
+    <PromptHeading>{heading}</PromptHeading>
     <slot />
   </main>
 </Base>
@@ -25,7 +26,7 @@ const { heading, description, title = heading, indexed } = Astro.props;
     max-width: var(--text-max);
   }
 
-  h1 {
+  .prose > :global(h1) {
     margin-bottom: var(--space-6);
   }
 

@@ -1,9 +1,10 @@
 ---
-// Shared document shell: head tags, site header and footer, and the design tokens.
-//
-// WIREFRAME: greyscale and system fonts on purpose. The visual design pass
-// replaces the tokens in :root and adds detail; structure stays.
+// Shared document shell: head tags, the tmux-style status bar, the footer, and
+// the design tokens (visual-design.md): Catppuccin Mocha, dark only, Monaspace
+// Argon for text and Departure Mono for display.
+import { Font } from 'astro:assets';
 import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
+import { GROUPS } from '../lib/categories.ts';
 
 interface Props {
   title: string;
@@ -18,12 +19,15 @@ const { title, description, indexed = true } = Astro.props;
 const path = Astro.url.pathname.replace(/(index)?\.html$/, '');
 const canonical = new URL(path, Astro.site);
 
+// Pages as tmux windows: "1:setups". The number is decoration, hidden from screen readers.
 const nav = [
-  { href: '/', label: 'Setups' },
-  { href: '/tools', label: 'Tools' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'setups' },
+  { href: '/tools', label: 'tools' },
+  { href: '/about', label: 'about' },
 ];
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+// One rule per colour group: [data-group="editor"] { --group: var(--c-editor) }.
+const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}`).join('');
 ---
 
 <!doctype html>
@@ -36,65 +40,109 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#181825" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {indexed && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
+    <Font cssVariable="--font-argon" preload />
+    <Font cssVariable="--font-departure" preload />
+    <style is:inline set:html={groupRules}></style>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header class="site-header">
-      <a class="site-name" href="/">dotfiles.computer</a>
+    <header class="statusbar">
+      <a class="session" href="/">dotfiles.computer</a>
       <nav aria-label="Main">
-        <ul>
+        <ul class="windows">
           {
-            nav.map(({ href, label }) => (
+            nav.map(({ href, label }, i) => (
               <li>
                 <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                  <span class="index" aria-hidden="true">
+                    {i + 1}:
+                  </span>
                   {label}
+                  <span class="flag" aria-hidden="true">
+                    {isCurrent(href) ? '*' : ''}
+                  </span>
                 </a>
               </li>
             ))
           }
-          <li><a href={CONTRIBUTING_URL}>Add your dotfiles</a></li>
         </ul>
       </nav>
+      <a class="add" href={CONTRIBUTING_URL}><span>+ add<span class="long"> your dotfiles</span></span></a>
     </header>
-    <div id="content" class="content">
+    <div id="content" class="content" tabindex="-1">
       <slot />
     </div>
     <footer class="site-footer">
       <nav aria-label="Site">
         <ul>
-          <li><a href="/about">About</a></li>
-          <li><a href="/privacy">Privacy</a></li>
-          <li><a href={REPO_URL}>GitHub</a></li>
+          <li><a href="/about">about</a></li>
+          <li><a href="/privacy">privacy</a></li>
+          <li><a href={REPO_URL}>github</a></li>
         </ul>
       </nav>
-      <p>Code MIT, list and data CC0.</p>
+      <p>Code MIT, list and data CC0. Colours: <a href="https://catppuccin.com">Catppuccin</a> Mocha.</p>
     </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    /* Colour */
-    --bg: #ffffff;
-    --surface: #f3f3f3;
-    --ink: #1a1a1a;
-    --muted: #5c5c5c;
-    --line: #d4d4d4;
-    --mark: #e2e2e2;
-    --focus: #1a1a1a;
+    color-scheme: dark;
 
-    /* Type */
-    --font-text: system-ui, sans-serif;
-    --font-code: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-    --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lg: 1.25rem;
-    --text-xl: 1.75rem;
-    --text-2xl: 2.25rem;
+    /* Catppuccin Mocha (https://catppuccin.com/palette) */
+    --crust: #11111b;
+    --mantle: #181825;
+    --base: #1e1e2e;
+    --surface0: #313244;
+    --surface1: #45475a;
+    --surface2: #585b70;
+    --overlay2: #9399b2;
+    --subtext0: #a6adc8;
+    --text: #cdd6f4;
+    --mauve: #cba6f7;
+    --green: #a6e3a1;
+    --peach: #fab387;
+    --blue: #89b4fa;
+    --pink: #f5c2e7;
+    --red: #f38ba8;
+    --teal: #94e2d5;
+    --yellow: #f9e2af;
+    --lavender: #b4befe;
+
+    /* Roles */
+    --bg: var(--base);
+    --bar: var(--mantle);
+    --raised: var(--surface0);
+    --line: var(--surface1);
+    --line-strong: var(--surface2);
+    --ink: var(--text);
+    --muted: var(--subtext0);
+    --accent: var(--mauve);
+    --focus: var(--mauve);
+
+    /* Category colour groups (src/lib/categories.ts) */
+    --c-editor: var(--green);
+    --c-shell: var(--peach);
+    --c-terminal: var(--blue);
+    --c-desktop: var(--pink);
+    --c-git: var(--red);
+    --c-cli: var(--teal);
+    --c-ai: var(--yellow);
+    --c-setup: var(--lavender);
+
+    /* Type: Departure Mono is drawn on an 11px grid, so its sizes are multiples of 11px. */
+    --font-text: var(--font-argon), ui-monospace, monospace;
+    --font-display: var(--font-departure), ui-monospace, monospace;
+    --display-sm: 1.375rem;
+    --display-lg: 2.0625rem;
+    --text-sm: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.0625rem;
 
     /* Space and shape */
     --space-1: 0.25rem;
@@ -108,7 +156,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     /* Wide enough for four cards of --card-min across (plus gutters), never five. */
     --page-max: 90rem;
     --card-min: 20rem;
-    --text-max: 38rem;
+    --text-max: 42rem;
     --gutter: clamp(1rem, 4vw, 2.5rem);
     /* Smallest tap target for text links (WCAG 2.2 target size: 24px). */
     --target-min: 1.5rem;
@@ -125,7 +173,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     color: var(--ink);
     font-family: var(--font-text);
     font-size: 100%;
-    line-height: 1.5;
+    line-height: 1.6;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -134,47 +182,62 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     flex-direction: column;
     min-height: 100svh;
     margin: 0;
+    font-size: var(--text-base);
   }
 
-  .content {
-    flex: 1;
-    width: 100%;
-    max-width: var(--page-max);
-    margin: 0 auto;
-    padding: var(--space-8) var(--gutter) var(--space-12);
+  ::selection {
+    background: var(--accent);
+    color: var(--crust);
   }
 
   h1,
-  h2,
-  h3 {
-    line-height: 1.2;
+  h2 {
     margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.3;
   }
 
   h1 {
-    font-size: var(--text-2xl);
+    font-size: var(--display-sm);
   }
 
   h2 {
-    font-size: var(--text-xl);
+    font-size: var(--display-sm);
   }
 
   h3 {
-    font-size: var(--text-lg);
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.3;
+  }
+
+  @media (min-width: 48rem) {
+    h1 {
+      font-size: var(--display-lg);
+    }
   }
 
   a {
     color: inherit;
-    text-underline-offset: 0.2em;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
-  a:focus-visible,
-  summary:focus-visible,
-  input:focus-visible,
-  button:focus-visible,
-  select:focus-visible {
+  a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  /* The hidden attribute always wins over component display rules (the filter island relies on it). */
+  [hidden] {
+    display: none !important;
   }
 
   ul.plain {
@@ -192,11 +255,46 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     white-space: nowrap;
   }
 
+  /*
+   * A pane: a bordered box with a title set into its top border, like tmux,
+   * lazygit or btop panels. The title and meta sit on the page colour so they
+   * cut the border line.
+   */
+  .pane {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .pane-title,
+  .pane-meta {
+    position: absolute;
+    top: 0;
+    translate: 0 -50%;
+    max-width: calc(100% - 2 * var(--space-3));
+    margin: 0;
+    padding: 0 0.5ch;
+    background: var(--bg);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .pane-title {
+    left: var(--space-3);
+  }
+
+  .pane-meta {
+    right: var(--space-3);
+    color: var(--muted);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
@@ -208,16 +306,112 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     position: absolute;
     left: var(--space-2);
     top: -10rem;
+    z-index: 1;
     padding: var(--space-2) var(--space-4);
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--accent);
+    color: var(--crust);
   }
 
   .skip:focus {
     top: var(--space-2);
   }
 
-  .site-header,
+  /* The tmux status line. */
+  .statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    background: var(--bar);
+    font-size: var(--text-sm);
+  }
+
+  .statusbar a {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 var(--space-3);
+    text-decoration: none;
+  }
+
+  .session {
+    background: var(--accent);
+    color: var(--crust);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+  }
+
+  .session:hover {
+    background: var(--lavender);
+    color: var(--crust);
+  }
+
+  .windows {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .windows a {
+    color: var(--muted);
+  }
+
+  .windows a:hover {
+    color: var(--ink);
+  }
+
+  .windows a[aria-current='page'] {
+    background: var(--raised);
+    color: var(--accent);
+  }
+
+  .index {
+    color: var(--muted);
+  }
+
+  .flag {
+    min-width: 1ch;
+  }
+
+  .add {
+    margin-left: auto;
+    color: var(--green);
+  }
+
+  /* Narrow screens: session and "+ add" share the first line, windows the second. */
+  @media (max-width: 40rem) {
+    .add {
+      order: 1;
+    }
+
+    .statusbar nav {
+      order: 2;
+      flex-basis: 100%;
+    }
+
+    .add .long {
+      display: none;
+    }
+  }
+
+  .add:hover {
+    color: var(--crust);
+    background: var(--green);
+  }
+
+  .content {
+    flex: 1;
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-12);
+  }
+
+  .content:focus {
+    outline: none;
+  }
+
   .site-footer {
     display: flex;
     flex-wrap: wrap;
@@ -227,14 +421,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     width: 100%;
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: var(--space-4) var(--gutter);
-  }
-
-  .site-header {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .site-footer {
+    padding: var(--space-4) var(--gutter) var(--space-6);
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: var(--text-sm);
@@ -244,13 +431,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     margin: 0;
   }
 
-  .site-name {
-    font-family: var(--font-code);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  nav ul {
+  .site-footer ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-6);
@@ -259,15 +440,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     list-style: none;
   }
 
-  nav a {
+  .site-footer a {
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
-    text-decoration: none;
-  }
-
-  nav a:hover,
-  nav a[aria-current='page'] {
-    text-decoration: underline;
   }
 </style>

@@ -6,6 +6,7 @@
 import Base from '../layouts/Base.astro';
 import EntryList from '../components/EntryList.astro';
 import Filters from '../components/Filters.astro';
+import PromptHeading from '../components/PromptHeading.astro';
 import { plural } from '../lib/format.ts';
 import { loadSiteData } from '../lib/site-data.ts';
 
@@ -18,18 +19,20 @@ const total = data.entries.length;
   description={`A hand-picked collection of ${plural(total, 'dotfiles setup')}, searchable by the ${data.tools.size} tools they configure, from Neovim and tmux to Hyprland.`}
 >
   <main>
-    <h1>Find dotfiles by the tools you use</h1>
+    <PromptHeading>Find dotfiles by the tools you use</PromptHeading>
     <div class="list-tools">
       <Filters entries={data.entries} />
       <p class="browse"><a href="/tools">Browse all {data.tools.size} tools by category</a></p>
     </div>
+    {/* For heading navigation: cards are h3, so the list needs an h2. */}
+    <h2 class="visually-hidden">All setups</h2>
     <EntryList entries={data.entries} />
   </main>
 </Base>
 
 <style>
-  h1 {
-    margin-bottom: var(--space-4);
+  main > :global(h1) {
+    margin-bottom: var(--space-6);
   }
 
   .list-tools {

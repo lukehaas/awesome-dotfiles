@@ -6,6 +6,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import EntryList from '../../components/EntryList.astro';
 import Filters from '../../components/Filters.astro';
+import PromptHeading from '../../components/PromptHeading.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
 import { entriesWith, loadSiteData, type SiteTool } from '../../lib/site-data.ts';
 import { joinList, plural } from '../../lib/format.ts';
@@ -42,8 +43,10 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
 >
   <main>
     <header class="intro">
-      <p class="crumbs"><a href="/tools">Tools</a></p>
-      <h1>{tool.name} dotfiles</h1>
+      <p class="crumbs">
+        <a href="/">~</a>/<a href="/tools">tools</a>/<span aria-current="page">{tool.slug}</span>
+      </p>
+      <PromptHeading>{tool.name} dotfiles</PromptHeading>
       <p>{summary}</p>
       {
         categories.length > 0 && (
@@ -92,11 +95,16 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
   }
 
   .intro .crumbs {
-    margin: 0 0 var(--space-2);
+    margin: 0 0 var(--space-3);
     color: var(--muted);
+    font-size: var(--text-sm);
   }
 
-  .intro h1 + p {
+  .crumbs a {
+    color: var(--blue);
+  }
+
+  .intro :global(h1) + p {
     font-size: var(--text-lg);
   }
 
@@ -105,7 +113,7 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
   }
 
   h2 {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
   }
 
   section :global(.filters) {

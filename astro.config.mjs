@@ -1,6 +1,6 @@
 // @ts-check
 import sitemap from '@astrojs/sitemap';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import { loadSiteData } from './src/lib/site-data.ts';
 
 // Tool and OS pages below the index threshold are noindex (see Base.astro),
@@ -29,5 +29,26 @@ export default defineConfig({
   // node_modules so the deploy workflow can keep it between runs.
   image: { domains: ['avatars.githubusercontent.com'] },
   cacheDir: './.cache/astro',
-  // Fonts come with the visual design pass; the wireframe uses system fonts.
+  // Fonts are downloaded at build and served from our domain; Astro generates
+  // size-matched fallbacks, so text doesn't shift when they load.
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Monaspace Argon',
+      cssVariable: '--font-argon',
+      weights: [400, 700],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-monospace', 'monospace'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Departure Mono',
+      cssVariable: '--font-departure',
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['ui-monospace', 'monospace'],
+    },
+  ],
 });

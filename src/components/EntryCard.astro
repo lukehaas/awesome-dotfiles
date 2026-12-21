@@ -1,16 +1,19 @@
 ---
-// One setup. There are no entry pages: the card carries everything we know
-// and its name links to the repo. id={slug} makes /#slug a shareable anchor.
+// One setup, drawn as a fetch readout (neofetch/fastfetch) inside a pane:
+// name in the border, owner@repo header, then coloured "Key  value" rows with
+// tools grouped by category (visual-design.md). There are no entry pages: the
+// name links to the repo, and id={slug} makes /#slug a shareable anchor.
 import { getImage } from 'astro:assets';
+import { categoryStyle } from '../lib/categories.ts';
 import { compactNumber, timeAgo } from '../lib/format.ts';
-import { CARD_TOOL_LIMIT, loadSiteData, type SiteEntry } from '../lib/site-data.ts';
+import { fetchRows, loadSiteData, type FetchRow, type SiteEntry } from '../lib/site-data.ts';
 
 /** Avatar display size in CSS px; the 2x version covers high-density screens. */
 const AVATAR_SIZE = 48;
 
 interface Props {
   entry: SiteEntry;
-  /** A tool to mark, e.g. on its tool page. It's always among the visible tools. */
+  /** A tool to mark, e.g. on its tool page. Its row always shows. */
   highlight?: string;
 }
 
@@ -19,16 +22,13 @@ const data = await loadSiteData();
 const toolName = (slug: string) => data.tools.get(slug)?.name ?? slug;
 const osName = (slug: string) => data.os.get(slug)?.name ?? slug;
 
-// The first CARD_TOOL_LIMIT tools; on a tool page its tool is swapped in if it
-// would be hidden. A disclosure that would hide a single tool shows it instead.
-const limit = entry.tools.length <= CARD_TOOL_LIMIT + 1 ? entry.tools.length : CARD_TOOL_LIMIT;
-let visible = entry.tools.slice(0, limit);
-if (highlight && entry.tools.includes(highlight) && !visible.includes(highlight)) {
-  const keep = new Set([...entry.tools.slice(0, limit - 1), highlight]);
-  visible = entry.tools.filter((t) => keep.has(t));
-}
-const hidden = entry.tools.filter((t) => !visible.includes(t));
-const repoLabel = entry.repoHost === 'github.com' ? entry.repoPath : `${entry.repoHost}/${entry.repoPath}`;
+const { shown, more } = fetchRows(entry, data.tools, highlight);
+const moreCount = more.reduce((n, row) => n + row.tools.length, 0);
+const rowStyle = (row: FetchRow) => categoryStyle(row.category);
+
+const [owner = entry.repoPath, ...repoRest] = entry.repoPath.split('/');
+const repoName = repoRest.join('/') || entry.repoHost;
+const userHost = `${owner}@${repoName}`;
 const nameId = `${entry.slug}-name`;
 
 // The avatar is downloaded and resized at build and served from our domain.
@@ -42,7 +42,6 @@ const avatar = entry.avatarUrl
     })
   : undefined;
 const initial = entry.name.trim().charAt(0).toUpperCase();
-const hasStats = entry.stars !== undefined || entry.archived;
 ---
 
 <li
@@ -54,8 +53,19 @@ const hasStats = entry.stars !== undefined || entry.archived;
   data-updated={entry.pushedAt}
   data-added={entry.addedAt}
 >
-  <article aria-labelledby={nameId}>
-    <header>
+  <article class="pane" aria-labelledby={nameId}>
+    <h3 class="pane-title" id={nameId} data-search><a href={entry.repo}>{entry.name}</a></h3>
+    {
+      entry.stars !== undefined && (
+        <p class="pane-meta stars" title={`${entry.stars.toLocaleString('en')} stars on GitHub`}>
+          <span aria-hidden="true">★ </span>
+          {compactNumber(entry.stars)}
+          <span class="visually-hidden"> {entry.stars === 1 ? 'star' : 'stars'}</span>
+        </p>
+      )
+    }
+
+    <div class="head">
       {
         avatar ? (
           <img
@@ -74,103 +84,116 @@ const hasStats = entry.stars !== undefined || entry.archived;
           </span>
         )
       }
-      <div class="who">
-        <h3 id={nameId} data-search><a href={entry.repo}>{entry.name}</a></h3>
-        <p class="repo" data-search>
-          {/* Same link as the name: a bigger target for pointers, kept out of tab and screen reader order. */}
-          <a href={entry.repo} tabindex="-1" aria-hidden="true">
-            {repoLabel}
-          </a>
-        </p>
+      <div class="whoami">
+        {/* Same link as the name: a bigger target for pointers, kept out of tab and screen reader order. */}
+        <a class="userhost" href={entry.repo} tabindex="-1" aria-hidden="true" data-search>
+          <span class="user">{owner}</span><span class="at">@</span><span class="host">{repoName}</span>
+        </a>
+        <span class="underline" aria-hidden="true">{'─'.repeat(Math.min(userHost.length, 28))}</span>
       </div>
-      <a class="permalink" href={`#${entry.slug}`} aria-label={`Link to ${entry.name}'s setup on this page`}>#</a>
-    </header>
+    </div>
+
     <p class="description" data-search>{entry.description}</p>
 
-    {
-      entry.os.length > 0 && (
-        <ul class="os plain" aria-label="Operating systems">
-          {entry.os.map((os) => (
-            <li>{osName(os)}</li>
-          ))}
-        </ul>
-      )
-    }
-
-    <ul class="tools plain" aria-label="Tools">
+    <dl class="fetch">
       {
-        visible.map((tool) => (
-          <li class:list={{ match: tool === highlight }} data-tool={tool}>
-            <a href={`/tools/${tool}`} data-search>
-              {toolName(tool)}
-            </a>
-          </li>
+        entry.os.length > 0 && (
+          <div class="row">
+            <dt>OS</dt>
+            <dd>{entry.os.map(osName).join(', ')}</dd>
+          </div>
+        )
+      }
+      {
+        entry.tags.length > 0 && (
+          <div class="row">
+            <dt>Tags</dt>
+            <dd>
+              {entry.tags.map((tag, i) => (
+                <>
+                  {i > 0 && ' '}
+                  <span data-search>#{tag}</span>
+                </>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+      {
+        shown.map((row) => (
+          <div class="row" data-group={rowStyle(row).group}>
+            <dt>{rowStyle(row).label}</dt>
+            <dd>
+              {row.tools.map((tool, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={`/tools/${tool}`} class:list={{ match: tool === highlight }} data-tool={tool} data-search>
+                    {toolName(tool)}
+                  </a>
+                </>
+              ))}
+            </dd>
+          </div>
         ))
       }
-    </ul>
+    </dl>
     {
-      hidden.length > 0 && (
+      more.length > 0 && (
         <details class="more">
           <summary>
-            +{hidden.length} more <span class="visually-hidden">tools</span>
+            <span class="key">More</span> +{moreCount} <span class="visually-hidden">tools</span>
           </summary>
-          <ul class="tools plain">
-            {hidden.map((tool) => (
-              <li data-tool={tool}>
-                <a href={`/tools/${tool}`} data-search>
-                  {toolName(tool)}
-                </a>
-              </li>
+          <dl class="fetch">
+            {more.map((row) => (
+              <div class="row" data-group={rowStyle(row).group}>
+                <dt>{rowStyle(row).label}</dt>
+                <dd>
+                  {row.tools.map((tool, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={`/tools/${tool}`} data-tool={tool} data-search>
+                        {toolName(tool)}
+                      </a>
+                    </>
+                  ))}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </details>
       )
     }
 
-    {
-      entry.tags.length > 0 && (
-        <ul class="tags plain" aria-label="Tags">
-          {entry.tags.map((tag) => (
-            <li data-search>{tag}</li>
-          ))}
-        </ul>
-      )
-    }
-
-    {
-      (hasStats || entry.links.length > 0) && (
-        <div class="meta">
-          {hasStats && (
-            <p class="stats">
-              {entry.stars !== undefined && (
-                <span title={`${entry.stars.toLocaleString('en')} stars on GitHub`}>
-                  {compactNumber(entry.stars)} {entry.stars === 1 ? 'star' : 'stars'}
-                </span>
-              )}
-              {entry.pushedAt && data.statsDate && (
-                <span>
-                  updated <time datetime={entry.pushedAt}>{timeAgo(entry.pushedAt, data.statsDate)}</time>
-                </span>
-              )}
-              {entry.archived && <span class="archived">Archived</span>}
-            </p>
-          )}
-          {entry.links.length > 0 && (
-            <ul class="links plain" aria-label={`${entry.name} elsewhere`}>
-              {entry.links.map((link) => (
-                <li>
-                  <a href={link.url}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )
-    }
+    <div class="meta">
+      {
+        entry.pushedAt && data.statsDate && (
+          <span>
+            updated <time datetime={entry.pushedAt}>{timeAgo(entry.pushedAt, data.statsDate)}</time>
+          </span>
+        )
+      }
+      {entry.archived && <span class="archived">archived</span>}
+      {
+        entry.links.length > 0 && (
+          <ul class="links plain" aria-label={`${entry.name} elsewhere`}>
+            {entry.links.map((link) => (
+              <li>
+                <a href={link.url}>{link.label.toLowerCase()}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <a class="permalink" href={`#${entry.slug}`} aria-label={`Link to ${entry.name}'s setup on this page`}>#</a>
+    </div>
   </article>
 </li>
 
 <style>
+  .entry {
+    display: flex;
+  }
+
   /*
    * No content-visibility: auto here. Its placeholder height made taller cards
    * overlap the next one until rendered (axe flagged obscured links, 2026-12-18),
@@ -179,68 +202,208 @@ const hasStats = entry.stars !== undefined || entry.archived;
 
   article {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: var(--space-3);
-    height: 100%;
-    padding: var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    min-width: 0;
+    padding: var(--space-6) var(--space-4) var(--space-3);
+    font-size: 0.875rem;
   }
 
-  header {
+  .entry:hover article {
+    border-color: var(--line-strong);
+  }
+
+  .entry:target article {
+    border-color: var(--accent);
+  }
+
+  .pane-title {
+    max-width: calc(100% - 7rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--text-base);
+    font-weight: 700;
+  }
+
+  .pane-title a {
+    text-decoration: none;
+  }
+
+  .stars {
+    margin: 0;
+    color: var(--yellow);
+  }
+
+  .head {
     display: flex;
     align-items: center;
     gap: var(--space-3);
+    min-width: 0;
   }
 
   .avatar {
     flex: none;
     width: 3rem;
     height: 3rem;
-    border-radius: 50%;
-    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--raised);
   }
 
   .placeholder {
     display: grid;
     place-items: center;
     color: var(--muted);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: var(--display-sm);
   }
 
-  .who {
-    flex: 1;
+  .whoami {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
   }
 
-  .permalink {
-    align-self: flex-start;
+  .userhost {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    text-decoration: none;
   }
 
-  .stats {
+  .user {
+    color: var(--accent);
+  }
+
+  .at {
+    color: var(--ink);
+  }
+
+  .host {
+    color: var(--blue);
+  }
+
+  .userhost:hover .user,
+  .userhost:hover .host {
+    text-decoration: underline;
+  }
+
+  .underline {
+    overflow: hidden;
+    color: var(--line-strong);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .description {
+    margin: 0;
+  }
+
+  /* Keys in a fixed column, like a fetch readout. */
+  .fetch {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 10ch 1fr;
+    column-gap: 1ch;
+  }
+
+  /* --group comes from [data-group] (Base.astro); rows without one (OS, Tags) use the accent. */
+  dt {
+    color: var(--group, var(--accent));
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    min-width: 0;
+  }
+
+  dd a {
+    text-decoration: none;
+  }
+
+  dd a:hover {
+    color: var(--group, var(--accent));
+    text-decoration: underline;
+  }
+
+  /* The tool page's tool, and tools the filters select: inverted, like a terminal selection. */
+  dd a.match,
+  dd a:global(.selected) {
+    padding: 0 0.25ch;
+    background: var(--group, var(--accent));
+    color: var(--crust);
+  }
+
+  .more summary {
+    display: grid;
+    grid-template-columns: 10ch 1fr;
+    column-gap: 1ch;
+    min-height: var(--target-min);
+    align-items: center;
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .more .key {
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .more summary:hover,
+  .more summary:hover .key {
+    color: var(--ink);
+  }
+
+  .more[open] summary {
+    margin-bottom: 0.125rem;
+  }
+
+  .meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-1) var(--space-4);
-    margin: 0;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    border-top: 1px dashed var(--line);
     color: var(--muted);
     font-size: var(--text-sm);
   }
 
   .archived {
-    padding: 0 var(--space-2);
-    border: 1px solid var(--muted);
-    border-radius: var(--radius);
+    color: var(--peach);
   }
 
-  h3 a {
-    text-decoration: none;
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
   }
 
-  h3 a:hover {
-    text-decoration: underline;
+  .links a,
+  .permalink {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--target-min);
+    min-height: var(--target-min);
   }
 
   .permalink {
+    justify-content: center;
+    margin-left: auto;
     color: var(--muted);
     text-decoration: none;
     opacity: 0;
@@ -250,102 +413,5 @@ const hasStats = entry.stars !== undefined || entry.archived;
   .permalink:focus-visible,
   .entry:target .permalink {
     opacity: 1;
-  }
-
-  .entry:target article {
-    outline: 2px solid var(--ink);
-  }
-
-  .repo a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .repo a:hover {
-    text-decoration: underline;
-  }
-
-  .repo {
-    margin: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--muted);
-    font-family: var(--font-code);
-    font-size: var(--text-sm);
-  }
-
-  .description {
-    margin: 0;
-  }
-
-  .os,
-  .tools,
-  .tags,
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    font-size: var(--text-sm);
-  }
-
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    min-width: var(--target-min);
-    min-height: var(--target-min);
-  }
-
-  .os li {
-    padding: 0 var(--space-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-
-  .tools li {
-    background: var(--surface);
-    border-radius: var(--radius);
-  }
-
-  .tools li.match,
-  .tools li.selected {
-    background: var(--mark);
-    font-weight: 700;
-  }
-
-  .tools a {
-    display: block;
-    padding: 0 var(--space-2);
-    text-decoration: none;
-  }
-
-  .tools a:hover {
-    text-decoration: underline;
-  }
-
-  .more summary {
-    color: var(--muted);
-    font-size: var(--text-sm);
-    cursor: pointer;
-  }
-
-  .more .tools {
-    margin-top: var(--space-2);
-  }
-
-  .tags {
-    color: var(--muted);
-  }
-
-  .tags li::before {
-    content: '#';
-  }
-
-  /* Stats and links sit at the bottom, so they line up across a row of cards. */
-  .meta {
-    display: grid;
-    gap: var(--space-2);
-    margin-top: auto;
-    padding-top: var(--space-2);
   }
 </style>
