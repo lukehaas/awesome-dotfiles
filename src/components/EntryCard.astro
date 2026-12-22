@@ -28,7 +28,6 @@ const rowStyle = (row: FetchRow) => categoryStyle(row.category);
 
 const [owner = entry.repoPath, ...repoRest] = entry.repoPath.split('/');
 const repoName = repoRest.join('/') || entry.repoHost;
-const userHost = `${owner}@${repoName}`;
 const nameId = `${entry.slug}-name`;
 
 // The avatar is downloaded and resized at build and served from our domain.
@@ -89,7 +88,6 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
         <a class="userhost" href={entry.repo} tabindex="-1" aria-hidden="true" data-search>
           <span class="user">{owner}</span><span class="at">@</span><span class="host">{repoName}</span>
         </a>
-        <span class="underline" aria-hidden="true">{'─'.repeat(Math.min(userHost.length, 28))}</span>
       </div>
     </div>
 
@@ -100,7 +98,14 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
         entry.os.length > 0 && (
           <div class="row">
             <dt>OS</dt>
-            <dd>{entry.os.map(osName).join(', ')}</dd>
+            <dd>
+              {entry.os.map((slug, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={`/os/${slug}`}>{osName(slug)}</a>
+                </>
+              ))}
+            </dd>
           </div>
         )
       }
@@ -141,7 +146,8 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
       more.length > 0 && (
         <details class="more">
           <summary>
-            <span class="key">More</span> +{moreCount} <span class="visually-hidden">tools</span>
+            <span class="key">More</span>
+            <span class="more-value">+{moreCount} {moreCount === 1 ? 'tool' : 'tools'}</span>
           </summary>
           <dl class="fetch">
             {more.map((row) => (
@@ -192,6 +198,7 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
 <style>
   .entry {
     display: flex;
+    min-width: 0;
   }
 
   /*
@@ -211,7 +218,11 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
   }
 
   .entry:hover article {
-    border-color: var(--line-strong);
+    border-color: var(--overlay0);
+  }
+
+  .entry:hover .pane-title a {
+    color: var(--accent);
   }
 
   .entry:target article {
@@ -247,7 +258,7 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
     width: 3rem;
     height: 3rem;
     border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: var(--radius);
     background: var(--raised);
   }
 
@@ -266,6 +277,10 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
   }
 
   .userhost {
+    align-self: flex-start;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--line-strong);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -285,20 +300,13 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
     color: var(--blue);
   }
 
-  .userhost:hover .user,
-  .userhost:hover .host {
-    text-decoration: underline;
-  }
-
-  .underline {
-    overflow: hidden;
-    color: var(--line-strong);
-    line-height: 1;
-    white-space: nowrap;
+  .userhost:hover {
+    border-bottom-color: var(--accent);
   }
 
   .description {
-    margin: 0;
+    margin: 0 0 var(--space-1);
+    color: var(--ink-soft);
   }
 
   /* Keys in a fixed column, like a fetch readout. */
@@ -362,6 +370,21 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
     font-weight: 700;
   }
 
+  .more-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6ch;
+  }
+
+  .more-value::before {
+    content: '▸';
+    color: var(--accent);
+  }
+
+  .more[open] .more-value::before {
+    content: '▾';
+  }
+
   .more summary:hover,
   .more summary:hover .key {
     color: var(--ink);
@@ -375,7 +398,7 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1) var(--space-4);
+    gap: var(--space-1) var(--space-3);
     margin-top: auto;
     padding-top: var(--space-2);
     border-top: 1px dashed var(--line);
@@ -406,7 +429,7 @@ const initial = entry.name.trim().charAt(0).toUpperCase();
     margin-left: auto;
     color: var(--muted);
     text-decoration: none;
-    opacity: 0;
+    opacity: 0.45;
   }
 
   .entry:hover .permalink,

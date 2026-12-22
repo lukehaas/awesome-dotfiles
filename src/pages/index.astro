@@ -15,14 +15,19 @@ const total = data.entries.length;
 ---
 
 <Base
-  title="Find dotfiles by the tools you use - dotfiles.computer"
-  description={`A hand-picked collection of ${plural(total, 'dotfiles setup')}, searchable by the ${data.tools.size} tools they configure, from Neovim and tmux to Hyprland.`}
+  title="A list of awesome dotfiles repos - dotfiles.computer"
+  description={`A hand-picked list of ${plural(total, 'dotfiles repo')}, filterable and sortable by the ${data.tools.size} tools they configure, from Neovim and tmux to Hyprland.`}
 >
   <main>
-    <PromptHeading>Find dotfiles by the tools you use</PromptHeading>
+    <header class="intro">
+      <PromptHeading>A list of awesome dotfiles repos</PromptHeading>
+      <p class="subhead">Filterable and sortable for easy browsing.</p>
+    </header>
     <div class="list-tools">
       <Filters entries={data.entries} />
-      <p class="browse"><a href="/tools">Browse all {data.tools.size} tools by category</a></p>
+      <noscript>
+        <p class="browse"><a href="/tools">Browse all {data.tools.size} tools by category</a></p>
+      </noscript>
     </div>
     {/* For heading navigation: cards are h3, so the list needs an h2. */}
     <h2 class="visually-hidden">All setups</h2>
@@ -31,14 +36,20 @@ const total = data.entries.length;
 </Base>
 
 <style>
-  main > :global(h1) {
+  .intro {
     margin-bottom: var(--space-6);
+  }
+
+  .subhead {
+    margin: var(--space-3) 0 0;
+    color: var(--ink-soft);
+    font-size: var(--text-base);
   }
 
   .list-tools {
     display: grid;
     gap: var(--space-3);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
   }
 
   .browse {

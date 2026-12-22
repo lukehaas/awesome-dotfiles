@@ -13,7 +13,7 @@ import { plural } from '../lib/format.ts';
 import { CONTRIBUTING_URL } from '../lib/site.ts';
 import { SORTS } from '../lib/sort.ts';
 
-const QUICK_PICKS = 12;
+const QUICK_PICKS = 10;
 
 interface Props {
   /** The setups in the list this form filters. */
@@ -53,10 +53,32 @@ const total = entries.length;
 
 <form class="filters pane" data-filters data-total={total} role="search" aria-label="Filter setups">
   <p class="pane-title" aria-hidden="true">filters</p>
+  {!fixedTool && !fixedOs && <a class="pane-meta browse-tools" href="/tools">all {data.tools.size} tools</a>}
 
-  {/* On small screens OS and tools fold away behind "Filters"; the island opens it on wider screens. */}
+  <div class="field search">
+    <label for="filter-q" class="visually-hidden">Search setups</label>
+    <div class="prompt">
+      <span class="caret" aria-hidden="true">❯</span>
+      <input
+        id="filter-q"
+        type="search"
+        name="q"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search tools, authors, distros or keywords..."
+        aria-describedby="filter-suggestions-label"
+      />
+    </div>
+    {/* Tools matching the typed text, as one-click filters (the island fills this in). */}
+    <div class="suggestions" data-suggestions hidden>
+      <span id="filter-suggestions-label" class="suggestions-label">Matching tools</span>
+      <ul class="plain" data-suggestion-list aria-labelledby="filter-suggestions-label"></ul>
+    </div>
+  </div>
+
+  {/* On small screens OS and tools fold away behind "Filter by OS & tools"; the island opens it on wider screens. */}
   <details class="panel" data-panel>
-    <summary>OS and tools <span data-panel-count></span></summary>
+    <summary>Filter by OS &amp; tools <span data-panel-count></span></summary>
     <div class="panel-body">
       {
         osOptions.length > 1 && (
@@ -81,7 +103,7 @@ const total = entries.length;
           <span class="hash" aria-hidden="true">
             #{' '}
           </span>
-          {fixedTool ? 'Also configures' : 'Tools'}
+          {fixedTool ? 'Also uses' : 'Tools'}
         </legend>
         {
           quickPicks && (
@@ -99,7 +121,7 @@ const total = entries.length;
           )
         }
         <details class="all-tools" data-all-tools>
-          <summary>{quickPicks ? `All ${toolCounts.size} tools, and search` : `Choose from ${toolCounts.size} tools, or search`}</summary>
+          <summary>{quickPicks ? `Show all ${toolCounts.size} tools by category` : `Choose from ${toolCounts.size} tools by category`}</summary>
           {
             categories.map((category) => (
               <fieldset class="category" data-group={categoryStyle(category.slug).group}>
@@ -118,27 +140,6 @@ const total = entries.length;
               </fieldset>
             ))
           }
-          {/* Text search, last: most visitors browse by tool, not by name (decided 2026-12-18). */}
-          <div class="field search">
-            <label for="filter-q">Search setups</label>
-            <div class="prompt">
-              <span class="caret" aria-hidden="true">❯</span>
-              <input
-                id="filter-q"
-                type="search"
-                name="q"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="name, tool or keyword"
-                aria-describedby="filter-suggestions-label"
-              />
-            </div>
-            {/* Tools matching the typed text, as one-click filters (the island fills this in). */}
-            <div class="suggestions" data-suggestions hidden>
-              <span id="filter-suggestions-label" class="suggestions-label">Matching tools</span>
-              <ul class="plain" data-suggestion-list aria-labelledby="filter-suggestions-label"></ul>
-            </div>
-          </div>
         </details>
       </fieldset>
     </div>
@@ -146,16 +147,18 @@ const total = entries.length;
 
   <div class="active" data-active hidden>
     <ul class="plain" data-active-list aria-label="Active filters"></ul>
-    <button type="button" class="button" data-clear>clear all</button>
+    <button type="button" class="button" data-clear>Clear all</button>
   </div>
 
   <div class="results">
     <p class="status" role="status" data-status>{plural(total, 'setup')}</p>
     <div class="sort">
       <label for="filter-sort">Sort by</label>
-      <select id="filter-sort" name="sort" data-sort>
-        {SORTS.map((s) => <option value={s.key}>{s.label}</option>)}
-      </select>
+      <span class="select-wrap">
+        <select id="filter-sort" name="sort" data-sort>
+          {SORTS.map((s) => <option value={s.key}>{s.label}</option>)}
+        </select>
+      </span>
     </div>
   </div>
 </form>
@@ -164,7 +167,7 @@ const total = entries.length;
   <p class="pane-title" aria-hidden="true">0 results</p>
   <p data-empty-message>No setups match these filters.</p>
   <p><button type="button" class="button" data-undo>Remove the last filter</button></p>
-  <p>Know a setup that fits? <a href={CONTRIBUTING_URL}>Add it to the list</a>.</p>
+  <p>Run this stack yourself? <a href={CONTRIBUTING_URL}>Add your dotfiles</a>.</p>
 </div>
 
 <script>
@@ -177,6 +180,16 @@ const total = entries.length;
     display: grid;
     gap: var(--space-4);
     padding: var(--space-6) var(--space-4) var(--space-4);
+  }
+
+  .browse-tools {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .browse-tools:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
 
   .panel-body {
@@ -247,8 +260,7 @@ const total = entries.length;
     margin-top: var(--space-3);
   }
 
-  .all-tools .category,
-  .all-tools .search {
+  .all-tools .category {
     margin-top: var(--space-4);
   }
 
@@ -277,12 +289,7 @@ const total = entries.length;
   .field {
     display: grid;
     gap: var(--space-2);
-    max-width: 32rem;
-  }
-
-  .field > label {
-    color: var(--muted);
-    font-size: var(--text-sm);
+    max-width: 36rem;
   }
 
   .prompt {
@@ -292,7 +299,11 @@ const total = entries.length;
     padding: 0 var(--space-3);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--mantle);
+    background: var(--bg);
+  }
+
+  .prompt:hover {
+    border-color: var(--line-strong);
   }
 
   .prompt:focus-within {
@@ -301,6 +312,7 @@ const total = entries.length;
 
   .caret {
     color: var(--green);
+    font-weight: 700;
   }
 
   input[type='search'] {
@@ -318,7 +330,7 @@ const total = entries.length;
   }
 
   input[type='search']::placeholder {
-    color: var(--surface2);
+    color: var(--overlay2);
   }
 
   .suggestions {
@@ -414,14 +426,40 @@ const total = entries.length;
     color: var(--muted);
   }
 
+  .select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0.65rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    pointer-events: none;
+  }
+
+  .select-wrap:hover::after {
+    color: var(--accent);
+  }
+
   select {
-    min-height: var(--target-min);
-    padding: 0 1ch;
+    appearance: none;
+    min-height: 2rem;
+    padding: 0 2rem 0 0.75rem;
     border: 1px solid var(--line);
-    border-radius: 2px;
-    background: var(--mantle);
+    border-radius: var(--radius);
+    background: var(--bg);
     color: var(--ink);
     font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  select:hover {
+    border-color: var(--accent);
   }
 
   .empty {

@@ -34,8 +34,8 @@ const setups = plural(os.count, 'setup');
 ---
 
 <Base
-  title={`${os.name} dotfiles: ${setups} for ${os.name} - dotfiles.computer`}
-  description={`${plural(os.count, 'dotfiles setup')} on ${os.name}, with the tools ${os.count === 1 ? 'it configures. Open it' : 'each one configures. Open any of them'} to see the config.`}
+  title={`${os.name} dotfiles (${setups}) - dotfiles.computer`}
+  description={`${plural(os.count, 'curated dotfiles setup')} for ${os.name}, with the tools ${os.count === 1 ? 'it configures. Open it' : 'each one configures. Open any of them'} to see the config.`}
   indexed={os.indexed}
 >
   <main>
@@ -44,12 +44,12 @@ const setups = plural(os.count, 'setup');
         <a href="/">~</a>/<a href="/tools#os">os</a>/<span aria-current="page">{os.slug}</span>
       </p>
       <PromptHeading>{os.name} dotfiles</PromptHeading>
-      <p>{setups} in the collection {os.count === 1 ? 'runs' : 'run'} on {os.name}.</p>
+      <p class="summary">{plural(os.count, 'curated dotfiles setup')} for {os.name}.</p>
     </header>
 
     <section aria-labelledby="top_tools">
-      <h2 id="top_tools">Most configured on {os.name}</h2>
-      <ToolCounts items={topTools} label={`Most configured on ${os.name}`} unit={`${os.name} setup`} />
+      <h2 id="top_tools">Popular tools on {os.name}</h2>
+      <ToolCounts items={topTools} label={`Popular tools on ${os.name}`} unit={`${os.name} setup`} />
     </section>
 
     <section aria-labelledby="setups_section">
@@ -70,9 +70,10 @@ const setups = plural(os.count, 'setup');
     max-width: var(--text-max);
   }
 
-  .intro p {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-lg);
+  .summary {
+    margin: var(--space-3) 0 0;
+    color: var(--ink-soft);
+    font-size: var(--text-base);
   }
 
   .intro .crumbs {
@@ -86,10 +87,14 @@ const setups = plural(os.count, 'setup');
   }
 
   h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  section:has(:global(.filters)) h2 {
     margin-bottom: var(--space-6);
   }
 
   section :global(.filters) {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
   }
 </style>

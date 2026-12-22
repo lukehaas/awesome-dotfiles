@@ -40,7 +40,7 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#181825" />
+    <meta name="theme-color" content="#11111b" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {indexed && <meta property="og:url" content={canonical} />}
@@ -101,8 +101,10 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     --surface0: #313244;
     --surface1: #45475a;
     --surface2: #585b70;
+    --overlay0: #6c7086;
     --overlay2: #9399b2;
     --subtext0: #a6adc8;
+    --subtext1: #bac2de;
     --text: #cdd6f4;
     --mauve: #cba6f7;
     --green: #a6e3a1;
@@ -115,12 +117,14 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     --lavender: #b4befe;
 
     /* Roles */
-    --bg: var(--base);
-    --bar: var(--mantle);
+    --bg: var(--mantle);
+    --bar: var(--crust);
+    --panel: var(--base);
     --raised: var(--surface0);
     --line: var(--surface1);
     --line-strong: var(--surface2);
     --ink: var(--text);
+    --ink-soft: var(--subtext1);
     --muted: var(--subtext0);
     --accent: var(--mauve);
     --focus: var(--mauve);
@@ -264,6 +268,7 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     position: relative;
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    background: var(--panel);
   }
 
   .pane-title,
@@ -274,7 +279,8 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     max-width: calc(100% - 2 * var(--space-3));
     margin: 0;
     padding: 0 0.5ch;
-    background: var(--bg);
+    /* Splits seamlessly across the border between the page ground and the pane fill. */
+    background: linear-gradient(to bottom, var(--bg) 50%, var(--panel) 50%);
     font-size: var(--text-sm);
     line-height: 1.4;
     white-space: nowrap;
@@ -321,6 +327,7 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
+    border-bottom: 1px solid var(--surface0);
     background: var(--bar);
     font-size: var(--text-sm);
   }
@@ -376,6 +383,8 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
 
   .add {
     margin-left: auto;
+    border-left: 1px solid color-mix(in srgb, var(--green) 28%, transparent);
+    background: color-mix(in srgb, var(--green) 12%, var(--bar));
     color: var(--green);
   }
 

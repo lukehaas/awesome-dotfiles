@@ -20,8 +20,8 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
     <header class="intro">
       <PromptHeading>Dotfiles by tool</PromptHeading>
       <p>
-        {plural(data.tools.size, 'tool')} configured across {plural(data.entries.length, 'setup')}. Each tool has a page with
-        every setup that configures it.
+        {plural(data.tools.size, 'tool')} spotted across {plural(data.entries.length, 'setup')}. Pick any tool to see
+        real configs using it.
       </p>
     </header>
 
@@ -37,27 +37,42 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
       </ul>
     </nav>
 
-    <section aria-labelledby="os">
-      <h2 id="os">Operating system</h2>
+    <section class="pane category-pane os-pane" aria-labelledby="os">
+      <h2 id="os" class="pane-title">Operating system</h2>
       <ul class="os plain">
         {
           [...data.os.values()].map((os) => (
             <li>
-              <a href={`/os/${os.slug}`}>{os.name}</a> <span class="count">{plural(os.count, 'setup')}</span>
+              <a href={`/os/${os.slug}`}>
+                <span class="name">{os.name}</span>
+                <span class="count" title={plural(os.count, 'setup')}>
+                  {os.count}
+                  <span class="visually-hidden"> {os.count === 1 ? 'setup' : 'setups'}</span>
+                </span>
+              </a>
             </li>
           ))
         }
       </ul>
     </section>
 
-    {
-      data.categories.map((category) => (
-        <section aria-labelledby={category.slug} data-group={categoryStyle(category.slug).group}>
-          <h2 id={category.slug}>{category.name}</h2>
-          <ToolCounts items={countsFor(category.tools)} label={category.name} />
-        </section>
-      ))
-    }
+    <div class="categories">
+      {
+        data.categories.map((category) => (
+          <section
+            id={category.slug}
+            class="pane category-pane"
+            aria-labelledby={`${category.slug}-heading`}
+            data-group={categoryStyle(category.slug).group}
+          >
+            <h2 id={`${category.slug}-heading`} class="pane-title">
+              {category.name}
+            </h2>
+            <ToolCounts items={countsFor(category.tools)} label={category.name} />
+          </section>
+        ))
+      }
+    </div>
   </main>
 </Base>
 
@@ -72,41 +87,90 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
   }
 
   .intro p {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-lg);
-  }
-
-  h2 {
-    margin-bottom: var(--space-3);
-    scroll-margin-top: var(--space-4);
-  }
-
-  section[data-group] h2 {
-    color: var(--group);
+    margin: var(--space-3) 0 0;
+    color: var(--ink-soft);
+    font-size: var(--text-base);
   }
 
   .jump ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
+    gap: var(--space-2);
     font-size: var(--text-sm);
   }
 
   .jump a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--target-min);
+    min-height: 1.75rem;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
     color: var(--group, var(--ink));
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    border-color: var(--group, var(--accent));
+    background: var(--raised);
+  }
+
+  .categories {
+    display: grid;
+    gap: var(--space-8) var(--space-4);
+  }
+
+  @media (min-width: 60rem) {
+    .categories {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  .category-pane {
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    scroll-margin-top: var(--space-8);
+  }
+
+  .category-pane .pane-title {
+    color: var(--group, var(--accent));
+    font-family: var(--font-display);
+    font-size: var(--text-base);
   }
 
   .os {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
+    gap: var(--space-1) var(--space-2);
+    margin-left: -1ch;
+  }
+
+  .os a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1ch;
+    min-height: var(--target-min);
+    padding: 0 1ch;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+
+  .os .name {
+    color: var(--accent);
+  }
+
+  .os a:hover {
+    background: var(--raised);
+  }
+
+  .os a:hover .name {
+    text-decoration: underline;
   }
 
   .count {
     color: var(--muted);
     font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
   }
 </style>

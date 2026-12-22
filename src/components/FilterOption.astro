@@ -53,6 +53,11 @@ const { name, value, label, count, group } = Astro.props;
     white-space: pre;
   }
 
+  .option:has(input:checked) {
+    background: color-mix(in srgb, var(--group, var(--accent)) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--group, var(--accent)) 35%, transparent);
+  }
+
   .option:has(input:checked) .box::before {
     content: '[x]';
   }
@@ -64,6 +69,10 @@ const { name, value, label, count, group } = Astro.props;
 
   .option:hover {
     background: var(--raised);
+  }
+
+  .option:has(input:checked):hover {
+    background: color-mix(in srgb, var(--group, var(--accent)) 20%, transparent);
   }
 
   .option:has(input:focus-visible) {

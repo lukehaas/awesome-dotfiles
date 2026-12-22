@@ -7,8 +7,8 @@
 export const SORTS = [
   { key: 'stars', label: 'Most stars' },
   { key: 'updated', label: 'Recently updated' },
-  { key: 'added', label: 'Newest in the list' },
-  { key: 'name', label: 'Name' },
+  { key: 'added', label: 'Recently added' },
+  { key: 'name', label: 'Name (A–Z)' },
 ] as const;
 
 export type SortKey = (typeof SORTS)[number]['key'];
