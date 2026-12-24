@@ -3,11 +3,12 @@
 // the design tokens (visual-design.md): Catppuccin Mocha, dark only, Monaspace
 // Argon for text and Departure Mono for display.
 import { Font } from 'astro:assets';
-import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
+import { CONTRIBUTING_URL, REPO_URL, SITE_NAME } from '../lib/site.ts';
 import { GROUPS } from '../lib/categories.ts';
 import { GROUP_COLOURS, PALETTE } from '../lib/palette.ts';
 import { SHARE_IMAGE, siteCard, type ShareCard } from '../lib/share-image.ts';
 import { loadSiteData } from '../lib/site-data.ts';
+import { serializeJsonLd } from '../lib/structured-data.ts';
 
 interface Props {
   title: string;
@@ -16,9 +17,11 @@ interface Props {
   indexed?: boolean;
   /** The page's own share image. Defaults to the site's. */
   shareCard?: ShareCard;
+  /** schema.org data for search engines (src/lib/structured-data.ts). */
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description, indexed = true, shareCard = siteCard(await loadSiteData()) } = Astro.props;
+const { title, description, indexed = true, shareCard = siteCard(await loadSiteData()), structuredData } = Astro.props;
 // Pages build to about.html (build.format 'file') but are served at /about,
 // and Astro.url names the built file, so drop the file ending.
 const path = Astro.url.pathname.replace(/(index)?\.html$/, '');
@@ -56,7 +59,7 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     <meta property="og:description" content={description} />
     {indexed && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="dotfiles.computer" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:image" content={new URL(shareCard.path, Astro.site)} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(SHARE_IMAGE.width)} />
@@ -66,6 +69,8 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     <Font cssVariable="--font-argon" preload />
     <Font cssVariable="--font-departure" preload />
     <style is:inline set:html={paletteRule + groupRules}></style>
+    {/* Data, not code: the CSP's script rules don't apply to it. */}
+    {structuredData && <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)} />}
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>

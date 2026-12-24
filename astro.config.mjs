@@ -1,6 +1,7 @@
 // @ts-check
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { SITE_URL } from './src/lib/site.ts';
 import { loadSiteData } from './src/lib/site-data.ts';
 
 // Tool and OS pages below the index threshold are noindex (see Base.astro),
@@ -12,7 +13,7 @@ const unindexed = new Set([
 ]);
 
 export default defineConfig({
-  site: 'https://dotfiles.computer',
+  site: SITE_URL,
   // Writes sitemap-index.xml (submitted to search engines) on every build.
   integrations: [sitemap({ filter: (page) => !unindexed.has(new URL(page).pathname) })],
   // Pages are served without a trailing slash (/about): about.html, which

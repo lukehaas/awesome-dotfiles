@@ -12,6 +12,7 @@ import { categoryStyle } from '../../lib/categories.ts';
 import { toolCard } from '../../lib/share-image.ts';
 import { entriesWith, loadSiteData, type SiteTool } from '../../lib/site-data.ts';
 import { joinList, plural } from '../../lib/format.ts';
+import { listPageData } from '../../lib/structured-data.ts';
 
 export const getStaticPaths = (async () => {
   const data = await loadSiteData();
@@ -43,6 +44,15 @@ const description = `Browse ${repos} that ${tool.count === 1 ? 'configures' : 'c
   description={`${description}${showRelated ? `, including setups using ${joinList(related)}` : ''}.`}
   indexed={tool.indexed}
   shareCard={toolCard(data, tool)}
+  structuredData={listPageData(data, {
+    name: `${tool.name} dotfiles`,
+    crumbs: [
+      { name: 'All setups', path: '/' },
+      { name: 'Tools', path: '/tools' },
+      { name: tool.name, path: `/tools/${tool.slug}` },
+    ],
+    entries,
+  })}
 >
   <main>
     <header class="intro">

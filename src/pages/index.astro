@@ -9,14 +9,17 @@ import Filters from '../components/Filters.astro';
 import PromptHeading from '../components/PromptHeading.astro';
 import { plural } from '../lib/format.ts';
 import { loadSiteData } from '../lib/site-data.ts';
+import { websiteData } from '../lib/structured-data.ts';
 
 const data = await loadSiteData();
 const total = data.entries.length;
+const description = `Browse ${plural(total, 'dotfiles repo')} by tool and operating system. Find configs for Neovim, tmux, Hyprland and more.`;
 ---
 
 <Base
   title="A list of awesome dotfiles repos - dotfiles.computer"
-  description={`Browse ${plural(total, 'dotfiles repo')} by tool and operating system. Find configs for Neovim, tmux, Hyprland and more.`}
+  description={description}
+  structuredData={websiteData(description)}
 >
   <main>
     <header class="intro">

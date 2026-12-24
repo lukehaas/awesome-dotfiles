@@ -20,3 +20,6 @@ updates:
       # Remove this once it does.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Matches the Node version in .node-version: raise both together.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']

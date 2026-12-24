@@ -21,6 +21,9 @@ concurrency:
 
 jobs:
   validate:
+    # Dependabot's PRs only touch dependencies, which the contributor rules
+    # (data/ only) would reject. ci.yml tests those.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

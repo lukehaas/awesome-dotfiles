@@ -9,6 +9,7 @@ import ToolCounts from '../../components/ToolCounts.astro';
 import { osCard } from '../../lib/share-image.ts';
 import { entriesWith, loadSiteData, topTools, type SiteOs } from '../../lib/site-data.ts';
 import { plural } from '../../lib/format.ts';
+import { listPageData } from '../../lib/structured-data.ts';
 
 const TOP_TOOLS = 12;
 
@@ -33,6 +34,15 @@ const setups = plural(os.count, 'setup');
   description={`Browse ${plural(os.count, `${os.name} dotfiles repo`)} and see which editors, shells and window managers they use.`}
   indexed={os.indexed}
   shareCard={osCard(data, os)}
+  structuredData={listPageData(data, {
+    name: `${os.name} dotfiles`,
+    crumbs: [
+      { name: 'All setups', path: '/' },
+      { name: 'Operating systems', path: '/tools#os' },
+      { name: os.name, path: `/os/${os.slug}` },
+    ],
+    entries,
+  })}
 >
   <main>
     <header class="intro">
