@@ -5,15 +5,20 @@
 import { Font } from 'astro:assets';
 import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
 import { GROUPS } from '../lib/categories.ts';
+import { GROUP_COLOURS, PALETTE } from '../lib/palette.ts';
+import { SHARE_IMAGE, siteCard, type ShareCard } from '../lib/share-image.ts';
+import { loadSiteData } from '../lib/site-data.ts';
 
 interface Props {
   title: string;
   description: string;
   /** False for pages search engines shouldn't list: the 404 page, thin tool and OS pages. */
   indexed?: boolean;
+  /** The page's own share image. Defaults to the site's. */
+  shareCard?: ShareCard;
 }
 
-const { title, description, indexed = true } = Astro.props;
+const { title, description, indexed = true, shareCard = siteCard(await loadSiteData()) } = Astro.props;
 // Pages build to about.html (build.format 'file') but are served at /about,
 // and Astro.url names the built file, so drop the file ending.
 const path = Astro.url.pathname.replace(/(index)?\.html$/, '');
@@ -26,6 +31,11 @@ const nav = [
   { href: '/about', label: 'about' },
 ];
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+// The palette as custom properties: --mauve: #cba6f7, --c-editor: var(--green).
+const paletteRule = `:root{${[
+  ...Object.entries(PALETTE).map(([name, hex]) => `--${name}:${hex}`),
+  ...GROUPS.map((g) => `--c-${g}:var(--${GROUP_COLOURS[g]})`),
+].join(';')}}`;
 // One rule per colour group: [data-group="editor"] { --group: var(--c-editor) }.
 const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}`).join('');
 ---
@@ -40,14 +50,22 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#11111b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={PALETTE.crust} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {indexed && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="dotfiles.computer" />
+    <meta property="og:image" content={new URL(shareCard.path, Astro.site)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(SHARE_IMAGE.width)} />
+    <meta property="og:image:height" content={String(SHARE_IMAGE.height)} />
+    <meta property="og:image:alt" content={shareCard.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-argon" preload />
     <Font cssVariable="--font-departure" preload />
-    <style is:inline set:html={groupRules}></style>
+    <style is:inline set:html={paletteRule + groupRules}></style>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -94,29 +112,7 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
   :root {
     color-scheme: dark;
 
-    /* Catppuccin Mocha (https://catppuccin.com/palette) */
-    --crust: #11111b;
-    --mantle: #181825;
-    --base: #1e1e2e;
-    --surface0: #313244;
-    --surface1: #45475a;
-    --surface2: #585b70;
-    --overlay0: #6c7086;
-    --overlay2: #9399b2;
-    --subtext0: #a6adc8;
-    --subtext1: #bac2de;
-    --text: #cdd6f4;
-    --mauve: #cba6f7;
-    --green: #a6e3a1;
-    --peach: #fab387;
-    --blue: #89b4fa;
-    --pink: #f5c2e7;
-    --red: #f38ba8;
-    --teal: #94e2d5;
-    --yellow: #f9e2af;
-    --lavender: #b4befe;
-
-    /* Roles */
+    /* Roles. The palette (--mauve...) and category colours (--c-editor...) come from src/lib/palette.ts. */
     --bg: var(--mantle);
     --bar: var(--crust);
     --panel: var(--base);
@@ -128,16 +124,6 @@ const groupRules = GROUPS.map((g) => `[data-group='${g}']{--group:var(--c-${g})}
     --muted: var(--subtext0);
     --accent: var(--mauve);
     --focus: var(--mauve);
-
-    /* Category colour groups (src/lib/categories.ts) */
-    --c-editor: var(--green);
-    --c-shell: var(--peach);
-    --c-terminal: var(--blue);
-    --c-desktop: var(--pink);
-    --c-git: var(--red);
-    --c-cli: var(--teal);
-    --c-ai: var(--yellow);
-    --c-setup: var(--lavender);
 
     /* Type: Departure Mono is drawn on an 11px grid, so its sizes are multiples of 11px. */
     --font-text: var(--font-argon), ui-monospace, monospace;

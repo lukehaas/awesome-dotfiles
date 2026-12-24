@@ -332,6 +332,15 @@ export function fetchRows(
   return { shown, more };
 }
 
+/** The tools most often configured in setups for an OS, or alongside a tool, most first. */
+export function topTools(data: SiteData, filter: { tool?: string; os?: string }, limit: number): Count[] {
+  const counts = new Map<string, number>();
+  for (const entry of entriesWith(data, filter)) tally(counts, entry.tools.filter((t) => t !== filter.tool));
+  return toCounts(counts)
+    .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))
+    .slice(0, limit);
+}
+
 /** Setups that configure a tool, or run on an OS, in the default order. */
 export function entriesWith(data: SiteData, filter: { tool?: string; os?: string }): SiteEntry[] {
   return data.entries.filter(

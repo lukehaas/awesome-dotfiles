@@ -6,7 +6,8 @@ import EntryList from '../../components/EntryList.astro';
 import Filters from '../../components/Filters.astro';
 import PromptHeading from '../../components/PromptHeading.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
-import { entriesWith, loadSiteData, type SiteOs } from '../../lib/site-data.ts';
+import { osCard } from '../../lib/share-image.ts';
+import { entriesWith, loadSiteData, topTools, type SiteOs } from '../../lib/site-data.ts';
 import { plural } from '../../lib/format.ts';
 
 const TOP_TOOLS = 12;
@@ -23,13 +24,7 @@ interface Props {
 const { os } = Astro.props;
 const data = await loadSiteData();
 const entries = entriesWith(data, { os: os.slug });
-
-const counts = new Map<string, number>();
-for (const entry of entries) for (const tool of entry.tools) counts.set(tool, (counts.get(tool) ?? 0) + 1);
-const topTools = [...counts]
-  .map(([slug, count]) => ({ slug, count }))
-  .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))
-  .slice(0, TOP_TOOLS);
+const popular = topTools(data, { os: os.slug }, TOP_TOOLS);
 const setups = plural(os.count, 'setup');
 ---
 
@@ -37,6 +32,7 @@ const setups = plural(os.count, 'setup');
   title={`${os.name} dotfiles (${setups}) - dotfiles.computer`}
   description={`Browse ${plural(os.count, `${os.name} dotfiles repo`)} and see which editors, shells and window managers they use.`}
   indexed={os.indexed}
+  shareCard={osCard(data, os)}
 >
   <main>
     <header class="intro">
@@ -49,7 +45,7 @@ const setups = plural(os.count, 'setup');
 
     <section aria-labelledby="top_tools">
       <h2 id="top_tools">Popular tools on {os.name}</h2>
-      <ToolCounts items={topTools} label={`Popular tools on ${os.name}`} suffix={` on ${os.name}`} />
+      <ToolCounts items={popular} label={`Popular tools on ${os.name}`} suffix={` on ${os.name}`} />
     </section>
 
     <section aria-labelledby="setups_section">

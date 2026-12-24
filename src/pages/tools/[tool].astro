@@ -9,6 +9,7 @@ import Filters from '../../components/Filters.astro';
 import PromptHeading from '../../components/PromptHeading.astro';
 import ToolCounts from '../../components/ToolCounts.astro';
 import { categoryStyle } from '../../lib/categories.ts';
+import { toolCard } from '../../lib/share-image.ts';
 import { entriesWith, loadSiteData, type SiteTool } from '../../lib/site-data.ts';
 import { joinList, plural } from '../../lib/format.ts';
 
@@ -41,6 +42,7 @@ const description = `Browse ${repos} that ${tool.count === 1 ? 'configures' : 'c
   title={`${tool.name} dotfiles (${setups}) - dotfiles.computer`}
   description={`${description}${showRelated ? `, including setups using ${joinList(related)}` : ''}.`}
   indexed={tool.indexed}
+  shareCard={toolCard(data, tool)}
 >
   <main>
     <header class="intro">

@@ -29,7 +29,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@fontsource/departure-mono": "^5.2.2",
+    "@fontsource/monaspace-argon": "^5.3.1",
     "@types/node": "^24.19.4",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
   }
