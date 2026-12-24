@@ -1,22 +1,22 @@
 # Contributing
 
-Thanks for adding to the list! An entry is one small YAML file, so this should take a couple of minutes.
+Thanks for contributing! Each entry is a single YAML file.
 
 ## Add an entry
 
 1. Fork this repo.
 2. Create `data/dotfiles/<handle>.yml`, named after the repo owner. The filename is the entry's ID: lowercase letters, digits and single hyphens (`jane-doe.yml`). Another repo from the same owner? Name it `<handle>-<repo>.yml`, e.g. `jane-doe-work.yml`.
-3. Fill it in (see the fields below). Only `name`, `repo` and `description` are required. You don't list your tools: they're detected from the repo.
+3. Fill in `name`, `repo` and `description`. The other fields are optional.
 4. Open a pull request titled `Add <name>`.
 
-A bot validates your entry and comments on the pull request with any problems, plus the setup it detected from the repo. Once it's merged, the README and [dotfiles.computer](https://dotfiles.computer) update automatically. **Don't edit `README.md`**, because it's generated.
+The README and [dotfiles.computer](https://dotfiles.computer) update automatically after merge. **Don't edit `README.md` directly.**
 
 ### Example
 
 ```yaml
 name: Jane Doe
 repo: https://github.com/janedoe/dotfiles
-description: Arch Linux with Hyprland, fish and Neovim
+description: Arch Linux with Hyprland, fish and Neovim, installed with a single shell script
 website: https://janedoe.dev
 mastodon: https://hachyderm.io/@janedoe
 bluesky: janedoe.bsky.social
@@ -31,7 +31,7 @@ tags: [rice, minimal]
 |---|---|
 | `name` | The name to show: the person, team or project behind the repo. Up to 80 characters. |
 | `repo` | Full `https://` URL of the repository. It must be reachable. |
-| `description` | One line about your setup, up to 120 characters. |
+| `description` | Describe your setup in one line, up to 120 characters. Mention anything unusual or useful, such as how you install your dotfiles or share them between machines. |
 
 ### Optional: links
 
@@ -42,11 +42,11 @@ tags: [rice, minimal]
 | `bluesky` | Handle without `@`, e.g. `janedoe.bsky.social` or `janedoe.dev`. |
 | `x` | X username without `@`. |
 
-### Your setup is detected
+### How tools are detected
 
-You don't list your OS, shell, editor and so on. A bot reads the repo's file list (nothing is downloaded or run) and finds every tool it has a config for: `nvim/` means Neovim, `.config/hypr/` means Hyprland, `.stowrc` means GNU Stow, and so on. The rules live in [`data/tools.yml`](data/tools.yml). Your PR comment shows what was detected.
+A bot checks your repo for config files and reads the README and Nix flakes where relevant. It doesn't run any code from your repo.
 
-Detection can't see everything, for example tools configured through Nix or kept in another repo. Fix it with these optional fields, using tool names from [`data/tools.yml`](data/tools.yml):
+The bot comments on your pull request with the tools it detected and any problems it found. If anything is missing or incorrect, use the fields below with names from [`data/tools.yml`](data/tools.yml).
 
 | Field | What it does |
 |---|---|
@@ -54,7 +54,9 @@ Detection can't see everything, for example tools configured through Nix or kept
 | `ignore` | Detected tools to **remove**, e.g. `ignore: [home-manager]` |
 | `os` | Operating systems; replaces the detected list, e.g. `os: [linux, macos]` |
 
-**A tool that isn't in the catalog?** Add it to `data/tools.yml` in the same pull request, with a name, categories and the file or folder names that identify its config. Keep the list alphabetical.
+### Adding a new tool
+
+If a tool is missing from the catalogue, add it to `data/tools.yml` in the same pull request. Include its name, categories and the file or folder names that identify its config. Keep the list alphabetical.
 
 ### Optional: tags
 
@@ -67,7 +69,7 @@ Detection can't see everything, for example tools configured through Nix or kept
 
 ## Check your entry locally (optional)
 
-You don't need to: the bot checks every pull request. But if you'd like to, with Node.js 24 or newer:
+The bot checks every pull request. To run the same checks locally, you'll need Node.js 24 or newer.
 
 ```sh
 npm ci

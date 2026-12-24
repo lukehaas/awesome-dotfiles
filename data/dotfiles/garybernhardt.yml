@@ -1,4 +1,4 @@
 name: Gary Bernhardt
 repo: https://github.com/garybernhardt/dotfiles
-description: Gary Bernhardt's (Destroy All Software) Vim, Zsh, tmux and Git config, leaning on a bin/ of interdependent scripts
+description: Vim, Zsh, tmux and Git configs from the creator of Destroy All Software, with a bin/ full of scripts
 website: https://www.destroyallsoftware.com

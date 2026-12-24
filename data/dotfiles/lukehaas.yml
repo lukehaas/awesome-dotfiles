@@ -1,5 +1,5 @@
 name: Luke Haas
 repo: https://github.com/lukehaas/dotfiles
-description: macOS setup with zsh, tmux and wezterm, theming for e-ink and window management with hammerspoon
+description: E-ink themes and Hammerspoon window management on macOS, with Zsh, tmux and WezTerm
 website: https://lukehaas.me
 x: lukehaas

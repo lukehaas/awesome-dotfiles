@@ -1,5 +1,5 @@
 name: Josh Medeski
 repo: https://github.com/joshmedeski/dotfiles
-description: "Terminal-first macOS setup: Fish, Neovim (LazyVim), tmux and sesh, with AeroSpace"
+description: A terminal-first macOS setup with fish, LazyVim, tmux, sesh and AeroSpace
 website: https://www.joshmedeski.com
 x: joshmedeski

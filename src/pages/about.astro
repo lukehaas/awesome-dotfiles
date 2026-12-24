@@ -5,35 +5,32 @@ import { CONTRIBUTING_URL, REPO_URL } from '../lib/site.ts';
 
 <Page
   heading="About"
-  description="About dotfiles.computer, a hand-picked directory of dotfiles searchable by the tools they configure."
+  description="How dotfiles.computer finds and lists the tools configured in each dotfiles repo."
 >
-  <p class="lede">
-    dotfiles.computer is a hand-picked directory of dotfiles setups, searchable by the real tools inside each
-    repository.
-  </p>
+  <p class="lede">dotfiles.computer is a collection of dotfiles repos, searchable by the tools they configure.</p>
   <p>
-    Setting up a new editor, shell or window manager from a blank file is slow going. Reading how other people
-    structure their configs is often the fastest way to see what's possible and pick up ideas worth borrowing.
+    One of the best ways to get ideas for your own dotfiles is to look through other people's. This site makes it
+    easier to find people using the same tools as you.
   </p>
 
   <h2>How tools are detected</h2>
   <p>
-    Each repository in the collection is scanned automatically for config files, rather than relying on manual tags.
-    When a setup lists Neovim, tmux and Ghostty, those configs are actually in the repository. Entries can also be
-    fine-tuned when a custom layout needs a hand.
+    Each repo is scanned for config files. A <code>.tmux.conf</code> file, for example, tells us the repo includes
+    a tmux config.
+  </p>
+  <p>
+    Some setups are harder to detect, particularly those managed with Nix. Contributors can add missing tools or
+    correct anything the scanner gets wrong.
   </p>
 
   <h2>Add your dotfiles</h2>
-  <p>
-    The list lives in the open <a href={REPO_URL}>awesome-dotfiles</a> repository on GitHub and grows through pull
-    requests. If you maintain a public dotfiles repository - whether minimal or heavily customised - read the{' '}
-    <a href={CONTRIBUTING_URL}>contributing guide</a> to submit it.
-  </p>
+  <p>The list lives on GitHub in <a href={REPO_URL}>awesome-dotfiles</a>.</p>
+  <p>If you'd like to add your own dotfiles, see the <a href={CONTRIBUTING_URL}>contributing guide</a>.</p>
 
   <h2>Colophon</h2>
   <p>
-    Built with Astro as static HTML that works without JavaScript, styled with{' '}
-    <a href="https://catppuccin.com">Catppuccin</a> Mocha, and set in Monaspace Argon and Departure Mono. No cookies,
-    analytics or third-party scripts. Site code is MIT; the list and data are CC0.
+    Built with Astro, using the <a href="https://catppuccin.com">Catppuccin</a> Mocha colour palette.
+    The fonts are Monaspace Argon and Departure Mono.
   </p>
+  <p>The site works without JavaScript and uses no cookies or analytics.</p>
 </Page>

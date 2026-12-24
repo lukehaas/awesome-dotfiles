@@ -193,7 +193,9 @@ export function formatReport(report: ValidationReport, options: { contributingUr
   if (report.setups.length > 0) {
     lines.push(
       '',
-      '**Detected setup** (from the repo\'s files). Missing something? Add it with `tools:`. Something wrong? Remove it with `ignore:`.',
+      '**Detected setup**',
+      '',
+      'Use `tools:` to add missing tools and `ignore:` to remove incorrect matches.',
       '',
       codeBlock(formatSetups(report.setups)),
     );

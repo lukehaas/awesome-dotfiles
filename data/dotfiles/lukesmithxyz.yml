@@ -1,6 +1,6 @@
 name: Luke Smith
 repo: https://github.com/LukeSmithxyz/voidrice
-description: "The voidrice: Luke Smith's Arch Linux dotfiles with dwm, st and Neovim, deployed by LARBS"
+description: The voidrice dotfiles for Arch Linux with dwm, st and Neovim, installed by LARBS
 website: https://lukesmith.xyz
 tools: [dwm, st]
 tags: [suckless, larbs]

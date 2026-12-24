@@ -1,6 +1,6 @@
 name: Wes Bos
 repo: https://github.com/wesbos/dotfiles
-description: Wes Bos's settings for VS Code, Zsh, Hyper, Karabiner and BetterTouchTool
+description: Settings for VS Code, Zsh, Hyper, Karabiner and BetterTouchTool
 website: https://www.wesbos.com
 x: wesbos
 tools: [vscode]

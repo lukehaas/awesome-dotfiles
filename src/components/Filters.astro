@@ -121,7 +121,7 @@ const total = entries.length;
           )
         }
         <details class="all-tools" data-all-tools>
-          <summary>{quickPicks ? `Show all ${toolCounts.size} tools by category` : `Choose from ${toolCounts.size} tools by category`}</summary>
+          <summary>Show all {plural(toolCounts.size, 'tool')} by category</summary>
           {
             categories.map((category) => (
               <fieldset class="category" data-group={categoryStyle(category.slug).group}>
@@ -167,7 +167,7 @@ const total = entries.length;
   <p class="pane-title" aria-hidden="true">0 results</p>
   <p data-empty-message>No setups match these filters.</p>
   <p><button type="button" class="button" data-undo>Remove the last filter</button></p>
-  <p>Run this stack yourself? <a href={CONTRIBUTING_URL}>Add your dotfiles</a>.</p>
+  <p>Use these tools? <a href={CONTRIBUTING_URL}>Add your dotfiles</a>.</p>
 </div>
 
 <script>

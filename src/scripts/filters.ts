@@ -5,7 +5,7 @@
  *
  * Markup contract (Filters.astro, EntryList.astro, EntryCard.astro):
  * - form[data-filters]: input[name=q], input[name=tool], input[name=os] (with data-name),
- *   [data-count] inside each option, [data-status], [data-active], [data-clear],
+ *   [data-count] and [data-count-label] inside each option, [data-status], [data-active], [data-clear],
  *   [data-suggestions] with [data-suggestion-list] under the search box
  * - select[data-sort] with the keys of SORTS
  * - ul[data-filter-list] > li.entry[data-tools][data-os][data-stars][data-updated][data-added],
@@ -174,8 +174,11 @@ export function initFilters(): void {
             ? result.shown
             : (result.toolCounts.get(input.value) ?? 0)
           : (result.osCounts.get(input.value) ?? 0);
-      const counter = input.closest('label')?.querySelector('[data-count]');
+      const label = input.closest('label');
+      const counter = label?.querySelector('[data-count]');
+      const countLabel = label?.querySelector('[data-count-label]');
       if (counter) counter.textContent = String(count);
+      if (countLabel) countLabel.textContent = setupsText(count);
       // A choice that would empty the list can't be made; a made choice can always be undone.
       input.disabled = !input.checked && count === 0;
     }
@@ -197,8 +200,8 @@ export function initFilters(): void {
         const last = selections.at(-1);
         emptyMessage.textContent = state.q.trim()
           ? `No setups match “${state.q.trim()}”${selections.length ? ' with these filters' : ''}.`
-          : 'No setups match all of these filters.';
-        undo.textContent = state.q.trim() || !last ? 'Clear the search' : `Remove ${nameOf(last)}`;
+          : 'No setups match these filters.';
+        undo.textContent = state.q.trim() || !last ? 'Clear search' : `Remove ${nameOf(last)}`;
       }
     }
 

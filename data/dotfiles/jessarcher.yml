@@ -1,5 +1,5 @@
 name: Jess Archer
 repo: https://github.com/jessarcher/dotfiles
-description: Neovim, tmux, Kitty and Zsh, tuned for PHP and Laravel development
+description: Neovim, tmux, kitty and Zsh, tuned for PHP and Laravel development
 x: jessarchercodes
 tags: [php, laravel]

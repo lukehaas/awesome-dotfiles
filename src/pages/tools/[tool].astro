@@ -25,16 +25,21 @@ const { tool } = Astro.props;
 const data = await loadSiteData();
 const entries = entriesWith(data, { tool: tool.slug });
 const categories = data.categories.filter((c) => tool.categories.includes(c.slug));
-const osSplit = tool.os.map(({ slug, count }) => `${count} on ${data.os.get(slug)?.name ?? slug}`);
 const setups = plural(tool.count, 'setup');
-const summary = `${plural(tool.count, 'curated setup')} using ${tool.name}${osSplit.length > 0 ? ` - ${joinList(osSplit)}` : ''}.`;
+const osName = (slug: string) => data.os.get(slug)?.name ?? slug;
+const sameOS = tool.os.every(({ count }) => count === tool.count);
+const osSplit = tool.os.map(({ slug, count }) => sameOS ? osName(slug) : `${count} on ${osName(slug)}`);
+const summary = osSplit.length ? `${setups}${sameOS ? ' on ' : ', including '}${joinList(osSplit)}.` : `${setups}.`;
 // "Often paired with" only means something once there are a few setups to compare.
 const showRelated = tool.count > 1 && tool.related.length > 0;
+const related = tool.related.slice(0, 3).map(({ slug }) => data.tools.get(slug)?.name ?? slug);
+const repos = plural(tool.count, 'dotfiles repo');
+const description = `Browse ${repos} that ${tool.count === 1 ? 'configures' : 'configure'} ${tool.name}`;
 ---
 
 <Base
   title={`${tool.name} dotfiles (${setups}) - dotfiles.computer`}
-  description={`${plural(tool.count, 'curated dotfiles setup')} using ${tool.name}${showRelated ? `, often paired with ${joinList(tool.related.slice(0, 3).map((r) => data.tools.get(r.slug)?.name ?? r.slug))}` : ''}. ${tool.count === 1 ? 'Open it' : 'Open any of them'} to see the config.`}
+  description={`${description}${showRelated ? `, including setups using ${joinList(related)}` : ''}.`}
   indexed={tool.indexed}
 >
   <main>
@@ -63,7 +68,7 @@ const showRelated = tool.count > 1 && tool.related.length > 0;
       showRelated && (
         <section aria-labelledby="related_section">
           <h2 id="related_section">Often paired with</h2>
-          <ToolCounts items={tool.related} label={`Often paired with ${tool.name}`} unit={`setup with ${tool.name}`} />
+          <ToolCounts items={tool.related} label={`Often paired with ${tool.name}`} suffix={` with ${tool.name}`} />
         </section>
       )
     }

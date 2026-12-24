@@ -16,12 +16,11 @@ const total = data.entries.length;
 
 <Base
   title="A list of awesome dotfiles repos - dotfiles.computer"
-  description={`A hand-picked list of ${plural(total, 'dotfiles repo')}, filterable and sortable by the ${data.tools.size} tools they configure, from Neovim and tmux to Hyprland.`}
+  description={`Browse ${plural(total, 'dotfiles repo')} by tool and operating system. Find configs for Neovim, tmux, Hyprland and more.`}
 >
   <main>
     <header class="intro">
       <PromptHeading>A list of awesome dotfiles repos</PromptHeading>
-      <p class="subhead">Filterable and sortable for easy browsing.</p>
     </header>
     <div class="list-tools">
       <Filters entries={data.entries} />
@@ -38,12 +37,6 @@ const total = data.entries.length;
 <style>
   .intro {
     margin-bottom: var(--space-6);
-  }
-
-  .subhead {
-    margin: var(--space-3) 0 0;
-    color: var(--ink-soft);
-    font-size: var(--text-base);
   }
 
   .list-tools {

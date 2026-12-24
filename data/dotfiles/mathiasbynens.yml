@@ -1,5 +1,5 @@
 name: Mathias Bynens
 repo: https://github.com/mathiasbynens/dotfiles
-description: "The best-known dotfiles repo: Bash, Git and Vim config plus a .macos script of sensible hacker defaults"
+description: Bash, Git and Vim configs, plus a .macos script for setting system preferences
 website: https://mathiasbynens.be
 x: mathias

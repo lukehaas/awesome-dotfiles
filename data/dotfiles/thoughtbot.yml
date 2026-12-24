@@ -1,4 +1,4 @@
 name: thoughtbot
 repo: https://github.com/thoughtbot/dotfiles
-description: thoughtbot's team dotfiles for Zsh, Vim, tmux and Git, managed with rcm and built to be extended with local overrides
+description: Team dotfiles for Zsh, Vim, tmux and Git, managed with rcm. Each developer can add local overrides
 website: https://thoughtbot.com

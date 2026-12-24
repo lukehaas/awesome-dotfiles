@@ -1,6 +1,6 @@
 name: Dillon Mulroy
 repo: https://github.com/dmmulroy/.dotfiles
-description: macOS and Linux setup with Fish, Neovim, Ghostty and AI agent configs, driven by a small dot CLI over Stow
+description: A small CLI called dot wraps GNU Stow to manage fish, Neovim and Ghostty configs on macOS and Linux
 website: https://dillonis.online
 x: dillon_mulroy
 tags: [ai-agents]

@@ -3,6 +3,7 @@
 // checkbox stays in the page (visually hidden), so the label, keyboard and
 // screen readers work as usual; the island updates [data-count].
 import type { Group } from '../lib/categories.ts';
+import { plural } from '../lib/format.ts';
 
 interface Props {
   name: 'tool' | 'os';
@@ -21,8 +22,8 @@ const { name, value, label, count, group } = Astro.props;
   <span class="box" aria-hidden="true"></span>
   <span class="name">{label}</span>
   <span class="count">
-    <span data-count>{count}</span>
-    <span class="visually-hidden"> setups</span>
+    <span data-count aria-hidden="true">{count}</span>
+    <span data-count-label class="visually-hidden">{plural(count, 'setup')}</span>
   </span>
 </label>
 

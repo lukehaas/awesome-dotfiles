@@ -1,5 +1,5 @@
 name: Christian Lempa
 repo: https://github.com/ChristianLempa/dotfiles
-description: Christian Lempa's macOS setup with Zsh, Helix, Ghostty and Warp, managed with yadm
+description: Zsh, Helix, Ghostty and Warp on macOS, managed with yadm
 website: https://christianlempa.de
 x: christianlempa

@@ -5,11 +5,11 @@
 
 # Awesome Dotfiles ![Awesome][awesome-badge]
 
-A curated list of awesome dotfiles repositories.
+A collection of dotfiles repos for macOS, Linux and Windows.
 
-Browse, search and filter them at **[dotfiles.computer](https://dotfiles.computer)** (coming soon).
+Browse by tool or operating system at **[dotfiles.computer](https://dotfiles.computer)**.
 
-## Please read [CONTRIBUTING.md](https://github.com/lukehaas/awesome-dotfiles/blob/main/CONTRIBUTING.md) before submitting a PR.
+Want to add your own? See the [contributing guide](CONTRIBUTING.md).
 
 ## Dotfiles
 

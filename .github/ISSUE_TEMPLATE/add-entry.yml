@@ -1,13 +1,12 @@
 name: Add dotfiles
-description: Suggest a dotfiles repo for the list, if you'd rather not open a pull request yourself.
+description: Suggest a dotfiles repo for the list.
 title: 'Add: '
 labels: [add-entry]
 body:
   - type: markdown
     attributes:
       value: |
-        The quickest way to get listed is a pull request adding one file to `data/dotfiles/`. See [CONTRIBUTING.md](../blob/HEAD/CONTRIBUTING.md).
-        If you'd rather not, fill this in and a maintainer will add it.
+        You can [submit a pull request](https://github.com/lukehaas/awesome-dotfiles/blob/main/CONTRIBUTING.md) or fill in this form and a maintainer will add your entry.
   - type: input
     id: repo
     attributes:
@@ -27,7 +26,7 @@ body:
     id: description
     attributes:
       label: One-line description (max 120 characters)
-      placeholder: Arch Linux with Hyprland, fish and Neovim
+      placeholder: Arch Linux with Hyprland, fish and Neovim, installed with a single shell script
     validations:
       required: true
   - type: textarea

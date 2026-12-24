@@ -9,11 +9,11 @@ interface Props {
   items: Count[];
   /** Accessible name for the list. */
   label: string;
-  /** What the count counts, e.g. "setup" -> "36 setups". */
-  unit?: string;
+  /** Context after the count, e.g. " with Neovim". */
+  suffix?: string;
 }
 
-const { items, label, unit = 'setup' } = Astro.props;
+const { items, label, suffix = '' } = Astro.props;
 const data = await loadSiteData();
 const group = (slug: string) => categoryStyle(data.tools.get(slug)?.primary ?? 'cli').group;
 ---
@@ -24,9 +24,9 @@ const group = (slug: string) => categoryStyle(data.tools.get(slug)?.primary ?? '
       <li data-group={group(slug)}>
         <a href={`/tools/${slug}`}>
           <span class="name">{data.tools.get(slug)?.name ?? slug}</span>
-          <span class="count" title={plural(count, unit)}>
-            {count}
-            <span class="visually-hidden"> {plural(count, unit).replace(/^\d+ /, '')}</span>
+          <span class="count" title={plural(count, 'setup') + suffix}>
+            <span aria-hidden="true">{count}</span>
+            <span class="visually-hidden">{plural(count, 'setup') + suffix}</span>
           </span>
         </a>
       </li>

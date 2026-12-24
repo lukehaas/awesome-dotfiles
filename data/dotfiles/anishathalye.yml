@@ -1,5 +1,5 @@
 name: Anish Athalye
 repo: https://github.com/anishathalye/dotfiles
-description: Zsh, Vim, tmux and Git config from the author of Dotbot and MIT's Missing Semester, installed with Dotbot
+description: How the author of Dotbot installs his own Zsh, Vim, tmux and Git configs
 website: https://anishathalye.com
 x: anishathalye

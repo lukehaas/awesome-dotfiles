@@ -14,15 +14,12 @@ const countsFor = (slugs: string[]) => slugs.map((slug) => ({ slug, count: data.
 
 <Base
   title="Dotfiles by tool - dotfiles.computer"
-  description={`Browse dotfiles by the tools they configure: ${plural(data.tools.size, 'tool')} across ${plural(data.entries.length, 'setup')}, from editors and shells to window managers.`}
+  description={`Browse dotfiles for ${plural(data.tools.size, 'tool')}, grouped by category.`}
 >
   <main>
     <header class="intro">
       <PromptHeading>Dotfiles by tool</PromptHeading>
-      <p>
-        {plural(data.tools.size, 'tool')} spotted across {plural(data.entries.length, 'setup')}. Pick any tool to see
-        real configs using it.
-      </p>
+      <p>{plural(data.tools.size, 'tool')} across {plural(data.entries.length, 'setup')}.</p>
     </header>
 
     <nav class="jump" aria-label="Categories">

@@ -35,7 +35,7 @@ const setups = plural(os.count, 'setup');
 
 <Base
   title={`${os.name} dotfiles (${setups}) - dotfiles.computer`}
-  description={`${plural(os.count, 'curated dotfiles setup')} for ${os.name}, with the tools ${os.count === 1 ? 'it configures. Open it' : 'each one configures. Open any of them'} to see the config.`}
+  description={`Browse ${plural(os.count, `${os.name} dotfiles repo`)} and see which editors, shells and window managers they use.`}
   indexed={os.indexed}
 >
   <main>
@@ -44,12 +44,12 @@ const setups = plural(os.count, 'setup');
         <a href="/">~</a>/<a href="/tools#os">os</a>/<span aria-current="page">{os.slug}</span>
       </p>
       <PromptHeading>{os.name} dotfiles</PromptHeading>
-      <p class="summary">{plural(os.count, 'curated dotfiles setup')} for {os.name}.</p>
+      <p class="summary">{setups} for {os.name}.</p>
     </header>
 
     <section aria-labelledby="top_tools">
       <h2 id="top_tools">Popular tools on {os.name}</h2>
-      <ToolCounts items={topTools} label={`Popular tools on ${os.name}`} unit={`${os.name} setup`} />
+      <ToolCounts items={topTools} label={`Popular tools on ${os.name}`} suffix={` on ${os.name}`} />
     </section>
 
     <section aria-labelledby="setups_section">
