@@ -41,6 +41,9 @@ jobs:
           path: candidate
           sparse-checkout: data
           persist-credentials: false
+          # Checkout refuses fork PRs here by default. Safe to allow: the PR's
+          # files are only parsed as YAML, never run (see the note at the top).
+          allow-unsafe-pr-checkout: true
 
       - uses: actions/setup-node@v7
         with:
