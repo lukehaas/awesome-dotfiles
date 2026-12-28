@@ -17,9 +17,6 @@
 # Nix flakes, install scripts) or can only be added by hand with `tools:` in an
 # entry.
 #
-# Techniques aren't tools: how a repo is installed (a bare git repo, symlink
-# scripts) isn't listed (decided 2026-12-17).
-#
 # Adding a tool? Keep `tools` alphabetical.
 
 os:
@@ -200,10 +197,6 @@ tools:
     name: Ghostty
     categories: [terminal]
     detect: [ghostty]
-  git:
-    name: Git
-    categories: [git]
-    detect: [gitconfig, git]
   glow:
     name: Glow
     categories: [cli]

@@ -26,7 +26,7 @@ test('repo housekeeping files do not look like stow packages', async () => {
 
 test('chezmoi names (dot_config, private_, .tmpl)', async () => {
   const d = await run(['.chezmoi.toml.tmpl', 'dot_config/nvim/init.lua', 'dot_config/fish/config.fish', 'private_dot_ssh/config', 'dot_gitconfig.tmpl']);
-  assert.deepEqual(d.tools, ['chezmoi', 'fish', 'git', 'neovim']);
+  assert.deepEqual(d.tools, ['chezmoi', 'fish', 'neovim']);
 });
 
 test('home/.config and config/ roots', async () => {
@@ -34,10 +34,13 @@ test('home/.config and config/ roots', async () => {
   assert.deepEqual(d.tools, ['bash', 'vim', 'wezterm']);
 });
 
-test('src/ and shell/ roots, and git/ topic folders', async () => {
+test('src/ and shell/ roots, and topic folders', async () => {
   assert.deepEqual((await run(['src/shell/bashrc', 'src/shell/bash_prompt'])).tools, ['bash']);
-  assert.deepEqual((await run(['git/gitconfig.symlink', 'zsh/zshrc.symlink'])).tools, ['git', 'zsh']);
-  assert.deepEqual((await run(['.config/git/config'])).tools, ['git']);
+  assert.deepEqual((await run(['tmux/tmux.conf.symlink', 'zsh/zshrc.symlink'])).tools, ['tmux', 'zsh']);
+});
+
+test('Git itself is not a tool: everyone uses it', async () => {
+  assert.deepEqual((await run(['.gitconfig', '.config/git/config', '.config/lazygit/config.yml'])).tools, ['lazygit']);
 });
 
 test('tool names deep inside another config do not count', async () => {

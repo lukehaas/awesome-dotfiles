@@ -1,5 +1,5 @@
 {
-  "rules": "73443fe35c8a0105",
+  "rules": "27c5f6b5b2733261",
   "entries": {
     "alrra": {
       "repo": "https://github.com/alrra/dotfiles",
@@ -9,7 +9,6 @@
       ],
       "tools": [
         "bash",
-        "git",
         "tmux",
         "vim"
       ]
@@ -22,7 +21,6 @@
         "bash",
         "dotbot",
         "emacs",
-        "git",
         "tmux",
         "vim",
         "zsh"
@@ -35,7 +33,6 @@
         "macos"
       ],
       "tools": [
-        "git",
         "homebrew",
         "iterm2",
         "tmux",
@@ -67,7 +64,6 @@
       "tools": [
         "emacs",
         "fish",
-        "git",
         "i3",
         "neovim",
         "nix",
@@ -93,7 +89,6 @@
         "direnv",
         "emacs",
         "fish",
-        "git",
         "hammerspoon",
         "homebrew",
         "iterm2",
@@ -169,7 +164,6 @@
       "tools": [
         "direnv",
         "fish",
-        "git",
         "hammerspoon",
         "homebrew",
         "neovim"
@@ -186,7 +180,6 @@
         "alacritty",
         "dunst",
         "ghostty",
-        "git",
         "homebrew",
         "hyprland",
         "kitty",
@@ -232,7 +225,6 @@
       "tools": [
         "ansible",
         "bash",
-        "git",
         "htop",
         "powerline",
         "stow",
@@ -252,7 +244,6 @@
         "chezmoi",
         "fish",
         "ghostty",
-        "git",
         "herdr",
         "homebrew",
         "karabiner",
@@ -273,7 +264,6 @@
       "tools": [
         "fish",
         "ghostty",
-        "git",
         "jetbrains",
         "neovim",
         "pi",
@@ -297,7 +287,6 @@
         "fish",
         "foot",
         "fzf",
-        "git",
         "home-manager",
         "hyprland",
         "i3",
@@ -322,7 +311,6 @@
       "os": [],
       "tools": [
         "claude-code",
-        "git",
         "homebrew",
         "zsh"
       ]
@@ -423,7 +411,6 @@
         "fastfetch",
         "fish",
         "ghostty",
-        "git",
         "hyprland",
         "kitty",
         "lazygit",
@@ -449,7 +436,6 @@
       "tools": [
         "claude-code",
         "ghostty",
-        "git",
         "homebrew",
         "mackup",
         "starship",
@@ -468,7 +454,6 @@
         "bat",
         "btop",
         "foot",
-        "git",
         "helix",
         "home-manager",
         "hyprland",
@@ -489,7 +474,6 @@
       "os": [],
       "tools": [
         "bash",
-        "git",
         "tmux",
         "vim",
         "zsh"
@@ -506,7 +490,6 @@
         "emacs",
         "fish",
         "ghostty",
-        "git",
         "niri",
         "yadm",
         "zed"
@@ -542,7 +525,6 @@
         "atuin",
         "fastfetch",
         "fish",
-        "git",
         "home-manager",
         "jujutsu",
         "kitty",
@@ -570,7 +552,6 @@
         "direnv",
         "emacs",
         "foot",
-        "git",
         "home-manager",
         "neovim",
         "niri",
@@ -591,7 +572,6 @@
       ],
       "tools": [
         "atuin",
-        "git",
         "homebrew",
         "vim",
         "zsh"
@@ -643,7 +623,6 @@
       "commit": "937de502c829412ac89bebc8825161457177a7d1",
       "os": [],
       "tools": [
-        "git",
         "kitty",
         "neovim",
         "tmux",
@@ -659,7 +638,6 @@
       "tools": [
         "bash",
         "codex",
-        "git",
         "home-manager",
         "i3",
         "nix",
@@ -679,7 +657,6 @@
         "claude-code",
         "dunst",
         "fish",
-        "git",
         "home-manager",
         "neovim",
         "nix",
@@ -761,7 +738,6 @@
       ],
       "tools": [
         "bat",
-        "git",
         "vim",
         "zsh"
       ]
@@ -884,7 +860,6 @@
       ],
       "tools": [
         "bash",
-        "git",
         "homebrew",
         "iterm2",
         "tmux",
@@ -902,7 +877,6 @@
         "atuin",
         "bat",
         "direnv",
-        "git",
         "helix",
         "home-manager",
         "kitty",
@@ -928,7 +902,6 @@
       "tools": [
         "bash",
         "emacs",
-        "git",
         "iterm2",
         "karabiner",
         "tmux",
@@ -949,7 +922,6 @@
         "direnv",
         "fish",
         "fzf",
-        "git",
         "helix",
         "home-manager",
         "hyprland",
@@ -1004,7 +976,6 @@
         "fastfetch",
         "fzf",
         "ghostty",
-        "git",
         "lazyvim",
         "mako",
         "mpv",
@@ -1027,7 +998,6 @@
       "tools": [
         "claude-code",
         "ghostty",
-        "git",
         "hyprland",
         "karabiner",
         "kitty",
@@ -1086,7 +1056,6 @@
       "tools": [
         "bash",
         "fish",
-        "git",
         "homebrew",
         "iterm2",
         "mpv",
@@ -1105,7 +1074,6 @@
       "tools": [
         "bash",
         "bat",
-        "git",
         "iterm2",
         "vim",
         "zsh"
@@ -1123,7 +1091,6 @@
         "claude-code",
         "codex",
         "direnv",
-        "git",
         "hyprland",
         "lazygit",
         "mpv",
@@ -1146,7 +1113,6 @@
       ],
       "tools": [
         "bash",
-        "git",
         "iterm2",
         "lynx",
         "opencode",
@@ -1166,7 +1132,6 @@
         "btop",
         "codex",
         "ghostty",
-        "git",
         "helix",
         "home-manager",
         "i3",
@@ -1191,7 +1156,6 @@
         "aerospace",
         "claude-code",
         "ghostty",
-        "git",
         "kitty",
         "neovim",
         "tmux",
@@ -1209,7 +1173,6 @@
       "tools": [
         "bash",
         "dotbot",
-        "git",
         "homebrew",
         "hyper",
         "nano",
@@ -1229,7 +1192,6 @@
         "btop",
         "gh-dash",
         "ghostty",
-        "git",
         "hammerspoon",
         "herdr",
         "homebrew",
@@ -1249,7 +1211,6 @@
       "os": [],
       "tools": [
         "fzf",
-        "git",
         "rcm",
         "tmux",
         "vim",
@@ -1265,7 +1226,6 @@
       "tools": [
         "awesome",
         "bash",
-        "git",
         "tmux",
         "vim",
         "xmonad",
@@ -1306,7 +1266,6 @@
       "tools": [
         "bash",
         "fzf",
-        "git",
         "glow",
         "homebrew",
         "stow",
@@ -1323,7 +1282,6 @@
       ],
       "tools": [
         "bettertouchtool",
-        "git",
         "hyper",
         "karabiner",
         "zsh"
@@ -1340,7 +1298,6 @@
         "alacritty",
         "dunst",
         "ghostty",
-        "git",
         "glow",
         "hammerspoon",
         "i3",
@@ -1363,7 +1320,6 @@
       "os": [],
       "tools": [
         "bash",
-        "git",
         "neovim",
         "starship",
         "stow",
@@ -1386,7 +1342,6 @@
         "dunst",
         "espanso",
         "ghostty",
-        "git",
         "helix",
         "home-manager",
         "hyprland",
