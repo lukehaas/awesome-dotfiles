@@ -1,5 +1,5 @@
 {
-  "rules": "27c5f6b5b2733261",
+  "rules": "108f5d9083d0c7b1",
   "entries": {
     "alrra": {
       "repo": "https://github.com/alrra/dotfiles",
@@ -15,7 +15,7 @@
     },
     "anishathalye": {
       "repo": "https://github.com/anishathalye/dotfiles",
-      "commit": "5cb3dcd6e10091d0d1c50a8a11ad97de8119e5e8",
+      "commit": "54c0977019e79abe08ed98b2c3a8862ce4523669",
       "os": [],
       "tools": [
         "bash",
@@ -234,7 +234,7 @@
     },
     "craftzdog": {
       "repo": "https://github.com/craftzdog/dotfiles",
-      "commit": "0b1dd406ac45abe255adc0624133387b2a608880",
+      "commit": "ed7cb3975f471ee505f1a5126d72fbba062df84d",
       "os": [
         "linux",
         "macos",
@@ -256,7 +256,7 @@
     },
     "dmmulroy": {
       "repo": "https://github.com/dmmulroy/.dotfiles",
-      "commit": "cf3ad813330b8481e92250861e4bb1ebb478ba27",
+      "commit": "f3e520bf043a44c324516edfa41f4f93b1900300",
       "os": [
         "linux",
         "macos"
@@ -396,7 +396,7 @@
     },
     "folke": {
       "repo": "https://github.com/folke/dot",
-      "commit": "cc36048bd6cd34d3b7929d07389d95c668f69f94",
+      "commit": "c29c1d28c64fcfaf59550de9c18cbffac6ac16af",
       "os": [
         "linux",
         "windows"
@@ -517,7 +517,7 @@
     },
     "gvolpe": {
       "repo": "https://github.com/gvolpe/nix-config",
-      "commit": "9b52422e8ccf9bf535e33e5aa4e6d6e96d6c014c",
+      "commit": "79cd1758bb2f5deeebadcafadcbc6be5e7437718",
       "os": [
         "linux"
       ],
@@ -541,7 +541,7 @@
     },
     "hlissner": {
       "repo": "https://github.com/hlissner/dotfiles",
-      "commit": "eeeaabe8711c4730ff044dc37e7daf81b767609b",
+      "commit": "47913700180aa2041ff2bc23db8359041d711c1f",
       "os": [
         "linux"
       ],
@@ -799,7 +799,7 @@
     },
     "linkfrg": {
       "repo": "https://github.com/linkfrg/dotfiles",
-      "commit": "9d1e780d5c5fd6067bd3ce6d7cbdccd196afbd72",
+      "commit": "e87809f167063955b2aff7a1bffc94ae05225536",
       "os": [
         "linux"
       ],
@@ -964,7 +964,7 @@
     },
     "nickjj": {
       "repo": "https://github.com/nickjj/dotfriedrice",
-      "commit": "b9be77c6646109f4a98f807c6ea8b36864dcde3e",
+      "commit": "d79767385aca2c30924521e85f5e63807f9e05ce",
       "os": [
         "linux",
         "macos",
@@ -990,7 +990,7 @@
     },
     "nicknisi": {
       "repo": "https://github.com/nicknisi/dotfiles",
-      "commit": "8d574eebe545c8d95cb54a6ce210be7c9e04ae6d",
+      "commit": "af4a623623f62a8c82ee2ab636e2b58074dac13d",
       "os": [
         "linux",
         "macos"
@@ -1081,7 +1081,7 @@
     },
     "piotr1215": {
       "repo": "https://github.com/Piotr1215/dotfiles",
-      "commit": "763afa293f0f8df8e57c444b3c1625825b305e0f",
+      "commit": "01f88b8f63072b912d13332dede19d97516d298d",
       "os": [
         "linux"
       ],
@@ -1106,7 +1106,7 @@
     },
     "rwxrob": {
       "repo": "https://github.com/rwxrob/dot",
-      "commit": "92f7f0ae50ae57713691b790d962a23cf1a212c1",
+      "commit": "ea3aaa9060ef0270d83db5ac29f3c4aaac841f7b",
       "os": [
         "macos",
         "windows"
@@ -1123,7 +1123,7 @@
     },
     "ryan4yin": {
       "repo": "https://github.com/ryan4yin/nix-config",
-      "commit": "125673aece230cbaeb400c7271e6481e9e5ad1b5",
+      "commit": "5d55f4261d8f381586fd480ca546d2e037967d26",
       "os": [
         "linux",
         "macos"
@@ -1183,7 +1183,7 @@
     },
     "sylvanfranklin": {
       "repo": "https://github.com/SylvanFranklin/.config",
-      "commit": "3cb4ddabf6f23d09d2b2a614403c0bf329a0f5ac",
+      "commit": "598ed49c60315577e4de115879292abcd8a41f83",
       "os": [
         "macos"
       ],
@@ -1289,7 +1289,7 @@
     },
     "wincent": {
       "repo": "https://github.com/wincent/wincent",
-      "commit": "5b37598a1d687ee12145e02b5987cbdd8fda65cf",
+      "commit": "58db6d3ba07dca35f67730329be6c77f12746567",
       "os": [
         "linux",
         "macos"

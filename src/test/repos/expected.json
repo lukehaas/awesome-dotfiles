@@ -1,5 +1,5 @@
 {
-  "catalog": "60f9972ebcac72f4",
+  "catalog": "a8a21815121a75b3",
   "entries": {
     "alrra": {"os":["macos"],"tools":["bash","tmux","vim"]},
     "anishathalye": {"os":[],"tools":["bash","claude-code","dotbot","emacs","tmux","vim","zsh"]},
